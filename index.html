@@ -347,6 +347,14 @@
   .tlist li > b:first-child{display:block; color:var(--navy); font-size:14.5px}
   .avow{margin-top:12px; font-size:13.5px; color:var(--muted); background:var(--cream); border-radius:10px; padding:10px 12px}
 
+  .totbox{margin:4px 0 14px; background:#fff; border:1.5px solid var(--gold); border-radius:12px; padding:12px 14px}
+  .totbox[hidden]{display:none}
+  .totbox table{width:100%; border-collapse:collapse; font-size:16px}
+  .totbox td{padding:4px 0; color:var(--ink)}
+  .totbox td:last-child{text-align:right; font:600 17px Montserrat,Inter,sans-serif; font-variant-numeric:tabular-nums; white-space:nowrap}
+  .totbox tr.tot td{border-top:1px solid var(--line); padding-top:8px; font-weight:700; color:var(--navy)}
+  .totbox tr.tot td:last-child{font:800 21px Montserrat,Inter,sans-serif; color:var(--gold-dk)}
+  .totbox p{margin:8px 0 0; font-size:15px; color:var(--muted)}
   #f-amt, #t-amt, #f-pamt{font:700 19px Montserrat,Inter,sans-serif !important; color:var(--navy); letter-spacing:.01em}
   .res .big small, .pl small{text-wrap:balance}
   .pl > small{display:block}
@@ -892,9 +900,18 @@
             <label class="chip"><input type="radio" name="mship" value="5-Year (Rs 10,000)"><span data-t="ms5"></span></label>
             <label class="chip"><input type="radio" name="mship" value="Annual (Rs 2,500)"><span data-t="ms1"></span></label>
             <label class="chip"><input type="radio" name="mship" value="Already a Privé member"><span data-t="ms0"></span></label>
+            <label class="chip" id="msNoChip"><input type="radio" name="mship" value="No membership"><span data-t="msn"></span></label>
           </div>
           <span class="err" data-t="e_pick"></span>
         </fieldset>
+        <div class="totbox" id="totBox" hidden aria-live="polite">
+          <table><tbody>
+            <tr><td data-t="tot_inv"></td><td id="totInv"></td></tr>
+            <tr id="totFeeRow"><td data-t="tot_fee"></td><td id="totFee"></td></tr>
+            <tr class="tot"><td data-t="tot_all"></td><td id="totAll"></td></tr>
+          </tbody></table>
+          <p data-t="tot_acc"></p>
+        </div>
         <fieldset class="field hide" data-k="ins" id="insField">
           <legend><span data-t="ins"></span> <span class="req">*</span></legend>
           <span class="hint" data-t="ins_h"></span>
@@ -1336,7 +1353,7 @@ en:{
   pn3:"<b>Who can join:</b> an investor with at least ₹1,00,000 invested. First-time investors can invest and take membership in the same application.",
   b_eye:"Official bank accounts", b_h:"Where to pay",
   b_in:"Transfer by NEFT / RTGS / IMPS / cheque only to the account below that matches your plan, then upload the payment proof in the form.",
-  bk_inv:"For Standard & Premium plans", bk_prive:"For Privé plans & Privé membership fee",
+  bk_inv:"For any plan (Dwarka & Vishram: only this account)", bk_prive:"For any plan and the Privé membership fee",
   bk_name:"Account name", bk_bank:"Bank", bk_acc:"Account no.", bk_ifsc:"IFSC", bk_branch:"Branch", tbc:"will be shared by your RM", copy:"Copy", copied:"Copied",
   b_warn:"⚠ Pay ONLY into these Richwealth company accounts — never into any staff member's personal account or UPI. Richwealth never asks for your OTP or PIN.",
   f_eye:"Application form", f_h:"Apply & complete your KYC", f_in:"We use these details exactly as they will appear on your Certificate of Investment / Privé receipt.",
@@ -1349,9 +1366,9 @@ en:{
   pan:"PAN number", aad:"Aadhaar number", addr:"Address", city:"City / Village", pin:"PIN code", state:"State",
   s3:"Nominee", nom:"Nominee full name", nomrel:"Relation with you", nommob:"Nominee mobile (optional)",
   rel:["","Spouse","Son","Daughter","Father","Mother","Brother","Sister","Other"],
-  s4:"Investment & payment", plan:"Plan", famt:"Amount (₹)", famt_h:"Minimum ₹1,00,000, in multiples of ₹1,00,000", est:"Your estimate", est_h:"After 10% TDS",
+  s4:"Investment & payment", plan:"Plan", famt:"Amount (₹)", famt_h:"Any amount. Paying in parts? Write the full amount here and what you paid now under Amount paid.", est:"Your estimate", est_h:"After 10% TDS",
   fee_only:"Privé membership only (no new investment)",
-  mship:"Privé membership", mship_h:"Required for Privé plans.", ms5:"5-Year membership — ₹10,000 one time (best value)", ms1:"Annual membership — ₹2,500 per year", ms0:"I am already a Privé member",
+  mship:"Privé membership", mship_h:"Required for Privé plans. With any other plan you can add it here; the fee is added to your total.", msn:"No membership", tot_inv:"Investment", tot_fee:"Privé membership fee", tot_all:"Total to pay", tot_acc:"You can pay the total into either of our two official accounts (see Bank details).", ms5:"5-Year membership — ₹10,000 one time (best value)", ms1:"Annual membership — ₹2,500 per year", ms0:"I am already a Privé member",
   paid:"Have you already paid?", paid_y:"Yes, paid", paid_n:"Not yet — I will transfer and upload the proof later",
   mode:"Payment mode", pdate:"Payment date", utr:"UTR / reference / cheque no.", pamt:"Amount paid (₹)", d_payment:"Payment proof (screenshot / slip)",
   s5:"Bank account for your payouts", s5_h:"Your monthly / yearly payouts (and any refund) will be credited here. Account should be in your own name.",
@@ -1368,7 +1385,7 @@ en:{
   d3:"I have read the plan details and the important terms & cautions above, and agree to Richwealth contacting me on WhatsApp / phone about this application.",
   submit:"Submit application", saving:"Submitting… please wait (uploading documents)",
   e_req:"Please fill this.", e_pick:"Please choose one.", e_mob:"Please enter a valid mobile number.", e_otp:"Enter the 6-digit OTP.", e_name:"Please enter your full name.",
-  e_email:"Please check the email.", e_pan:"PAN should look like ABCDE1234F.", e_aad:"Aadhaar should be 12 digits.", e_amt:"Please check the amount (minimum and multiples as shown above).",
+  e_email:"Please check the email.", e_pan:"PAN should look like ABCDE1234F.", e_aad:"Aadhaar should be 12 digits.", e_amt:"Please check the amount (as shown above).",
   e_acc:"Please enter a valid account number.", e_acc2:"Account numbers do not match.", e_ifsc:"IFSC should look like SBIN0001234.",
   e_doc:"Please upload this.", e_type:"Please upload a photo or PDF.", e_big:"File too large (max 6 MB). Please upload a photo instead.", e_decl:"Please tick all three.",
   e_server:"Sorry, we could not submit right now. Please try again.", e_net:"Network problem. Please check your internet and try again.", e_otpexp:"Your WhatsApp verification expired. Please verify again.",
@@ -1531,7 +1548,7 @@ hi:{
   pn3:"<b>कौन जुड़ सकता है:</b> कम से कम ₹1,00,000 निवेश वाला निवेशक। नए निवेशक इसी आवेदन में निवेश और सदस्यता दोनों ले सकते हैं।",
   b_eye:"आधिकारिक बैंक खाते", b_h:"भुगतान कहाँ करें",
   b_in:"NEFT / RTGS / IMPS / चेक से केवल अपने प्लान वाले नीचे दिए खाते में भुगतान करें, फिर फ़ॉर्म में भुगतान का प्रमाण अपलोड करें।",
-  bk_inv:"स्टैंडर्ड और प्रीमियम प्लान के लिए", bk_prive:"Privé प्लान और Privé सदस्यता शुल्क के लिए",
+  bk_inv:"किसी भी प्लान के लिए (द्वारका और विश्राम: केवल यही खाता)", bk_prive:"किसी भी प्लान और Privé सदस्यता शुल्क के लिए",
   bk_name:"खाते का नाम", bk_bank:"बैंक", bk_acc:"खाता नंबर", bk_ifsc:"IFSC", bk_branch:"शाखा", tbc:"आपके RM द्वारा दिया जाएगा", copy:"कॉपी", copied:"कॉपी हुआ",
   b_warn:"⚠ केवल इन Richwealth कंपनी खातों में ही भुगतान करें — किसी कर्मचारी के निजी खाते या UPI में नहीं। Richwealth कभी आपका OTP या PIN नहीं माँगता।",
   f_eye:"आवेदन फ़ॉर्म", f_h:"आवेदन करें और KYC पूरा करें", f_in:"ये विवरण बिल्कुल वैसे ही आपके Certificate of Investment / Privé रसीद पर छपेंगे।",
@@ -1544,9 +1561,9 @@ hi:{
   pan:"PAN नंबर", aad:"आधार नंबर", addr:"पता", city:"शहर / गाँव", pin:"पिन कोड", state:"राज्य",
   s3:"नॉमिनी", nom:"नॉमिनी का पूरा नाम", nomrel:"आपसे संबंध", nommob:"नॉमिनी का मोबाइल (वैकल्पिक)",
   rel:["","पति / पत्नी","बेटा","बेटी","पिता","माता","भाई","बहन","अन्य"],
-  s4:"निवेश और भुगतान", plan:"प्लान", famt:"राशि (₹)", famt_h:"न्यूनतम ₹1,00,000, ₹1,00,000 के गुणक में", est:"आपका अनुमान", est_h:"10% TDS के बाद",
+  s4:"निवेश और भुगतान", plan:"प्लान", famt:"राशि (₹)", famt_h:"कोई भी राशि। किस्तों में भुगतान? यहाँ पूरी राशि लिखें, और अभी जितना भुगतान किया वह “भुगतान राशि” में।", est:"आपका अनुमान", est_h:"10% TDS के बाद",
   fee_only:"केवल Privé सदस्यता (नया निवेश नहीं)",
-  mship:"Privé सदस्यता", mship_h:"Privé प्लान के लिए ज़रूरी।", ms5:"5-वर्षीय सदस्यता — ₹10,000 एक बार (सबसे फ़ायदेमंद)", ms1:"वार्षिक सदस्यता — ₹2,500 प्रति वर्ष", ms0:"मैं पहले से Privé सदस्य हूँ",
+  mship:"Privé सदस्यता", mship_h:"Privé प्लान के लिए ज़रूरी। किसी भी दूसरे प्लान के साथ भी यहाँ जोड़ सकते हैं; शुल्क आपकी कुल राशि में जुड़ जाएगा।", msn:"सदस्यता नहीं", tot_inv:"निवेश", tot_fee:"Privé सदस्यता शुल्क", tot_all:"कुल भुगतान", tot_acc:"कुल राशि हमारे दोनों आधिकारिक खातों में से किसी में भी भेज सकते हैं (बैंक विवरण देखें)।", ms5:"5-वर्षीय सदस्यता — ₹10,000 एक बार (सबसे फ़ायदेमंद)", ms1:"वार्षिक सदस्यता — ₹2,500 प्रति वर्ष", ms0:"मैं पहले से Privé सदस्य हूँ",
   paid:"क्या आपने भुगतान कर दिया है?", paid_y:"हाँ, कर दिया", paid_n:"अभी नहीं — ट्रांसफ़र करके बाद में प्रमाण अपलोड करूँगा",
   mode:"भुगतान का तरीका", pdate:"भुगतान की तारीख", utr:"UTR / रेफ़रेंस / चेक नंबर", pamt:"भुगतान राशि (₹)", d_payment:"भुगतान का प्रमाण (स्क्रीनशॉट / स्लिप)",
   s5:"भुगतान पाने के लिए बैंक खाता", s5_h:"आपका मासिक / वार्षिक भुगतान (और कोई भी रिफ़ंड) इसी खाते में आएगा। खाता आपके अपने नाम पर हो।",
@@ -1563,7 +1580,7 @@ hi:{
   d3:"मैंने ऊपर प्लान विवरण और महत्वपूर्ण शर्तें व सावधानियाँ पढ़ ली हैं, और इस आवेदन के बारे में Richwealth मुझसे WhatsApp / फ़ोन पर संपर्क कर सकता है।",
   submit:"आवेदन जमा करें", saving:"जमा हो रहा है… कृपया रुकें (दस्तावेज़ अपलोड हो रहे हैं)",
   e_req:"कृपया भरें।", e_pick:"कृपया एक चुनें।", e_mob:"कृपया सही मोबाइल नंबर डालें।", e_otp:"6 अंकों का OTP डालें।", e_name:"कृपया पूरा नाम लिखें।",
-  e_email:"कृपया ईमेल जाँचें।", e_pan:"PAN ऐसा होना चाहिए: ABCDE1234F", e_aad:"आधार 12 अंकों का होना चाहिए।", e_amt:"कृपया राशि जाँचें (ऊपर बताए अनुसार न्यूनतम और गुणक)।",
+  e_email:"कृपया ईमेल जाँचें।", e_pan:"PAN ऐसा होना चाहिए: ABCDE1234F", e_aad:"आधार 12 अंकों का होना चाहिए।", e_amt:"कृपया राशि जाँचें (ऊपर बताए अनुसार)।",
   e_acc:"कृपया सही खाता नंबर डालें।", e_acc2:"खाता नंबर मेल नहीं खाते।", e_ifsc:"IFSC ऐसा होना चाहिए: SBIN0001234",
   e_doc:"कृपया अपलोड करें।", e_type:"कृपया फ़ोटो या PDF अपलोड करें।", e_big:"फ़ाइल बहुत बड़ी है (अधिकतम 6 MB)। फ़ोटो अपलोड करें।", e_decl:"कृपया तीनों पर टिक करें।",
   e_server:"माफ़ करें, अभी जमा नहीं हो सका। फिर कोशिश करें।", e_net:"इंटरनेट की समस्या। जाँच कर फिर कोशिश करें।", e_otpexp:"WhatsApp सत्यापन का समय खत्म। कृपया फिर सत्यापित करें।",
@@ -1726,7 +1743,7 @@ gu:{
   pn3:"<b>કોણ જોડાઈ શકે:</b> ઓછામાં ઓછું ₹1,00,000 રોકાણ ધરાવતા રોકાણકાર. નવા રોકાણકાર આ જ અરજીમાં રોકાણ અને સભ્યપદ બંને લઈ શકે.",
   b_eye:"સત્તાવાર બેંક ખાતા", b_h:"ચુકવણી ક્યાં કરવી",
   b_in:"NEFT / RTGS / IMPS / ચેકથી માત્ર તમારા પ્લાન મુજબના નીચેના ખાતામાં ચુકવણી કરો, પછી ફોર્મમાં ચુકવણીનો પુરાવો અપલોડ કરો.",
-  bk_inv:"સ્ટાન્ડર્ડ અને પ્રીમિયમ પ્લાન માટે", bk_prive:"Privé પ્લાન અને Privé સભ્યપદ ફી માટે",
+  bk_inv:"કોઈ પણ પ્લાન માટે (દ્વારકા અને વિશ્રામ: ફક્ત આ જ ખાતું)", bk_prive:"કોઈ પણ પ્લાન અને Privé સભ્યપદ ફી માટે",
   bk_name:"ખાતાનું નામ", bk_bank:"બેંક", bk_acc:"ખાતા નંબર", bk_ifsc:"IFSC", bk_branch:"શાખા", tbc:"તમારા RM આપશે", copy:"કૉપિ", copied:"કૉપિ થયું",
   b_warn:"⚠ માત્ર આ Richwealth કંપની ખાતાઓમાં જ ચુકવણી કરો — કોઈ કર્મચારીના અંગત ખાતા કે UPI માં નહીં. Richwealth ક્યારેય તમારો OTP કે PIN માંગતું નથી.",
   f_eye:"અરજી ફોર્મ", f_h:"અરજી કરો અને KYC પૂરું કરો", f_in:"આ વિગતો બરાબર એ જ રીતે તમારા Certificate of Investment / Privé રસીદ પર છપાશે.",
@@ -1739,9 +1756,9 @@ gu:{
   pan:"PAN નંબર", aad:"આધાર નંબર", addr:"સરનામું", city:"શહેર / ગામ", pin:"પિન કોડ", state:"રાજ્ય",
   s3:"નોમિની", nom:"નોમિનીનું પૂરું નામ", nomrel:"તમારી સાથે સંબંધ", nommob:"નોમિનીનો મોબાઇલ (વૈકલ્પિક)",
   rel:["","પતિ / પત્ની","દીકરો","દીકરી","પિતા","માતા","ભાઈ","બહેન","અન્ય"],
-  s4:"રોકાણ અને ચુકવણી", plan:"પ્લાન", famt:"રકમ (₹)", famt_h:"ઓછામાં ઓછા ₹1,00,000, ₹1,00,000 ના ગુણાંકમાં", est:"તમારો અંદાજ", est_h:"10% TDS પછી",
+  s4:"રોકાણ અને ચુકવણી", plan:"પ્લાન", famt:"રકમ (₹)", famt_h:"કોઈ પણ રકમ. હપ્તામાં ચુકવણી? અહીં પૂરી રકમ લખો, અને હમણાં જેટલી ચૂકવી તે “ચૂકવેલી રકમ” માં.", est:"તમારો અંદાજ", est_h:"10% TDS પછી",
   fee_only:"માત્ર Privé સભ્યપદ (નવું રોકાણ નહીં)",
-  mship:"Privé સભ્યપદ", mship_h:"Privé પ્લાન માટે જરૂરી.", ms5:"5-વર્ષનું સભ્યપદ — ₹10,000 એક વાર (સૌથી ફાયદાકારક)", ms1:"વાર્ષિક સભ્યપદ — ₹2,500 દર વર્ષે", ms0:"હું પહેલેથી Privé સભ્ય છું",
+  mship:"Privé સભ્યપદ", mship_h:"Privé પ્લાન માટે જરૂરી. બીજા કોઈ પણ પ્લાન સાથે પણ અહીં ઉમેરી શકો; ફી આપની કુલ રકમમાં ઉમેરાશે.", msn:"સભ્યપદ નહીં", tot_inv:"રોકાણ", tot_fee:"Privé સભ્યપદ ફી", tot_all:"કુલ ચુકવણી", tot_acc:"કુલ રકમ અમારા બંને સત્તાવાર ખાતામાંથી કોઈ પણ એકમાં મોકલી શકો (બેંક વિગતો જુઓ).", ms5:"5-વર્ષનું સભ્યપદ — ₹10,000 એક વાર (સૌથી ફાયદાકારક)", ms1:"વાર્ષિક સભ્યપદ — ₹2,500 દર વર્ષે", ms0:"હું પહેલેથી Privé સભ્ય છું",
   paid:"શું તમે ચુકવણી કરી દીધી છે?", paid_y:"હા, કરી દીધી", paid_n:"હજી નહીં — ટ્રાન્સફર કરીને પછી પુરાવો અપલોડ કરીશ",
   mode:"ચુકવણીની રીત", pdate:"ચુકવણીની તારીખ", utr:"UTR / રેફરન્સ / ચેક નંબર", pamt:"ચૂકવેલી રકમ (₹)", d_payment:"ચુકવણીનો પુરાવો (સ્ક્રીનશૉટ / સ્લિપ)",
   s5:"ચુકવણી મેળવવા માટે બેંક ખાતું", s5_h:"તમારી માસિક / વાર્ષિક ચુકવણી (અને કોઈપણ રિફંડ) આ ખાતામાં જમા થશે. ખાતું તમારા પોતાના નામે હોવું જોઈએ.",
@@ -1758,7 +1775,7 @@ gu:{
   d3:"મેં ઉપર પ્લાનની વિગતો અને મહત્વની શરતો તથા સાવચેતીઓ વાંચી છે, અને આ અરજી અંગે Richwealth મારો WhatsApp / ફોન પર સંપર્ક કરી શકે છે.",
   submit:"અરજી સબમિટ કરો", saving:"સબમિટ થાય છે… કૃપા કરી રાહ જુઓ (દસ્તાવેજ અપલોડ થાય છે)",
   e_req:"કૃપા કરી ભરો.", e_pick:"કૃપા કરી એક પસંદ કરો.", e_mob:"કૃપા કરી સાચો મોબાઇલ નંબર લખો.", e_otp:"6 અંકનો OTP લખો.", e_name:"કૃપા કરી પૂરું નામ લખો.",
-  e_email:"કૃપા કરી ઇમેઇલ તપાસો.", e_pan:"PAN આવો હોવો જોઈએ: ABCDE1234F", e_aad:"આધાર 12 અંકનો હોવો જોઈએ.", e_amt:"કૃપા કરી રકમ તપાસો (ઉપર બતાવ્યા મુજબ ઓછામાં ઓછી અને ગુણાંક).",
+  e_email:"કૃપા કરી ઇમેઇલ તપાસો.", e_pan:"PAN આવો હોવો જોઈએ: ABCDE1234F", e_aad:"આધાર 12 અંકનો હોવો જોઈએ.", e_amt:"કૃપા કરી રકમ તપાસો (ઉપર બતાવ્યા મુજબ).",
   e_acc:"કૃપા કરી સાચો ખાતા નંબર લખો.", e_acc2:"ખાતા નંબર મેળ ખાતા નથી.", e_ifsc:"IFSC આવો હોવો જોઈએ: SBIN0001234",
   e_doc:"કૃપા કરી અપલોડ કરો.", e_type:"કૃપા કરી ફોટો અથવા PDF અપલોડ કરો.", e_big:"ફાઇલ બહુ મોટી છે (વધુમાં વધુ 6 MB). ફોટો અપલોડ કરો.", e_decl:"કૃપા કરી ત્રણેય પર ટિક કરો.",
   e_server:"માફ કરશો, અત્યારે સબમિટ ન થયું. ફરી પ્રયાસ કરો.", e_net:"ઇન્ટરનેટની સમસ્યા. તપાસીને ફરી પ્રયાસ કરો.", e_otpexp:"WhatsApp ચકાસણીનો સમય પૂરો. કૃપા કરી ફરી ચકાસો.",
@@ -2061,8 +2078,10 @@ function buildSelects(){
   $("f-plan").value = cur;
 }
 function syncForm(){
-  var p = $("f-plan").value, pv = p === "fee" || (PLANS[p] && PLANS[p].pv);
-  $("mshipField").classList.toggle("hide", !pv);
+  var p = $("f-plan").value, pv = p === "fee" || (PLANS[p] && PLANS[p].pv), dwv = p === "dwk" || !!VDP[p];
+  $("mshipField").classList.toggle("hide", dwv);                 // Privé fee can be added to every plan except Dwarka / Vishram
+  $("msNoChip").classList.toggle("hide", pv);                     // Privé plans must choose a membership
+  if (pv && radio("mship") === "No membership") $("msNoChip").querySelector("input").checked = false;
   $("insField").classList.toggle("hide", p !== "dwk");
   var kind = p === "dwk" ? "k-dwk" : VDP[p] ? "k-vd" : p === "fee" ? "k-fee" : (PLANS[p] && PLANS[p].pv) ? "k-pv" : "k-std";
   $("f-plan").className = "in " + kind;
@@ -2075,14 +2094,32 @@ function syncForm(){
   if (p === "fee"){ $("fsum").innerHTML = "<b>Privé</b> — ₹2,500 / ₹10,000"; }
   else if (p === "dwk"){ $("fsum").innerHTML = rs >= DWK.min ? "<b>" + num(rs / DWK.rate) + "</b> " + t("sqft") + (/^Yes/.test(radio("ins")) ? " · " + t("dk_pay") + ": <b>" + inr(rs * 1.1) + "</b>" : "") : "—"; }
   else if (VDP[p]){ $("fsum").innerHTML = vdAmtBad(p, rs) ? "—" : (p === "vd25" ? "<b>" + num(rs / 300000) + "</b> " + t("vd_parts") + " · " : "") + t("vd_rcpt"); }
-  else if (L >= 1){ var r = calc(p, L); $("fsum").innerHTML = "<b>" + inr(r.net) + "</b> " + (r.per === "m" ? t("per_m") : t("per_y")); }
+  else if (rs > 0){ var r = calc(p, L); $("fsum").innerHTML = "<b>" + inr(r.net) + "</b> " + (r.per === "m" ? t("per_m") : t("per_y")); }
   else $("fsum").textContent = "—";
+  updTotal();
   highlightBank();
+}
+function feeNow(){ var m = radio("mship"); return /10,000/.test(m) ? 10000 : /2,500/.test(m) ? 2500 : 0; }
+function totalDue(){
+  var p = $("f-plan").value, dwv = p === "dwk" || !!VDP[p], inv = p === "fee" ? 0 : rupees("f-amt");
+  if (p === "dwk" && /^Yes/.test(radio("ins"))) inv = Math.round(inv * 1.1);
+  return { inv: inv, fee: dwv ? 0 : feeNow(), get all(){ return this.inv + this.fee; } };
+}
+var pamtTouched = false;
+function updTotal(){
+  var T2 = totalDue(), show = T2.all > 0;
+  $("totBox").hidden = !show; if (!show) return;
+  $("totInv").textContent = T2.inv ? inr(T2.inv) : "—";
+  $("totFeeRow").hidden = !T2.fee; $("totFee").textContent = inr(T2.fee);
+  $("totAll").textContent = inr(T2.all);
+  if (!pamtTouched) $("f-pamt").value = num(T2.all);     // pre-fill "Amount paid" with the total (client can change it for a part payment)
 }
 $("f-plan").addEventListener("change", syncForm);
 $("f-amt").addEventListener("input", function(){ syncForm(); });
 $("f-amt").addEventListener("blur", function(){ var v = rupees("f-amt"); this.value = v ? num(v) : ""; syncForm(); });
-document.querySelectorAll('input[name="ins"]').forEach(function(r){ r.addEventListener("change", syncForm); });
+document.querySelectorAll('input[name="ins"],input[name="mship"]').forEach(function(r){ r.addEventListener("change", syncForm); });
+$("f-pamt").addEventListener("input", function(){ pamtTouched = this.value !== ""; });
+$("f-pamt").addEventListener("blur", function(){ var v = rupees("f-pamt"); this.value = v ? num(v) : ""; });
 document.querySelectorAll('input[name="psame"]').forEach(function(r){ r.addEventListener("change", function(){ $("pBox").classList.toggle("hide", radio("psame") !== "Different"); }); });
 function fullName(){ return [val("f-fname"), val("f-mname"), val("f-lname")].filter(Boolean).join(" ").toUpperCase().replace(/\s+/g, " "); }
 function showFull(){ var n = fullName(), b = $("fullname"); b.classList.toggle("hide", !n); b.innerHTML = t("fullname") + ": <b>" + n + "</b>"; }
@@ -2222,7 +2259,7 @@ function checkForm(){
   var p = $("f-plan").value, feeOnly = p === "fee", isPv = feeOnly || (PLANS[p] && PLANS[p].pv);
   var paid = radio("paid") === "Paid", rtype = $("f-rtype").value, needRef = rtype && !/Self|Social|Seminar/.test(rtype);
   var rs = rupees("f-amt"), L = rs / 100000, acc = digits(val("f-bacc")), isDwk = p === "dwk", pdiff = radio("psame") === "Different";
-  var amtBad = feeOnly ? false : isDwk ? (rs < DWK.min || rs % DWK.step !== 0) : VDP[p] ? vdAmtBad(p, rs) : (rs < 100000 || rs % 100000 !== 0);
+  var amtBad = feeOnly ? false : isDwk ? (rs < DWK.min || rs % DWK.step !== 0) : VDP[p] ? vdAmtBad(p, rs) : rs < 1;   // 5-Dec-2026: any amount for regular + Privé plans
   var ok = [
     mark("fname", val("f-fname").length < 1),
     mark("lname", val("f-lname").length < 1),
@@ -2243,7 +2280,7 @@ function checkForm(){
     mark("plan", !p),
     mark("famt", amtBad),
     mark("ins", isDwk && !radio("ins")),
-    mark("mship", isPv && !radio("mship")),
+    mark("mship", (isPv && (!radio("mship") || radio("mship") === "No membership")) || (feeOnly && radio("mship") === "Already a Privé member")),
     mark("paid", !radio("paid")),
     mark("mode", paid && !$("f-mode").value),
     mark("pdate", paid && !val("f-pdate")),
@@ -2284,7 +2321,8 @@ form.addEventListener("submit", function(ev){
     plan:p, plan_name: feeOnly ? "Privé membership only" : isDwk ? "Dwarka Opportunity Land" : isVd ? T.en.vd_opt[VDP[p].n - 1] : T.en[p], amount: feeOnly ? 0 : rs,
     rate: feeOnly || isVd ? "" : isDwk ? "Rs 400 per sq ft" : PLANS[p].r + (PLANS[p].m ? "% per month" : "% per year"), tenure: feeOnly || isDwk || isVd ? "" : PLANS[p].ten,
     est_net: isDwk ? num(rs / DWK.rate) + " sq ft" : p === "vd25" ? num(rs / 300000) + " participation(s)" : isVd ? "Investment receipt" : est ? Math.round(est.net) + (est.per === "m" ? " / month" : " / year") : "",
-    membership: isPv ? radio("mship") : "", dwk_ins: isDwk ? radio("ins") : "",
+    membership: (isDwk || isVd || radio("mship") === "No membership") ? "" : radio("mship"), dwk_ins: isDwk ? radio("ins") : "",
+    prive_fee: isDwk || isVd ? 0 : feeNow(), total_due: totalDue().all,
     paid: radio("paid"), mode: paid ? $("f-mode").value : "", pay_date: paid ? val("f-pdate") : "", utr: paid ? val("f-utr").toUpperCase() : "", pay_amount: paid ? digits(val("f-pamt")) : "",
     b_holder:val("f-bholder").toUpperCase(), b_name:val("f-bname").toUpperCase(), b_acc:acc, ifsc:val("f-ifsc"),
     ref_type:rtype, ref_name: needRef ? val("f-rname").toUpperCase() : "", ref_mob: needRef ? digits(val("f-rmob")) : "", ref_id: needRef ? val("f-rid").toUpperCase() : "",
