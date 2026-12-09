@@ -190,6 +190,9 @@
   .btn:hover{background:var(--gold-dk)}
   .btn:disabled{opacity:.6; cursor:wait}
   .btn.ghost{background:#fff; color:var(--gold-dk); border:1.5px solid var(--gold)}
+  .prive .feehint{margin:16px 0 0; color:#eadfc4; font-size:15px}
+  .prive .btn.ghost{margin-top:8px}
+  .hint.ms24{margin:4px 0 12px; padding:10px 12px; border-radius:10px; background:#faf5e8; border:1px solid #e6d7ad}
 
   /* privé */
   .prive{background:linear-gradient(160deg,var(--esp) 0%,#3d2a1c 60%,#2b1d14 100%); border:1px solid #5a4228; color:#efe6d2}
@@ -385,6 +388,7 @@
   #f-plan option, #f-plan optgroup{font-weight:600}
   #f-plan optgroup.g-std, #f-plan option.o-std{background:#fff4d6; color:#3d2f0a}
   #f-plan optgroup.g-pv, #f-plan option.o-pv{background:#3a281b; color:#f1dfa6}
+  #f-plan optgroup.g-fee, #f-plan option.o-fee{background:#5a4228; color:#f1dfa6}
   #f-plan optgroup.g-dwk, #f-plan option.o-dwk{background:#fff4e8; color:#9a3d06}
   .plantag{display:inline-block; margin-top:6px; border-radius:999px; padding:3px 12px; font-size:13px; font-weight:700}
   .plantag.k-std{background:#fff4d6; color:#5a4510; border:1px solid #e3c87a}
@@ -637,6 +641,8 @@
       <div class="fee"><b class="num-f">₹2,500</b><span data-t="p_f1"></span></div>
       <div class="fee best"><span class="rib" data-t="p_best"></span><b class="num-f">₹10,000</b><span data-t="p_f2"></span></div>
     </div>
+    <p class="hint feehint" data-t="fee_btn_h"></p>
+    <a class="btn ghost" href="#apply" id="usefee" data-t="fee_btn"></a>
     <details class="more"><summary><span class="m" data-t="more_d"></span><span class="l" data-t="less_d"></span></summary>
     <div class="bens" id="bens"></div>
     <div class="pvnote" id="pvnote"></div>
@@ -904,6 +910,7 @@
           </div>
           <span class="err" data-t="e_pick"></span>
         </fieldset>
+        <p class="hint ms24 hide" id="ms24note" data-t="ms24"></p>
         <div class="totbox" id="totBox" hidden aria-live="polite">
           <table><tbody>
             <tr><td data-t="tot_inv"></td><td id="totInv"></td></tr>
@@ -1278,7 +1285,7 @@ en:{
   rv_wait:"Waiting for your WhatsApp message…",
   rv_man:"If WhatsApp did not open, send {c} on WhatsApp to {n} from this number.",
   rv_timeout:"We did not receive your message yet. Tap Continue again.",
-  pg_std:"Regular plans (Standard & Premium)", pg_pv:"Privé plans (members only)", pg_dwk:"Dwarka Opportunity Land",
+  pg_std:"Regular plans (Standard & Premium)", pg_pv:"Privé plans (members only)", pg_fee:"Privé membership fee only", fee_btn:"Pay only the membership fee", fee_btn_h:"Already invested with us? Pay just the Privé fee here — no new investment needed.", ms24:"Privé membership is a 5-year (60-month) programme, so it is not available with 24-month plans. Choose a 60-month plan to add Privé.", pg_dwk:"Dwarka Opportunity Land",
   n8:"Terms",
   cu_eye:"Before you invest",
   cu_h:"Important terms & cautions",
@@ -1367,7 +1374,7 @@ en:{
   s3:"Nominee", nom:"Nominee full name", nomrel:"Relation with you", nommob:"Nominee mobile (optional)",
   rel:["","Spouse","Son","Daughter","Father","Mother","Brother","Sister","Other"],
   s4:"Investment & payment", plan:"Plan", famt:"Amount (₹)", famt_h:"Any amount. Paying in parts? Write the full amount here and what you paid now under Amount paid.", est:"Your estimate", est_h:"After 10% TDS",
-  fee_only:"Privé membership only (no new investment)",
+  fee_only:"Privé fee only — ₹2,500 / ₹10,000",
   mship:"Privé membership", mship_h:"Required for Privé plans. With any other plan you can add it here; the fee is added to your total.", msn:"No membership", tot_inv:"Investment", tot_fee:"Privé membership fee", tot_all:"Total to pay", tot_acc:"You can pay the total into either of our two official accounts (see Bank details).", ms5:"5-Year membership — ₹10,000 one time (best value)", ms1:"Annual membership — ₹2,500 per year", ms0:"I am already a Privé member",
   paid:"Have you already paid?", paid_y:"Yes, paid", paid_n:"Not yet — I will transfer and upload the proof later",
   mode:"Payment mode", pdate:"Payment date", utr:"UTR / reference / cheque no.", pamt:"Amount paid (₹)", d_payment:"Payment proof (screenshot / slip)",
@@ -1473,7 +1480,7 @@ hi:{
   rv_wait:"आपके WhatsApp संदेश का इंतज़ार…",
   rv_man:"अगर WhatsApp नहीं खुला, तो इसी नंबर से {n} पर WhatsApp में {c} भेजें।",
   rv_timeout:"आपका संदेश अभी नहीं मिला। फिर से ‘आगे बढ़ें’ दबाएँ।",
-  pg_std:"नियमित प्लान (स्टैंडर्ड और प्रीमियम)", pg_pv:"Privé प्लान (केवल सदस्य)", pg_dwk:"द्वारका ऑपर्च्युनिटी लैंड",
+  pg_std:"नियमित प्लान (स्टैंडर्ड और प्रीमियम)", pg_pv:"Privé प्लान (केवल सदस्य)", pg_fee:"केवल Privé सदस्यता शुल्क", fee_btn:"केवल सदस्यता शुल्क भरें", fee_btn_h:"पहले से हमारे साथ निवेश है? यहाँ सिर्फ़ Privé शुल्क भरें — नया निवेश ज़रूरी नहीं।", ms24:"Privé सदस्यता 5 साल (60 महीने) का कार्यक्रम है, इसलिए 24 महीने के प्लान के साथ उपलब्ध नहीं है। Privé जोड़ने के लिए 60 महीने का प्लान चुनें।", pg_dwk:"द्वारका ऑपर्च्युनिटी लैंड",
   n8:"शर्तें",
   cu_eye:"निवेश से पहले",
   cu_h:"महत्वपूर्ण शर्तें और सावधानियाँ",
@@ -1562,7 +1569,7 @@ hi:{
   s3:"नॉमिनी", nom:"नॉमिनी का पूरा नाम", nomrel:"आपसे संबंध", nommob:"नॉमिनी का मोबाइल (वैकल्पिक)",
   rel:["","पति / पत्नी","बेटा","बेटी","पिता","माता","भाई","बहन","अन्य"],
   s4:"निवेश और भुगतान", plan:"प्लान", famt:"राशि (₹)", famt_h:"कोई भी राशि। किस्तों में भुगतान? यहाँ पूरी राशि लिखें, और अभी जितना भुगतान किया वह “भुगतान राशि” में।", est:"आपका अनुमान", est_h:"10% TDS के बाद",
-  fee_only:"केवल Privé सदस्यता (नया निवेश नहीं)",
+  fee_only:"केवल Privé शुल्क — ₹2,500 / ₹10,000",
   mship:"Privé सदस्यता", mship_h:"Privé प्लान के लिए ज़रूरी। किसी भी दूसरे प्लान के साथ भी यहाँ जोड़ सकते हैं; शुल्क आपकी कुल राशि में जुड़ जाएगा।", msn:"सदस्यता नहीं", tot_inv:"निवेश", tot_fee:"Privé सदस्यता शुल्क", tot_all:"कुल भुगतान", tot_acc:"कुल राशि हमारे दोनों आधिकारिक खातों में से किसी में भी भेज सकते हैं (बैंक विवरण देखें)।", ms5:"5-वर्षीय सदस्यता — ₹10,000 एक बार (सबसे फ़ायदेमंद)", ms1:"वार्षिक सदस्यता — ₹2,500 प्रति वर्ष", ms0:"मैं पहले से Privé सदस्य हूँ",
   paid:"क्या आपने भुगतान कर दिया है?", paid_y:"हाँ, कर दिया", paid_n:"अभी नहीं — ट्रांसफ़र करके बाद में प्रमाण अपलोड करूँगा",
   mode:"भुगतान का तरीका", pdate:"भुगतान की तारीख", utr:"UTR / रेफ़रेंस / चेक नंबर", pamt:"भुगतान राशि (₹)", d_payment:"भुगतान का प्रमाण (स्क्रीनशॉट / स्लिप)",
@@ -1668,7 +1675,7 @@ gu:{
   rv_wait:"તમારા WhatsApp મેસેજની રાહ…",
   rv_man:"જો WhatsApp ન ખૂલ્યું હોય, તો આ જ નંબર પરથી {n} પર WhatsApp માં {c} મોકલો.",
   rv_timeout:"તમારો મેસેજ હજી મળ્યો નથી. ફરી ‘આગળ વધો’ દબાવો.",
-  pg_std:"નિયમિત પ્લાન (સ્ટાન્ડર્ડ અને પ્રીમિયમ)", pg_pv:"Privé પ્લાન (માત્ર સભ્યો)", pg_dwk:"દ્વારકા ઓપોર્ચ્યુનિટી લેન્ડ",
+  pg_std:"નિયમિત પ્લાન (સ્ટાન્ડર્ડ અને પ્રીમિયમ)", pg_pv:"Privé પ્લાન (માત્ર સભ્યો)", pg_fee:"માત્ર Privé સભ્યપદ ફી", fee_btn:"માત્ર સભ્યપદ ફી ભરો", fee_btn_h:"પહેલેથી અમારી સાથે રોકાણ છે? અહીં ફક્ત Privé ફી ભરો — નવું રોકાણ જરૂરી નથી.", ms24:"Privé સભ્યપદ 5 વર્ષ (60 મહિના)નો કાર્યક્રમ છે, એટલે 24 મહિનાના પ્લાન સાથે મળતું નથી. Privé ઉમેરવા માટે 60 મહિનાનો પ્લાન પસંદ કરો.", pg_dwk:"દ્વારકા ઓપોર્ચ્યુનિટી લેન્ડ",
   n8:"શરતો",
   cu_eye:"રોકાણ પહેલાં",
   cu_h:"મહત્વની શરતો અને સાવચેતીઓ",
@@ -1757,7 +1764,7 @@ gu:{
   s3:"નોમિની", nom:"નોમિનીનું પૂરું નામ", nomrel:"તમારી સાથે સંબંધ", nommob:"નોમિનીનો મોબાઇલ (વૈકલ્પિક)",
   rel:["","પતિ / પત્ની","દીકરો","દીકરી","પિતા","માતા","ભાઈ","બહેન","અન્ય"],
   s4:"રોકાણ અને ચુકવણી", plan:"પ્લાન", famt:"રકમ (₹)", famt_h:"કોઈ પણ રકમ. હપ્તામાં ચુકવણી? અહીં પૂરી રકમ લખો, અને હમણાં જેટલી ચૂકવી તે “ચૂકવેલી રકમ” માં.", est:"તમારો અંદાજ", est_h:"10% TDS પછી",
-  fee_only:"માત્ર Privé સભ્યપદ (નવું રોકાણ નહીં)",
+  fee_only:"માત્ર Privé ફી — ₹2,500 / ₹10,000",
   mship:"Privé સભ્યપદ", mship_h:"Privé પ્લાન માટે જરૂરી. બીજા કોઈ પણ પ્લાન સાથે પણ અહીં ઉમેરી શકો; ફી આપની કુલ રકમમાં ઉમેરાશે.", msn:"સભ્યપદ નહીં", tot_inv:"રોકાણ", tot_fee:"Privé સભ્યપદ ફી", tot_all:"કુલ ચુકવણી", tot_acc:"કુલ રકમ અમારા બંને સત્તાવાર ખાતામાંથી કોઈ પણ એકમાં મોકલી શકો (બેંક વિગતો જુઓ).", ms5:"5-વર્ષનું સભ્યપદ — ₹10,000 એક વાર (સૌથી ફાયદાકારક)", ms1:"વાર્ષિક સભ્યપદ — ₹2,500 દર વર્ષે", ms0:"હું પહેલેથી Privé સભ્ય છું",
   paid:"શું તમે ચુકવણી કરી દીધી છે?", paid_y:"હા, કરી દીધી", paid_n:"હજી નહીં — ટ્રાન્સફર કરીને પછી પુરાવો અપલોડ કરીશ",
   mode:"ચુકવણીની રીત", pdate:"ચુકવણીની તારીખ", utr:"UTR / રેફરન્સ / ચેક નંબર", pamt:"ચૂકવેલી રકમ (₹)", d_payment:"ચુકવણીનો પુરાવો (સ્ક્રીનશૉટ / સ્લિપ)",
@@ -1896,6 +1903,7 @@ $("damt").addEventListener("blur", function(){ setDwk(Math.floor(rupees("damt") 
 $("dminus").onclick = function(){ setDwk(dRs - DWK.step); };
 $("dplus").onclick = function(){ setDwk(dRs + DWK.step); };
 $("vdApply").addEventListener("click", function(){ var k = VD_KEYS[vdSel]; $("f-plan").value = k; $("f-amt").value = num(VDP[k].def); syncForm(); });
+$("usefee").addEventListener("click", function(){ $("f-plan").value = "fee"; syncForm(); });
 $("usedwk").addEventListener("click", function(){ $("f-plan").value = "dwk"; $("f-amt").value = num(dRs); syncForm(); });
 
 /* ===================== PRIVÉ + BANKS + TERMS ===================== */
@@ -2063,7 +2071,7 @@ function buildSelects(){
   fillSelect("f-rtype", rtEn.map(function(v, i){ return [v, rt[i] || v]; }), true);
   var cur = $("f-plan").value || plan;
   var ps = $("f-plan"); ps.innerHTML = "";
-  [["g-std", "pg_std", ["std_m","pre_m","std_a","pre_a"]], ["g-pv", "pg_pv", ["prv_m","prv_a","fee"]], ["g-dwk", "pg_dwkg", ["dwk"].concat(VD_KEYS)]].forEach(function(g){
+  [["g-std", "pg_std", ["std_m","pre_m","std_a","pre_a"]], ["g-pv", "pg_pv", ["prv_m","prv_a"]], ["g-fee", "pg_fee", ["fee"]], ["g-dwk", "pg_dwkg", ["dwk"].concat(VD_KEYS)]].forEach(function(g){
     var og = document.createElement("optgroup"); og.label = t(g[1]); og.className = g[0];
     g[2].forEach(function(k){
       var op = document.createElement("option"); op.value = k; op.className = "o-" + g[0].slice(2);
@@ -2079,14 +2087,17 @@ function buildSelects(){
 }
 function syncForm(){
   var p = $("f-plan").value, pv = p === "fee" || (PLANS[p] && PLANS[p].pv), dwv = p === "dwk" || !!VDP[p];
-  $("mshipField").classList.toggle("hide", dwv);                 // Privé fee can be added to every plan except Dwarka / Vishram
+  var m24 = is24(p);                                              // 9-Dec-2026: Privé is a 60-month programme -> not with 24-month plans
+  $("mshipField").classList.toggle("hide", dwv || m24);           // Privé fee can be added to every plan except Dwarka / Vishram / 24-month
+  $("ms24note").classList.toggle("hide", !m24);
+  if (m24) $("msNoChip").querySelector("input").checked = true;
   $("msNoChip").classList.toggle("hide", pv);                     // Privé plans must choose a membership
   if (pv && radio("mship") === "No membership") $("msNoChip").querySelector("input").checked = false;
   $("insField").classList.toggle("hide", p !== "dwk");
   var kind = p === "dwk" ? "k-dwk" : VDP[p] ? "k-vd" : p === "fee" ? "k-fee" : (PLANS[p] && PLANS[p].pv) ? "k-pv" : "k-std";
   $("f-plan").className = "in " + kind;
   $("plantag").className = "plantag " + kind;
-  $("plantag").textContent = t(kind === "k-dwk" ? "pg_dwk" : kind === "k-vd" ? "vd_h" : kind === "k-std" ? "pg_std" : "pg_pv");
+  $("plantag").textContent = t(kind === "k-dwk" ? "pg_dwk" : kind === "k-vd" ? "vd_h" : kind === "k-std" ? "pg_std" : kind === "k-fee" ? "pg_fee" : "pg_pv");
   $("f-amt").closest(".field").classList.toggle("hide", p === "fee");
   var rs = rupees("f-amt"), L = rs / 100000;
   $("f-amt").closest(".field").querySelector(".hint").textContent = p === "dwk" ? t("dk_famt_h") : VDP[p] ? t("vd_famt")[VDP[p].n - 1] : t("famt_h");
@@ -2099,11 +2110,12 @@ function syncForm(){
   updTotal();
   highlightBank();
 }
+function is24(p){ return !!(PLANS[p] && PLANS[p].ten === 24); }
 function feeNow(){ var m = radio("mship"); return /10,000/.test(m) ? 10000 : /2,500/.test(m) ? 2500 : 0; }
 function totalDue(){
   var p = $("f-plan").value, dwv = p === "dwk" || !!VDP[p], inv = p === "fee" ? 0 : rupees("f-amt");
   if (p === "dwk" && /^Yes/.test(radio("ins"))) inv = Math.round(inv * 1.1);
-  return { inv: inv, fee: dwv ? 0 : feeNow(), get all(){ return this.inv + this.fee; } };
+  return { inv: inv, fee: dwv || is24(p) ? 0 : feeNow(), get all(){ return this.inv + this.fee; } };
 }
 var pamtTouched = false;
 function updTotal(){
@@ -2321,8 +2333,8 @@ form.addEventListener("submit", function(ev){
     plan:p, plan_name: feeOnly ? "Privé membership only" : isDwk ? "Dwarka Opportunity Land" : isVd ? T.en.vd_opt[VDP[p].n - 1] : T.en[p], amount: feeOnly ? 0 : rs,
     rate: feeOnly || isVd ? "" : isDwk ? "Rs 400 per sq ft" : PLANS[p].r + (PLANS[p].m ? "% per month" : "% per year"), tenure: feeOnly || isDwk || isVd ? "" : PLANS[p].ten,
     est_net: isDwk ? num(rs / DWK.rate) + " sq ft" : p === "vd25" ? num(rs / 300000) + " participation(s)" : isVd ? "Investment receipt" : est ? Math.round(est.net) + (est.per === "m" ? " / month" : " / year") : "",
-    membership: (isDwk || isVd || radio("mship") === "No membership") ? "" : radio("mship"), dwk_ins: isDwk ? radio("ins") : "",
-    prive_fee: isDwk || isVd ? 0 : feeNow(), total_due: totalDue().all,
+    membership: (isDwk || isVd || is24(p) || radio("mship") === "No membership") ? "" : radio("mship"), dwk_ins: isDwk ? radio("ins") : "",
+    prive_fee: isDwk || isVd || is24(p) ? 0 : feeNow(), total_due: totalDue().all,
     paid: radio("paid"), mode: paid ? $("f-mode").value : "", pay_date: paid ? val("f-pdate") : "", utr: paid ? val("f-utr").toUpperCase() : "", pay_amount: paid ? digits(val("f-pamt")) : "",
     b_holder:val("f-bholder").toUpperCase(), b_name:val("f-bname").toUpperCase(), b_acc:acc, ifsc:val("f-ifsc"),
     ref_type:rtype, ref_name: needRef ? val("f-rname").toUpperCase() : "", ref_mob: needRef ? digits(val("f-rmob")) : "", ref_id: needRef ? val("f-rid").toUpperCase() : "",
