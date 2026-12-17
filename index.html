@@ -388,6 +388,10 @@
   #f-plan option, #f-plan optgroup{font-weight:600}
   #f-plan optgroup.g-std, #f-plan option.o-std{background:#fff4d6; color:#3d2f0a}
   #f-plan optgroup.g-pv, #f-plan option.o-pv{background:#3a281b; color:#f1dfa6}
+  #f-plan.k-ao{background-color:#3a281b; border-color:#b08d2e; color:#f1dfa6}
+  #f-plan optgroup.g-ao, #f-plan option.o-ao{background:#3a281b; color:#f1dfa6}
+  #f-amt[readonly]{background:#faf5e8}
+  .ao-closed{margin:8px 0 0; font-size:16px; font-weight:600}
   #f-plan optgroup.g-fee, #f-plan option.o-fee{background:#5a4228; color:#f1dfa6}
   #f-plan optgroup.g-dwk, #f-plan option.o-dwk{background:#fff4e8; color:#9a3d06}
   .plantag{display:inline-block; margin-top:6px; border-radius:999px; padding:3px 12px; font-size:13px; font-weight:700}
@@ -688,7 +692,7 @@ reviewing=false;page=i;Array.from(pages.children).forEach((e,k)=>e.hidden=k!==i)
 $a('back').hidden=i===0;$a('next').hidden=i===4;$a('review').hidden=i!==4;language();card.focus({preventScroll:true});card.scrollIntoView({behavior:'instant',block:'start'})
 }
 pages.querySelectorAll('[data-t]').forEach(e=>e.textContent=t(e.dataset.t));const buttons=root.querySelectorAll('.app18start button:first-of-type');
-buttons.forEach(btn=>{btn.onclick=()=>{opener=btn;btn.setAttribute('aria-expanded','true');card.hidden=false;show(page)}});
+buttons.forEach(btn=>{btn.removeAttribute('aria-controls');btn.removeAttribute('aria-expanded');btn.onclick=()=>window.rwApplyAO(btn)});
 $a('close').onclick=()=>{card.hidden=true;buttons.forEach(b=>b.setAttribute('aria-expanded','false'));const back=[...buttons].find(b=>b.offsetWidth)||opener;back.focus({preventScroll:true});back.scrollIntoView({behavior:'instant',block:'center'})};
 $a('next').onclick=()=>{for(const e of pages.children[page].querySelectorAll('input,select')){if(e.required)e.value=e.value.trim();if(!e.reportValidity())return}if(page<4)show(page+1)};
 $a('back').onclick=()=>{if(page>0)show(page-1)};
@@ -1073,6 +1077,7 @@ new MutationObserver(language).observe(document.documentElement,{attributes:true
           <span class="err" data-t="e_pick"></span>
         </fieldset>
         <p class="hint ms24 hide" id="ms24note" data-t="ms24"></p>
+        <p class="hint ms24 hide" id="aonote" data-t="ao_note"></p>
         <div class="totbox" id="totBox" hidden aria-live="polite">
           <table><tbody>
             <tr><td data-t="tot_inv"></td><td id="totInv"></td></tr>
@@ -1343,7 +1348,7 @@ var ENDPOINT = "https://script.google.com/macros/s/AKfycbzSZUWjn-1WeG0ilSSMO5Tmk
 var BANKS = [
   /* from YES Bank statements: RW Investments 10 May-10 Aug 2026.pdf / RW Prive 09 May-06 Aug 2026.pdf */
   { k:"inv",   forPlans:["std_m","pre_m","std_a","pre_a","dwk","vd1","vd2","vd3","vd4","vd25"], name:"RICHWEALTH INVESTMENTS", bank:"YES Bank", acc:"053363700000537", ifsc:"YESB0000533", branch:"Jamnagar (Park Colony)" },
-  { k:"prive", forPlans:["prv_m","prv_a","fee"],          name:"RICHWEALTH PRIVE",       bank:"YES Bank", acc:"053327000000661", ifsc:"YESB0000533", branch:"Jamnagar (Park Colony)" }
+  { k:"prive", forPlans:["prv_m","prv_a","fee","app18"],          name:"RICHWEALTH PRIVE",       bank:"YES Bank", acc:"053327000000661", ifsc:"YESB0000533", branch:"Jamnagar (Park Colony)" }
 ];
 var PLANS = {
   std_m:{ m:true,  r:1.25,  ten:24, pay:"10th", roi:15 },
@@ -1351,8 +1356,13 @@ var PLANS = {
   std_a:{ m:false, r:16.25, ten:24, pay:"yr",   roi:16.25 },
   pre_a:{ m:false, r:19.5,  ten:60, pay:"yr",   roi:19.5 },
   prv_m:{ m:true,  r:2,     ten:60, pay:"1st",  roi:24, pv:true },
-  prv_a:{ m:false, r:26,    ten:60, pay:"yr",   roi:26, pv:true }
+  prv_a:{ m:false, r:26,    ten:60, pay:"yr",   roi:26, pv:true },
+  app18:{ m:true,  r:2,     ten:18, pay:"10th", roi:24, ao:true }   // App Offer: exactly Rs 1,00,000, RP account only
 };
+var AO = { amt:100000, from:"2026-12-18", to:"2027-01-26" };
+function isAO(p){ return p === "app18"; }
+function aoOpen(){ if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) return true;
+  var d = new Date(Date.now() + 330 * 60000).toISOString().slice(0, 10); return d >= AO.from && d <= AO.to; }
 var ORDER = ["std_m","pre_m","std_a","pre_a","prv_m","prv_a"];
 var DWK = { rate:400, min:400000, step:400000 };   // Dwarka Opportunity Land
 // Vishram Dwarka villa plans: min = EOI, def = amount pre-filled from the plan card; all paid ONLY into RI YES
@@ -1448,7 +1458,7 @@ en:{
   rv_wait:"Waiting for your WhatsApp message…",
   rv_man:"If WhatsApp did not open, send {c} on WhatsApp to {n} from this number.",
   rv_timeout:"We did not receive your message yet. Tap Continue again.",
-  pg_std:"Regular plans (Standard & Premium)", pg_pv:"Privé plans (members only)", pg_fee:"Privé membership fee only", fee_btn:"Pay only the membership fee", fee_btn_h:"Already invested with us? Pay just the Privé fee here — no new investment needed.", ms24:"Privé membership is a 5-year (60-month) programme, so it is not available with 24-month plans. Choose a 60-month plan to add Privé.", pg_dwk:"Dwarka Opportunity Land",
+  pg_std:"Regular plans (Standard & Premium)", pg_pv:"Privé plans (members only)", pg_fee:"Privé membership fee only", fee_btn:"Pay only the membership fee", fee_btn_h:"Already invested with us? Pay just the Privé fee here — no new investment needed.", pg_ao:"App Offer (18 Dec – 26 Jan)", app18:"App Offer 18 Months", ao_opt:"App Offer — ₹1,00,000 · 2%/month", ao_note:"App Offer: invest exactly ₹1,00,000 for 18 months at 2% a month, paid on the 10th. Pay only into the Richwealth Privé account (YES Bank 053327000000661). One App Offer investment per PAN. The Privé fee cannot be added here.", ao_famt:"Fixed at ₹1,00,000 for the App Offer.", ao_closed:"The App Offer is open from 18 December 2026 to 26 January 2027.", ms24:"Privé membership is a 5-year (60-month) programme, so it is not available with 24-month plans. Choose a 60-month plan to add Privé.", pg_dwk:"Dwarka Opportunity Land",
   n8:"Terms",
   cu_eye:"Before you invest",
   cu_h:"Important terms & cautions",
@@ -1643,7 +1653,7 @@ hi:{
   rv_wait:"आपके WhatsApp संदेश का इंतज़ार…",
   rv_man:"अगर WhatsApp नहीं खुला, तो इसी नंबर से {n} पर WhatsApp में {c} भेजें।",
   rv_timeout:"आपका संदेश अभी नहीं मिला। फिर से ‘आगे बढ़ें’ दबाएँ।",
-  pg_std:"नियमित प्लान (स्टैंडर्ड और प्रीमियम)", pg_pv:"Privé प्लान (केवल सदस्य)", pg_fee:"केवल Privé सदस्यता शुल्क", fee_btn:"केवल सदस्यता शुल्क भरें", fee_btn_h:"पहले से हमारे साथ निवेश है? यहाँ सिर्फ़ Privé शुल्क भरें — नया निवेश ज़रूरी नहीं।", ms24:"Privé सदस्यता 5 साल (60 महीने) का कार्यक्रम है, इसलिए 24 महीने के प्लान के साथ उपलब्ध नहीं है। Privé जोड़ने के लिए 60 महीने का प्लान चुनें।", pg_dwk:"द्वारका ऑपर्च्युनिटी लैंड",
+  pg_std:"नियमित प्लान (स्टैंडर्ड और प्रीमियम)", pg_pv:"Privé प्लान (केवल सदस्य)", pg_fee:"केवल Privé सदस्यता शुल्क", fee_btn:"केवल सदस्यता शुल्क भरें", fee_btn_h:"पहले से हमारे साथ निवेश है? यहाँ सिर्फ़ Privé शुल्क भरें — नया निवेश ज़रूरी नहीं।", pg_ao:"ऐप ऑफ़र (18 दिसं – 26 जन)", app18:"ऐप ऑफ़र 18 महीने", ao_opt:"ऐप ऑफ़र — ₹1,00,000 · 2% मासिक", ao_note:"ऐप ऑफ़र: ठीक ₹1,00,000, 18 महीने के लिए, हर महीने 2%, भुगतान हर महीने की 10 तारीख को। राशि केवल Richwealth Privé खाते (YES Bank 053327000000661) में जमा करें। एक PAN पर एक ही ऐप ऑफ़र निवेश। यहाँ Privé शुल्क नहीं जोड़ा जा सकता।", ao_famt:"ऐप ऑफ़र के लिए राशि ₹1,00,000 तय है।", ao_closed:"ऐप ऑफ़र 18 दिसंबर 2026 से 26 जनवरी 2027 तक खुला है।", ms24:"Privé सदस्यता 5 साल (60 महीने) का कार्यक्रम है, इसलिए 24 महीने के प्लान के साथ उपलब्ध नहीं है। Privé जोड़ने के लिए 60 महीने का प्लान चुनें।", pg_dwk:"द्वारका ऑपर्च्युनिटी लैंड",
   n8:"शर्तें",
   cu_eye:"निवेश से पहले",
   cu_h:"महत्वपूर्ण शर्तें और सावधानियाँ",
@@ -1838,7 +1848,7 @@ gu:{
   rv_wait:"તમારા WhatsApp મેસેજની રાહ…",
   rv_man:"જો WhatsApp ન ખૂલ્યું હોય, તો આ જ નંબર પરથી {n} પર WhatsApp માં {c} મોકલો.",
   rv_timeout:"તમારો મેસેજ હજી મળ્યો નથી. ફરી ‘આગળ વધો’ દબાવો.",
-  pg_std:"નિયમિત પ્લાન (સ્ટાન્ડર્ડ અને પ્રીમિયમ)", pg_pv:"Privé પ્લાન (માત્ર સભ્યો)", pg_fee:"માત્ર Privé સભ્યપદ ફી", fee_btn:"માત્ર સભ્યપદ ફી ભરો", fee_btn_h:"પહેલેથી અમારી સાથે રોકાણ છે? અહીં ફક્ત Privé ફી ભરો — નવું રોકાણ જરૂરી નથી.", ms24:"Privé સભ્યપદ 5 વર્ષ (60 મહિના)નો કાર્યક્રમ છે, એટલે 24 મહિનાના પ્લાન સાથે મળતું નથી. Privé ઉમેરવા માટે 60 મહિનાનો પ્લાન પસંદ કરો.", pg_dwk:"દ્વારકા ઓપોર્ચ્યુનિટી લેન્ડ",
+  pg_std:"નિયમિત પ્લાન (સ્ટાન્ડર્ડ અને પ્રીમિયમ)", pg_pv:"Privé પ્લાન (માત્ર સભ્યો)", pg_fee:"માત્ર Privé સભ્યપદ ફી", fee_btn:"માત્ર સભ્યપદ ફી ભરો", fee_btn_h:"પહેલેથી અમારી સાથે રોકાણ છે? અહીં ફક્ત Privé ફી ભરો — નવું રોકાણ જરૂરી નથી.", pg_ao:"ઍપ ઑફર (18 ડિસે – 26 જાન્યુ)", app18:"ઍપ ઑફર 18 મહિના", ao_opt:"ઍપ ઑફર — ₹1,00,000 · 2% માસિક", ao_note:"ઍપ ઑફર: ચોક્કસ ₹1,00,000, 18 મહિના માટે, દર મહિને 2%, ચુકવણી દર મહિનાની 10 તારીખે. રકમ માત્ર Richwealth Privé ખાતામાં (YES Bank 053327000000661) જમા કરો. એક PAN પર એક જ ઍપ ઑફર રોકાણ. અહીં Privé ફી ઉમેરી શકાતી નથી.", ao_famt:"ઍપ ઑફર માટે રકમ ₹1,00,000 નક્કી છે.", ao_closed:"ઍપ ઑફર 18 ડિસેમ્બર 2026 થી 26 જાન્યુઆરી 2027 સુધી ખુલ્લી છે.", ms24:"Privé સભ્યપદ 5 વર્ષ (60 મહિના)નો કાર્યક્રમ છે, એટલે 24 મહિનાના પ્લાન સાથે મળતું નથી. Privé ઉમેરવા માટે 60 મહિનાનો પ્લાન પસંદ કરો.", pg_dwk:"દ્વારકા ઓપોર્ચ્યુનિટી લેન્ડ",
   n8:"શરતો",
   cu_eye:"રોકાણ પહેલાં",
   cu_h:"મહત્વની શરતો અને સાવચેતીઓ",
@@ -2151,7 +2161,7 @@ function highlightBank(){
   BANKS.forEach(function(B){
     var el = $("bank-" + B.k); if (!el) return;
     el.classList.toggle("on", B.forPlans.indexOf(p) >= 0);
-    el.classList.toggle("hide", dw && B.forPlans.indexOf("dwk") < 0);      // Dwarka: only the RI account is shown
+    el.classList.toggle("hide", (dw && B.forPlans.indexOf("dwk") < 0) || (isAO(p) && B.k !== "prive"));   // App Offer: only the RP account      // Dwarka: only the RI account is shown
     var h = el.querySelector("h3"); if (h) h.textContent = dw && B.k === "inv" ? t(p === "dwk" ? "dk_bank" : "vd_bank") : t("bk_" + B.k);
   });
 }
@@ -2234,13 +2244,14 @@ function buildSelects(){
   fillSelect("f-rtype", rtEn.map(function(v, i){ return [v, rt[i] || v]; }), true);
   var cur = $("f-plan").value || plan;
   var ps = $("f-plan"); ps.innerHTML = "";
-  [["g-std", "pg_std", ["std_m","pre_m","std_a","pre_a"]], ["g-pv", "pg_pv", ["prv_m","prv_a"]], ["g-fee", "pg_fee", ["fee"]], ["g-dwk", "pg_dwkg", ["dwk"].concat(VD_KEYS)]].forEach(function(g){
+  [["g-std", "pg_std", ["std_m","pre_m","std_a","pre_a"]], ["g-pv", "pg_pv", ["prv_m","prv_a"]], ["g-fee", "pg_fee", ["fee"]], ["g-dwk", "pg_dwkg", ["dwk"].concat(VD_KEYS)]].concat(aoOpen() ? [["g-ao", "pg_ao", ["app18"]]] : []).forEach(function(g){
     var og = document.createElement("optgroup"); og.label = t(g[1]); og.className = g[0];
     g[2].forEach(function(k){
       var op = document.createElement("option"); op.value = k; op.className = "o-" + g[0].slice(2);
       if (k === "fee") op.textContent = t("fee_only");
       else if (k === "dwk") op.textContent = t("dwk") + " · ₹400";
       else if (VDP[k]) op.textContent = t("vd_opt")[VDP[k].n - 1];
+      else if (isAO(k)) op.textContent = t("ao_opt");
       else { var P = PLANS[k]; op.textContent = t(k) + " — " + P.r + "% " + (P.m ? t("per_m") : t("per_y")); }
       og.appendChild(op);
     });
@@ -2250,20 +2261,22 @@ function buildSelects(){
 }
 function syncForm(){
   var p = $("f-plan").value, pv = p === "fee" || (PLANS[p] && PLANS[p].pv), dwv = p === "dwk" || !!VDP[p];
-  var m24 = is24(p);                                              // 9-Dec-2026: Privé is a 60-month programme -> not with 24-month plans
-  $("mshipField").classList.toggle("hide", dwv || m24);           // Privé fee can be added to every plan except Dwarka / Vishram / 24-month
+  var m24 = is24(p), ao = isAO(p);                                              // 9-Dec-2026: Privé is a 60-month programme -> not with 24-month plans
+  $("mshipField").classList.toggle("hide", dwv || m24 || ao);           // Privé fee can be added to every plan except Dwarka / Vishram / 24-month
   $("ms24note").classList.toggle("hide", !m24);
-  if (m24) $("msNoChip").querySelector("input").checked = true;
+  $("aonote").classList.toggle("hide", !ao);
+  if (m24 || ao) $("msNoChip").querySelector("input").checked = true;
+  $("f-amt").readOnly = ao; if (ao) $("f-amt").value = num(AO.amt);
   $("msNoChip").classList.toggle("hide", pv);                     // Privé plans must choose a membership
   if (pv && radio("mship") === "No membership") $("msNoChip").querySelector("input").checked = false;
   $("insField").classList.toggle("hide", p !== "dwk");
-  var kind = p === "dwk" ? "k-dwk" : VDP[p] ? "k-vd" : p === "fee" ? "k-fee" : (PLANS[p] && PLANS[p].pv) ? "k-pv" : "k-std";
+  var kind = ao ? "k-ao" : p === "dwk" ? "k-dwk" : VDP[p] ? "k-vd" : p === "fee" ? "k-fee" : (PLANS[p] && PLANS[p].pv) ? "k-pv" : "k-std";
   $("f-plan").className = "in " + kind;
   $("plantag").className = "plantag " + kind;
-  $("plantag").textContent = t(kind === "k-dwk" ? "pg_dwk" : kind === "k-vd" ? "vd_h" : kind === "k-std" ? "pg_std" : kind === "k-fee" ? "pg_fee" : "pg_pv");
+  $("plantag").textContent = t(kind === "k-ao" ? "pg_ao" : kind === "k-dwk" ? "pg_dwk" : kind === "k-vd" ? "vd_h" : kind === "k-std" ? "pg_std" : kind === "k-fee" ? "pg_fee" : "pg_pv");
   $("f-amt").closest(".field").classList.toggle("hide", p === "fee");
   var rs = rupees("f-amt"), L = rs / 100000;
-  $("f-amt").closest(".field").querySelector(".hint").textContent = p === "dwk" ? t("dk_famt_h") : VDP[p] ? t("vd_famt")[VDP[p].n - 1] : t("famt_h");
+  $("f-amt").closest(".field").querySelector(".hint").textContent = ao ? t("ao_famt") : p === "dwk" ? t("dk_famt_h") : VDP[p] ? t("vd_famt")[VDP[p].n - 1] : t("famt_h");
   $("fsum").previousElementSibling.textContent = p === "dwk" ? t("dk_area") : VDP[p] ? t("vd_sum_h") : t("est_h");
   if (p === "fee"){ $("fsum").innerHTML = "<b>Privé</b> — ₹2,500 / ₹10,000"; }
   else if (p === "dwk"){ $("fsum").innerHTML = rs >= DWK.min ? "<b>" + num(rs / DWK.rate) + "</b> " + t("sqft") + (/^Yes/.test(radio("ins")) ? " · " + t("dk_pay") + ": <b>" + inr(rs * 1.1) + "</b>" : "") : "—"; }
@@ -2278,7 +2291,7 @@ function feeNow(){ var m = radio("mship"); return /10,000/.test(m) ? 10000 : /2,
 function totalDue(){
   var p = $("f-plan").value, dwv = p === "dwk" || !!VDP[p], inv = p === "fee" ? 0 : rupees("f-amt");
   if (p === "dwk" && /^Yes/.test(radio("ins"))) inv = Math.round(inv * 1.1);
-  return { inv: inv, fee: dwv || is24(p) ? 0 : feeNow(), get all(){ return this.inv + this.fee; } };
+  return { inv: inv, fee: dwv || is24(p) || isAO(p) ? 0 : feeNow(), get all(){ return this.inv + this.fee; } };
 }
 var pamtTouched = false;
 function updTotal(){
@@ -2434,7 +2447,7 @@ function checkForm(){
   var p = $("f-plan").value, feeOnly = p === "fee", isPv = feeOnly || (PLANS[p] && PLANS[p].pv);
   var paid = radio("paid") === "Paid", rtype = $("f-rtype").value, needRef = rtype && !/Self|Social|Seminar/.test(rtype);
   var rs = rupees("f-amt"), L = rs / 100000, acc = digits(val("f-bacc")), isDwk = p === "dwk", pdiff = radio("psame") === "Different";
-  var amtBad = feeOnly ? false : isDwk ? (rs < DWK.min || rs % DWK.step !== 0) : VDP[p] ? vdAmtBad(p, rs) : rs < 1;   // 5-Dec-2026: any amount for regular + Privé plans
+  var amtBad = feeOnly ? false : isAO(p) ? rs !== AO.amt || !aoOpen() : isDwk ? (rs < DWK.min || rs % DWK.step !== 0) : VDP[p] ? vdAmtBad(p, rs) : rs < 1;   // 5-Dec-2026: any amount for regular + Privé plans
   var ok = [
     mark("fname", val("f-fname").length < 1),
     mark("lname", val("f-lname").length < 1),
@@ -2496,8 +2509,8 @@ form.addEventListener("submit", function(ev){
     plan:p, plan_name: feeOnly ? "Privé membership only" : isDwk ? "Dwarka Opportunity Land" : isVd ? T.en.vd_opt[VDP[p].n - 1] : T.en[p], amount: feeOnly ? 0 : rs,
     rate: feeOnly || isVd ? "" : isDwk ? "Rs 400 per sq ft" : PLANS[p].r + (PLANS[p].m ? "% per month" : "% per year"), tenure: feeOnly || isDwk || isVd ? "" : PLANS[p].ten,
     est_net: isDwk ? num(rs / DWK.rate) + " sq ft" : p === "vd25" ? num(rs / 300000) + " participation(s)" : isVd ? "Investment receipt" : est ? Math.round(est.net) + (est.per === "m" ? " / month" : " / year") : "",
-    membership: (isDwk || isVd || is24(p) || radio("mship") === "No membership") ? "" : radio("mship"), dwk_ins: isDwk ? radio("ins") : "",
-    prive_fee: isDwk || isVd || is24(p) ? 0 : feeNow(), total_due: totalDue().all,
+    membership: (isDwk || isVd || is24(p) || isAO(p) || radio("mship") === "No membership") ? "" : radio("mship"), dwk_ins: isDwk ? radio("ins") : "",
+    prive_fee: isDwk || isVd || is24(p) || isAO(p) ? 0 : feeNow(), total_due: totalDue().all,
     paid: radio("paid"), mode: paid ? $("f-mode").value : "", pay_date: paid ? val("f-pdate") : "", utr: paid ? val("f-utr").toUpperCase() : "", pay_amount: paid ? digits(val("f-pamt")) : "",
     b_holder:val("f-bholder").toUpperCase(), b_name:val("f-bname").toUpperCase(), b_acc:acc, ifsc:val("f-ifsc"),
     ref_type:rtype, ref_name: needRef ? val("f-rname").toUpperCase() : "", ref_mob: needRef ? digits(val("f-rmob")) : "", ref_id: needRef ? val("f-rid").toUpperCase() : "",
@@ -2600,6 +2613,16 @@ $("wzNext").addEventListener("click", function(){
 $("wzBack").addEventListener("click", function(){ wzShow(wzI - 1, true); });
 wzShow(0);
 
+/* App Offer tab -> the same application form as every other plan (17-Dec-2026) */
+window.rwApplyAO = function(btn){
+  if (!aoOpen()){ var n = btn.parentNode.querySelector(".ao-closed");
+    if (!n){ n = document.createElement("p"); n.className = "ao-closed"; n.setAttribute("role", "status"); btn.insertAdjacentElement("afterend", n); }
+    n.textContent = t("ao_closed"); return; }
+  buildSelects(); $("f-plan").value = "app18"; syncForm();
+  var el = $("apply"), pn = el && el.closest(".panel"); if (pn) goTab(pn.id.slice(4), el);
+  wzShow(1, true);
+};
+
 /* ===================== INIT ===================== */
 (function(){
   if (PREVIEW) $("pvbar").classList.remove("hide");
@@ -2607,12 +2630,13 @@ wzShow(0);
   var saved = ""; try { saved = localStorage.getItem("rw_inv_lang") || ""; } catch(e){}
   var q = new URLSearchParams(location.search);
   var ql = q.get("lang"), qp = q.get("plan"), qr = q.get("ref");
-  if (qp && PLANS[qp]) plan = qp;
+  if (qp && PLANS[qp] && !isAO(qp)) plan = qp;
   $("f-plan").value = plan;
   setLang(ql || saved || "en");
   $("f-plan").value = plan; $("f-amt").value = num(lakhs * 100000); syncForm();
   if (qp === "dwk"){ $("f-plan").value = "dwk"; $("f-amt").value = num(DWK.min); syncForm(); }
   if (qp && VDP[qp]){ $("f-plan").value = qp; $("f-amt").value = num(VDP[qp].def); syncForm(); }
+  if (isAO(qp) && aoOpen()){ $("f-plan").value = "app18"; syncForm(); }
   if (!(ql || saved)) $("gate").hidden = false;
   var v = null; try { v = JSON.parse(localStorage.getItem("rw_inv_v") || "null"); } catch(e){}
   if (v && v.m && Date.now() - v.at < 3*3600*1000){ otpToken = v.t || ""; otpOff = !!v.off; cc.value = v.cc; $("f-mob").value = v.m; showVerified(); }
