@@ -1,0 +1,3 @@
+/* Campaign palette sampled from Directory-App-theme-HD.pdf, page 1 */
+#app-offer,.tabbar a[data-tab="appoffer"]{--app-green:rgb(11,61,46);--app-jade:rgb(20,86,62);--app-paper:rgb(250,247,240);--app-sand:rgb(242,237,223);--app-edge:rgb(229,223,208);--app-gold:rgb(201,169,97);--app-ink:rgb(43,42,41);--app-pale:rgb(229,214,168);}
+#app-offer,.tabbar a[data-tab="appoffer"]{--rw-font-display:var(--head);--rw-font-ui:"Noto Sans","Noto Sans Gujarati","Noto Sans Devanagari",var(--body)}
