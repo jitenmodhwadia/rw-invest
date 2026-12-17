@@ -1181,6 +1181,7 @@ new MutationObserver(language).observe(document.documentElement,{attributes:true
         <div class="field" data-k="rtype">
           <label for="f-rtype"><span data-t="rtype"></span> <span class="req">*</span></label>
           <select id="f-rtype" class="in"></select>
+          <span class="hint hide" id="aoref" data-t="ao_ref"></span>
           <span class="err" data-t="e_req"></span>
         </div>
         <div id="refBox" class="hide">
@@ -1361,6 +1362,7 @@ var PLANS = {
 };
 var AO = { amt:100000, from:"2026-12-18", to:"2027-01-26" };
 function isAO(p){ return p === "app18"; }
+var AO_REF = /employee|Priv|Existing/;   // App Offer: introduced by a Richwealth employee / RM or an existing investor
 function aoOpen(){ if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) return true;
   var d = new Date(Date.now() + 330 * 60000).toISOString().slice(0, 10); return d >= AO.from && d <= AO.to; }
 var ORDER = ["std_m","pre_m","std_a","pre_a","prv_m","prv_a"];
@@ -1458,7 +1460,7 @@ en:{
   rv_wait:"Waiting for your WhatsApp message…",
   rv_man:"If WhatsApp did not open, send {c} on WhatsApp to {n} from this number.",
   rv_timeout:"We did not receive your message yet. Tap Continue again.",
-  pg_std:"Regular plans (Standard & Premium)", pg_pv:"Privé plans (members only)", pg_fee:"Privé membership fee only", fee_btn:"Pay only the membership fee", fee_btn_h:"Already invested with us? Pay just the Privé fee here — no new investment needed.", pg_ao:"App Offer (18 Dec – 26 Jan)", app18:"App Offer 18 Months", ao_opt:"App Offer — ₹1,00,000 · 2%/month", ao_note:"App Offer: invest exactly ₹1,00,000 for 18 months at 2% a month, paid on the 10th. Pay only into the Richwealth Privé account (YES Bank 053327000000661). One App Offer investment per PAN. The Privé fee cannot be added here.", ao_famt:"Fixed at ₹1,00,000 for the App Offer.", ao_closed:"The App Offer is open from 18 December 2026 to 26 January 2027.", ms24:"Privé membership is a 5-year (60-month) programme, so it is not available with 24-month plans. Choose a 60-month plan to add Privé.", pg_dwk:"Dwarka Opportunity Land",
+  pg_std:"Regular plans (Standard & Premium)", pg_pv:"Privé plans (members only)", pg_fee:"Privé membership fee only", fee_btn:"Pay only the membership fee", fee_btn_h:"Already invested with us? Pay just the Privé fee here — no new investment needed.", pg_ao:"App Offer (18 Dec – 26 Jan)", app18:"App Offer 18 Months", ao_opt:"App Offer — ₹1,00,000 · 2%/month", ao_note:"App Offer: invest exactly ₹1,00,000 for 18 months at 2% a month, paid on the 10th. Pay only into the Richwealth Privé account (YES Bank 053327000000661). One App Offer investment per PAN. The Privé fee cannot be added here.", ao_famt:"Fixed at ₹1,00,000 for the App Offer.", ao_closed:"The App Offer is open from 18 December 2026 to 26 January 2027.", ao_ref:"App Offer: choose the Richwealth employee / RM or the existing investor who introduced you, and give their name and mobile. Existing investors: choose the person who told you about this offer.", ms24:"Privé membership is a 5-year (60-month) programme, so it is not available with 24-month plans. Choose a 60-month plan to add Privé.", pg_dwk:"Dwarka Opportunity Land",
   n8:"Terms",
   cu_eye:"Before you invest",
   cu_h:"Important terms & cautions",
@@ -1653,7 +1655,7 @@ hi:{
   rv_wait:"आपके WhatsApp संदेश का इंतज़ार…",
   rv_man:"अगर WhatsApp नहीं खुला, तो इसी नंबर से {n} पर WhatsApp में {c} भेजें।",
   rv_timeout:"आपका संदेश अभी नहीं मिला। फिर से ‘आगे बढ़ें’ दबाएँ।",
-  pg_std:"नियमित प्लान (स्टैंडर्ड और प्रीमियम)", pg_pv:"Privé प्लान (केवल सदस्य)", pg_fee:"केवल Privé सदस्यता शुल्क", fee_btn:"केवल सदस्यता शुल्क भरें", fee_btn_h:"पहले से हमारे साथ निवेश है? यहाँ सिर्फ़ Privé शुल्क भरें — नया निवेश ज़रूरी नहीं।", pg_ao:"ऐप ऑफ़र (18 दिसं – 26 जन)", app18:"ऐप ऑफ़र 18 महीने", ao_opt:"ऐप ऑफ़र — ₹1,00,000 · 2% मासिक", ao_note:"ऐप ऑफ़र: ठीक ₹1,00,000, 18 महीने के लिए, हर महीने 2%, भुगतान हर महीने की 10 तारीख को। राशि केवल Richwealth Privé खाते (YES Bank 053327000000661) में जमा करें। एक PAN पर एक ही ऐप ऑफ़र निवेश। यहाँ Privé शुल्क नहीं जोड़ा जा सकता।", ao_famt:"ऐप ऑफ़र के लिए राशि ₹1,00,000 तय है।", ao_closed:"ऐप ऑफ़र 18 दिसंबर 2026 से 26 जनवरी 2027 तक खुला है।", ms24:"Privé सदस्यता 5 साल (60 महीने) का कार्यक्रम है, इसलिए 24 महीने के प्लान के साथ उपलब्ध नहीं है। Privé जोड़ने के लिए 60 महीने का प्लान चुनें।", pg_dwk:"द्वारका ऑपर्च्युनिटी लैंड",
+  pg_std:"नियमित प्लान (स्टैंडर्ड और प्रीमियम)", pg_pv:"Privé प्लान (केवल सदस्य)", pg_fee:"केवल Privé सदस्यता शुल्क", fee_btn:"केवल सदस्यता शुल्क भरें", fee_btn_h:"पहले से हमारे साथ निवेश है? यहाँ सिर्फ़ Privé शुल्क भरें — नया निवेश ज़रूरी नहीं।", pg_ao:"ऐप ऑफ़र (18 दिसं – 26 जन)", app18:"ऐप ऑफ़र 18 महीने", ao_opt:"ऐप ऑफ़र — ₹1,00,000 · 2% मासिक", ao_note:"ऐप ऑफ़र: ठीक ₹1,00,000, 18 महीने के लिए, हर महीने 2%, भुगतान हर महीने की 10 तारीख को। राशि केवल Richwealth Privé खाते (YES Bank 053327000000661) में जमा करें। एक PAN पर एक ही ऐप ऑफ़र निवेश। यहाँ Privé शुल्क नहीं जोड़ा जा सकता।", ao_famt:"ऐप ऑफ़र के लिए राशि ₹1,00,000 तय है।", ao_closed:"ऐप ऑफ़र 18 दिसंबर 2026 से 26 जनवरी 2027 तक खुला है।", ao_ref:"ऐप ऑफ़र: आपको जिसने परिचय कराया, वह Richwealth कर्मचारी / RM या मौजूदा निवेशक चुनें और उनका नाम व मोबाइल लिखें। मौजूदा निवेशक: जिसने आपको यह ऑफ़र बताया, उन्हें चुनें।", ms24:"Privé सदस्यता 5 साल (60 महीने) का कार्यक्रम है, इसलिए 24 महीने के प्लान के साथ उपलब्ध नहीं है। Privé जोड़ने के लिए 60 महीने का प्लान चुनें।", pg_dwk:"द्वारका ऑपर्च्युनिटी लैंड",
   n8:"शर्तें",
   cu_eye:"निवेश से पहले",
   cu_h:"महत्वपूर्ण शर्तें और सावधानियाँ",
@@ -1848,7 +1850,7 @@ gu:{
   rv_wait:"તમારા WhatsApp મેસેજની રાહ…",
   rv_man:"જો WhatsApp ન ખૂલ્યું હોય, તો આ જ નંબર પરથી {n} પર WhatsApp માં {c} મોકલો.",
   rv_timeout:"તમારો મેસેજ હજી મળ્યો નથી. ફરી ‘આગળ વધો’ દબાવો.",
-  pg_std:"નિયમિત પ્લાન (સ્ટાન્ડર્ડ અને પ્રીમિયમ)", pg_pv:"Privé પ્લાન (માત્ર સભ્યો)", pg_fee:"માત્ર Privé સભ્યપદ ફી", fee_btn:"માત્ર સભ્યપદ ફી ભરો", fee_btn_h:"પહેલેથી અમારી સાથે રોકાણ છે? અહીં ફક્ત Privé ફી ભરો — નવું રોકાણ જરૂરી નથી.", pg_ao:"ઍપ ઑફર (18 ડિસે – 26 જાન્યુ)", app18:"ઍપ ઑફર 18 મહિના", ao_opt:"ઍપ ઑફર — ₹1,00,000 · 2% માસિક", ao_note:"ઍપ ઑફર: ચોક્કસ ₹1,00,000, 18 મહિના માટે, દર મહિને 2%, ચુકવણી દર મહિનાની 10 તારીખે. રકમ માત્ર Richwealth Privé ખાતામાં (YES Bank 053327000000661) જમા કરો. એક PAN પર એક જ ઍપ ઑફર રોકાણ. અહીં Privé ફી ઉમેરી શકાતી નથી.", ao_famt:"ઍપ ઑફર માટે રકમ ₹1,00,000 નક્કી છે.", ao_closed:"ઍપ ઑફર 18 ડિસેમ્બર 2026 થી 26 જાન્યુઆરી 2027 સુધી ખુલ્લી છે.", ms24:"Privé સભ્યપદ 5 વર્ષ (60 મહિના)નો કાર્યક્રમ છે, એટલે 24 મહિનાના પ્લાન સાથે મળતું નથી. Privé ઉમેરવા માટે 60 મહિનાનો પ્લાન પસંદ કરો.", pg_dwk:"દ્વારકા ઓપોર્ચ્યુનિટી લેન્ડ",
+  pg_std:"નિયમિત પ્લાન (સ્ટાન્ડર્ડ અને પ્રીમિયમ)", pg_pv:"Privé પ્લાન (માત્ર સભ્યો)", pg_fee:"માત્ર Privé સભ્યપદ ફી", fee_btn:"માત્ર સભ્યપદ ફી ભરો", fee_btn_h:"પહેલેથી અમારી સાથે રોકાણ છે? અહીં ફક્ત Privé ફી ભરો — નવું રોકાણ જરૂરી નથી.", pg_ao:"ઍપ ઑફર (18 ડિસે – 26 જાન્યુ)", app18:"ઍપ ઑફર 18 મહિના", ao_opt:"ઍપ ઑફર — ₹1,00,000 · 2% માસિક", ao_note:"ઍપ ઑફર: ચોક્કસ ₹1,00,000, 18 મહિના માટે, દર મહિને 2%, ચુકવણી દર મહિનાની 10 તારીખે. રકમ માત્ર Richwealth Privé ખાતામાં (YES Bank 053327000000661) જમા કરો. એક PAN પર એક જ ઍપ ઑફર રોકાણ. અહીં Privé ફી ઉમેરી શકાતી નથી.", ao_famt:"ઍપ ઑફર માટે રકમ ₹1,00,000 નક્કી છે.", ao_closed:"ઍપ ઑફર 18 ડિસેમ્બર 2026 થી 26 જાન્યુઆરી 2027 સુધી ખુલ્લી છે.", ao_ref:"ઍપ ઑફર: આપને જેમણે પરિચય કરાવ્યો તે Richwealth કર્મચારી / RM અથવા હાલના રોકાણકાર પસંદ કરો અને તેમનું નામ અને મોબાઇલ લખો. હાલના રોકાણકાર: જેમણે આપને આ ઑફર વિશે કહ્યું તેમને પસંદ કરો.", ms24:"Privé સભ્યપદ 5 વર્ષ (60 મહિના)નો કાર્યક્રમ છે, એટલે 24 મહિનાના પ્લાન સાથે મળતું નથી. Privé ઉમેરવા માટે 60 મહિનાનો પ્લાન પસંદ કરો.", pg_dwk:"દ્વારકા ઓપોર્ચ્યુનિટી લેન્ડ",
   n8:"શરતો",
   cu_eye:"રોકાણ પહેલાં",
   cu_h:"મહત્વની શરતો અને સાવચેતીઓ",
@@ -2265,6 +2267,7 @@ function syncForm(){
   $("mshipField").classList.toggle("hide", dwv || m24 || ao);           // Privé fee can be added to every plan except Dwarka / Vishram / 24-month
   $("ms24note").classList.toggle("hide", !m24);
   $("aonote").classList.toggle("hide", !ao);
+  $("aoref").classList.toggle("hide", !ao);
   if (m24 || ao) $("msNoChip").querySelector("input").checked = true;
   $("f-amt").readOnly = ao; if (ao) $("f-amt").value = num(AO.amt);
   $("msNoChip").classList.toggle("hide", pv);                     // Privé plans must choose a membership
@@ -2478,7 +2481,7 @@ function checkForm(){
     mark("bacc", !/^\d{6,20}$/.test(acc)),
     mark("bacc2", digits(val("f-bacc2")) !== acc),
     mark("ifsc", !/^[A-Z]{4}0[A-Z0-9]{6}$/.test(val("f-ifsc"))),
-    mark("rtype", !rtype),
+    mark("rtype", !rtype || (isAO(p) && !AO_REF.test(rtype))),
     mark("rname", needRef && val("f-rname").length < 3),
     mark("rmob", needRef && !/^\d{10,13}$/.test(digits(val("f-rmob")))),
     mark("decl", form.querySelectorAll('input[name="decl"]:checked').length !== 3)
@@ -2620,7 +2623,7 @@ window.rwApplyAO = function(btn){
     n.textContent = t("ao_closed"); return; }
   buildSelects(); $("f-plan").value = "app18"; syncForm();
   var el = $("apply"), pn = el && el.closest(".panel"); if (pn) goTab(pn.id.slice(4), el);
-  wzShow(1, true);
+  wzShow(0, true);
 };
 
 /* ===================== INIT ===================== */
