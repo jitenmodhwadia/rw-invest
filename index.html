@@ -925,6 +925,10 @@ new MutationObserver(language).observe(document.documentElement,{attributes:true
       <div class="step">
         <h3><span class="num">2</span><span data-t="s2"></span></h3>
         <p class="hint" data-t="name_h" style="margin-top:-4px"></p>
+        <div class="field hide" id="aoExistBox">
+          <label class="agree"><input type="checkbox" id="f-aoexist"><span data-t="ao_exist"></span></label>
+          <span class="hint" data-t="ao_exist_h"></span>
+        </div>
         <div class="namegrid">
           <div class="field" data-k="fname">
             <label for="f-fname"><span data-t="fname"></span> <span class="req">*</span></label>
@@ -1038,8 +1042,9 @@ new MutationObserver(language).observe(document.documentElement,{attributes:true
           </div>
         </div>
         <div class="field" data-k="nommob">
-          <label for="f-nommob" data-t="nommob"></label>
+          <label for="f-nommob"><span id="nomLbl" data-t="nommob"></span> <span class="req hide" id="nomReq">*</span></label>
           <input type="tel" id="f-nommob" inputmode="numeric" maxlength="15">
+          <span class="err" data-t="e_mob"></span>
         </div>
       </div>
 
@@ -1128,6 +1133,10 @@ new MutationObserver(language).observe(document.documentElement,{attributes:true
               <span class="err" data-t="e_req"></span>
             </div>
           </div>
+          <div class="field hide" id="aoFamBox">
+            <label class="agree"><input type="checkbox" id="f-aofam"><span data-t="ao_fam"></span></label>
+            <span class="hint" data-t="ao_fam_h"></span>
+          </div>
           <div class="field" data-k="doc_payment" id="payDoc"></div>
         </div>
       </div>
@@ -1136,6 +1145,10 @@ new MutationObserver(language).observe(document.documentElement,{attributes:true
       <div class="step">
         <h3><span class="num">5</span><span data-t="s5"></span></h3>
         <p class="hint" data-t="s5_h" data-brk="1" style="margin-top:-4px"></p>
+        <div class="field hide" id="aoBankBox">
+          <label class="agree"><input type="checkbox" id="f-aosamebank"><span data-t="ao_bank"></span></label>
+          <span class="hint" data-t="ao_bank_h"></span>
+        </div>
         <div class="row2">
           <div class="field" data-k="bholder">
             <label for="f-bholder"><span data-t="bholder"></span> <span class="req">*</span></label>
@@ -1171,6 +1184,7 @@ new MutationObserver(language).observe(document.documentElement,{attributes:true
       <div class="step">
         <h3><span class="num">6</span><span data-t="s6"></span></h3>
         <p class="hint" data-t="s6_h" style="margin-top:-4px"></p>
+        <p class="tmsg info hide" id="aoDocNote" role="status"></p>
         <div class="docgrid" id="docs"></div>
       </div>
 
@@ -1229,6 +1243,7 @@ new MutationObserver(language).observe(document.documentElement,{attributes:true
     <p data-t="ok_p" style="color:#3d3a30"></p>
     <ol class="steps" id="doneSteps"></ol>
     <a class="btn" href="#track" id="goProof" data-t="ok_proof"></a>
+    <button type="button" class="btn ghost hide" id="aoNext" data-t="ao_next"></button>
   </section>
 
   </div>
@@ -1460,7 +1475,7 @@ en:{
   rv_wait:"Waiting for your WhatsApp message…",
   rv_man:"If WhatsApp did not open, send {c} on WhatsApp to {n} from this number.",
   rv_timeout:"We did not receive your message yet. Tap Continue again.",
-  pg_std:"Regular plans (Standard & Premium)", pg_pv:"Privé plans (members only)", pg_fee:"Privé membership fee only", fee_btn:"Pay only the membership fee", fee_btn_h:"Already invested with us? Pay just the Privé fee here — no new investment needed.", pg_ao:"App Offer (18 Dec – 26 Jan)", app18:"App Offer 18 Months", ao_opt:"App Offer — ₹1,00,000 · 2%/month", ao_note:"App Offer: invest exactly ₹1,00,000 for 18 months at 2% a month, paid on the 10th. Pay only into the Richwealth Privé account (YES Bank 053327000000661). One App Offer investment per PAN. The Privé fee cannot be added here.", ao_famt:"Fixed at ₹1,00,000 for the App Offer.", ao_closed:"The App Offer is open from 18 December 2026 to 26 January 2027.", ao_ref:"App Offer: choose the Richwealth employee / RM or the existing investor who introduced you, and give their name and mobile. Existing investors: choose the person who told you about this offer.", ms24:"Privé membership is a 5-year (60-month) programme, so it is not available with 24-month plans. Choose a 60-month plan to add Privé.", pg_dwk:"Dwarka Opportunity Land",
+  pg_std:"Regular plans (Standard & Premium)", pg_pv:"Privé plans (members only)", pg_fee:"Privé membership fee only", fee_btn:"Pay only the membership fee", fee_btn_h:"Already invested with us? Pay just the Privé fee here — no new investment needed.", pg_ao:"App Offer (18 Dec – 26 Jan)", app18:"App Offer 18 Months", ao_opt:"App Offer — ₹1,00,000 · 2%/month", ao_note:"App Offer: invest exactly ₹1,00,000 for 18 months at 2% a month, paid on the 10th. Pay only into the Richwealth Privé account (YES Bank 053327000000661). One App Offer investment per PAN. The Privé fee cannot be added here.", ao_famt:"Fixed at ₹1,00,000 for the App Offer.", ao_closed:"The App Offer is open from 18 December 2026 to 26 January 2027.", ao_ref:"App Offer: choose the Richwealth employee / RM or the existing investor who introduced you, and give their name and mobile. Existing investors: choose the person who told you about this offer.", ao_exist:"I am an existing Richwealth investor (my KYC is already with Richwealth)", ao_exist_h:"Write your full name exactly as on your PAN card and use the WhatsApp number registered with us. We will use the KYC documents you already gave us, so you don't upload them again.", ao_bank:"Pay my monthly payout into the same bank account as my current Richwealth payouts", ao_bank_h:"Still fill in the account details below. For a different account, untick this and upload a cancelled cheque or passbook of the new account.", ao_fam:"One transfer for my family (each family member fills their own form)", ao_fam_h:"In “Amount paid” write the total of the transfer (₹1,00,000 × number of family members) and upload the same payment proof in every member’s form.", ao_doc_note:"Existing investor: we will use your saved KYC documents. Upload only what is asked below.", ao_kyc_missing:"We could not find your saved KYC for this WhatsApp number and PAN name. Please upload your documents here, or ask us on", ao_help_msg:"Please send me a secure link to upload my KYC documents.", ao_nommob:"Nominee mobile", ao_next:"Apply for another family member", ms24:"Privé membership is a 5-year (60-month) programme, so it is not available with 24-month plans. Choose a 60-month plan to add Privé.", pg_dwk:"Dwarka Opportunity Land",
   n8:"Terms",
   cu_eye:"Before you invest",
   cu_h:"Important terms & cautions",
@@ -1655,7 +1670,7 @@ hi:{
   rv_wait:"आपके WhatsApp संदेश का इंतज़ार…",
   rv_man:"अगर WhatsApp नहीं खुला, तो इसी नंबर से {n} पर WhatsApp में {c} भेजें।",
   rv_timeout:"आपका संदेश अभी नहीं मिला। फिर से ‘आगे बढ़ें’ दबाएँ।",
-  pg_std:"नियमित प्लान (स्टैंडर्ड और प्रीमियम)", pg_pv:"Privé प्लान (केवल सदस्य)", pg_fee:"केवल Privé सदस्यता शुल्क", fee_btn:"केवल सदस्यता शुल्क भरें", fee_btn_h:"पहले से हमारे साथ निवेश है? यहाँ सिर्फ़ Privé शुल्क भरें — नया निवेश ज़रूरी नहीं।", pg_ao:"ऐप ऑफ़र (18 दिसं – 26 जन)", app18:"ऐप ऑफ़र 18 महीने", ao_opt:"ऐप ऑफ़र — ₹1,00,000 · 2% मासिक", ao_note:"ऐप ऑफ़र: ठीक ₹1,00,000, 18 महीने के लिए, हर महीने 2%, भुगतान हर महीने की 10 तारीख को। राशि केवल Richwealth Privé खाते (YES Bank 053327000000661) में जमा करें। एक PAN पर एक ही ऐप ऑफ़र निवेश। यहाँ Privé शुल्क नहीं जोड़ा जा सकता।", ao_famt:"ऐप ऑफ़र के लिए राशि ₹1,00,000 तय है।", ao_closed:"ऐप ऑफ़र 18 दिसंबर 2026 से 26 जनवरी 2027 तक खुला है।", ao_ref:"ऐप ऑफ़र: आपको जिसने परिचय कराया, वह Richwealth कर्मचारी / RM या मौजूदा निवेशक चुनें और उनका नाम व मोबाइल लिखें। मौजूदा निवेशक: जिसने आपको यह ऑफ़र बताया, उन्हें चुनें।", ms24:"Privé सदस्यता 5 साल (60 महीने) का कार्यक्रम है, इसलिए 24 महीने के प्लान के साथ उपलब्ध नहीं है। Privé जोड़ने के लिए 60 महीने का प्लान चुनें।", pg_dwk:"द्वारका ऑपर्च्युनिटी लैंड",
+  pg_std:"नियमित प्लान (स्टैंडर्ड और प्रीमियम)", pg_pv:"Privé प्लान (केवल सदस्य)", pg_fee:"केवल Privé सदस्यता शुल्क", fee_btn:"केवल सदस्यता शुल्क भरें", fee_btn_h:"पहले से हमारे साथ निवेश है? यहाँ सिर्फ़ Privé शुल्क भरें — नया निवेश ज़रूरी नहीं।", pg_ao:"ऐप ऑफ़र (18 दिसं – 26 जन)", app18:"ऐप ऑफ़र 18 महीने", ao_opt:"ऐप ऑफ़र — ₹1,00,000 · 2% मासिक", ao_note:"ऐप ऑफ़र: ठीक ₹1,00,000, 18 महीने के लिए, हर महीने 2%, भुगतान हर महीने की 10 तारीख को। राशि केवल Richwealth Privé खाते (YES Bank 053327000000661) में जमा करें। एक PAN पर एक ही ऐप ऑफ़र निवेश। यहाँ Privé शुल्क नहीं जोड़ा जा सकता।", ao_famt:"ऐप ऑफ़र के लिए राशि ₹1,00,000 तय है।", ao_closed:"ऐप ऑफ़र 18 दिसंबर 2026 से 26 जनवरी 2027 तक खुला है।", ao_ref:"ऐप ऑफ़र: आपको जिसने परिचय कराया, वह Richwealth कर्मचारी / RM या मौजूदा निवेशक चुनें और उनका नाम व मोबाइल लिखें। मौजूदा निवेशक: जिसने आपको यह ऑफ़र बताया, उन्हें चुनें।", ao_exist:"मैं Richwealth का मौजूदा निवेशक हूँ (मेरा KYC पहले से Richwealth के पास है)", ao_exist_h:"अपना पूरा नाम बिल्कुल PAN कार्ड जैसा लिखें और हमारे पास दर्ज WhatsApp नंबर ही इस्तेमाल करें। आपके पहले दिए गए KYC दस्तावेज़ हम इस्तेमाल करेंगे, दोबारा अपलोड करने की ज़रूरत नहीं।", ao_bank:"मेरा मासिक पेआउट उसी बैंक खाते में दें जिसमें अभी Richwealth पेआउट आता है", ao_bank_h:"नीचे खाते की जानकारी फिर भी भरें। दूसरा खाता चाहिए तो यह टिक हटाएँ और नए खाते का कैंसल चेक या पासबुक अपलोड करें।", ao_fam:"मेरे परिवार के लिए एक ही ट्रांसफ़र (परिवार का हर सदस्य अपना अलग फ़ॉर्म भरे)", ao_fam_h:"“भुगतान राशि” में पूरे ट्रांसफ़र की राशि लिखें (₹1,00,000 × सदस्यों की संख्या) और हर सदस्य के फ़ॉर्म में वही भुगतान प्रूफ़ अपलोड करें।", ao_doc_note:"मौजूदा निवेशक: हम आपके सेव किए गए KYC दस्तावेज़ इस्तेमाल करेंगे। नीचे केवल जो माँगा है वही अपलोड करें।", ao_kyc_missing:"इस WhatsApp नंबर और PAN नाम के लिए आपका सेव KYC नहीं मिला। कृपया अपने दस्तावेज़ यहाँ अपलोड करें, या मदद के लिए लिखें:", ao_help_msg:"कृपया KYC दस्तावेज़ अपलोड करने का सुरक्षित लिंक भेजें।", ao_nommob:"नॉमिनी का मोबाइल", ao_next:"परिवार के दूसरे सदस्य के लिए आवेदन करें", ms24:"Privé सदस्यता 5 साल (60 महीने) का कार्यक्रम है, इसलिए 24 महीने के प्लान के साथ उपलब्ध नहीं है। Privé जोड़ने के लिए 60 महीने का प्लान चुनें।", pg_dwk:"द्वारका ऑपर्च्युनिटी लैंड",
   n8:"शर्तें",
   cu_eye:"निवेश से पहले",
   cu_h:"महत्वपूर्ण शर्तें और सावधानियाँ",
@@ -1850,7 +1865,7 @@ gu:{
   rv_wait:"તમારા WhatsApp મેસેજની રાહ…",
   rv_man:"જો WhatsApp ન ખૂલ્યું હોય, તો આ જ નંબર પરથી {n} પર WhatsApp માં {c} મોકલો.",
   rv_timeout:"તમારો મેસેજ હજી મળ્યો નથી. ફરી ‘આગળ વધો’ દબાવો.",
-  pg_std:"નિયમિત પ્લાન (સ્ટાન્ડર્ડ અને પ્રીમિયમ)", pg_pv:"Privé પ્લાન (માત્ર સભ્યો)", pg_fee:"માત્ર Privé સભ્યપદ ફી", fee_btn:"માત્ર સભ્યપદ ફી ભરો", fee_btn_h:"પહેલેથી અમારી સાથે રોકાણ છે? અહીં ફક્ત Privé ફી ભરો — નવું રોકાણ જરૂરી નથી.", pg_ao:"ઍપ ઑફર (18 ડિસે – 26 જાન્યુ)", app18:"ઍપ ઑફર 18 મહિના", ao_opt:"ઍપ ઑફર — ₹1,00,000 · 2% માસિક", ao_note:"ઍપ ઑફર: ચોક્કસ ₹1,00,000, 18 મહિના માટે, દર મહિને 2%, ચુકવણી દર મહિનાની 10 તારીખે. રકમ માત્ર Richwealth Privé ખાતામાં (YES Bank 053327000000661) જમા કરો. એક PAN પર એક જ ઍપ ઑફર રોકાણ. અહીં Privé ફી ઉમેરી શકાતી નથી.", ao_famt:"ઍપ ઑફર માટે રકમ ₹1,00,000 નક્કી છે.", ao_closed:"ઍપ ઑફર 18 ડિસેમ્બર 2026 થી 26 જાન્યુઆરી 2027 સુધી ખુલ્લી છે.", ao_ref:"ઍપ ઑફર: આપને જેમણે પરિચય કરાવ્યો તે Richwealth કર્મચારી / RM અથવા હાલના રોકાણકાર પસંદ કરો અને તેમનું નામ અને મોબાઇલ લખો. હાલના રોકાણકાર: જેમણે આપને આ ઑફર વિશે કહ્યું તેમને પસંદ કરો.", ms24:"Privé સભ્યપદ 5 વર્ષ (60 મહિના)નો કાર્યક્રમ છે, એટલે 24 મહિનાના પ્લાન સાથે મળતું નથી. Privé ઉમેરવા માટે 60 મહિનાનો પ્લાન પસંદ કરો.", pg_dwk:"દ્વારકા ઓપોર્ચ્યુનિટી લેન્ડ",
+  pg_std:"નિયમિત પ્લાન (સ્ટાન્ડર્ડ અને પ્રીમિયમ)", pg_pv:"Privé પ્લાન (માત્ર સભ્યો)", pg_fee:"માત્ર Privé સભ્યપદ ફી", fee_btn:"માત્ર સભ્યપદ ફી ભરો", fee_btn_h:"પહેલેથી અમારી સાથે રોકાણ છે? અહીં ફક્ત Privé ફી ભરો — નવું રોકાણ જરૂરી નથી.", pg_ao:"ઍપ ઑફર (18 ડિસે – 26 જાન્યુ)", app18:"ઍપ ઑફર 18 મહિના", ao_opt:"ઍપ ઑફર — ₹1,00,000 · 2% માસિક", ao_note:"ઍપ ઑફર: ચોક્કસ ₹1,00,000, 18 મહિના માટે, દર મહિને 2%, ચુકવણી દર મહિનાની 10 તારીખે. રકમ માત્ર Richwealth Privé ખાતામાં (YES Bank 053327000000661) જમા કરો. એક PAN પર એક જ ઍપ ઑફર રોકાણ. અહીં Privé ફી ઉમેરી શકાતી નથી.", ao_famt:"ઍપ ઑફર માટે રકમ ₹1,00,000 નક્કી છે.", ao_closed:"ઍપ ઑફર 18 ડિસેમ્બર 2026 થી 26 જાન્યુઆરી 2027 સુધી ખુલ્લી છે.", ao_ref:"ઍપ ઑફર: આપને જેમણે પરિચય કરાવ્યો તે Richwealth કર્મચારી / RM અથવા હાલના રોકાણકાર પસંદ કરો અને તેમનું નામ અને મોબાઇલ લખો. હાલના રોકાણકાર: જેમણે આપને આ ઑફર વિશે કહ્યું તેમને પસંદ કરો.", ao_exist:"હું Richwealth નો હાલનો રોકાણકાર છું (મારું KYC પહેલેથી Richwealth પાસે છે)", ao_exist_h:"આપનું પૂરું નામ બરાબર PAN કાર્ડ મુજબ લખો અને અમારી પાસે નોંધાયેલો WhatsApp નંબર જ વાપરો. આપે પહેલાં આપેલા KYC ડોક્યુમેન્ટ્સ અમે વાપરીશું, ફરી અપલોડ કરવાની જરૂર નથી.", ao_bank:"મારું માસિક પેઆઉટ એ જ બેંક ખાતામાં આપો જેમાં હાલ Richwealth પેઆઉટ આવે છે", ao_bank_h:"નીચે ખાતાની વિગત તો પણ ભરો. બીજું ખાતું જોઈએ તો આ ટિક કાઢો અને નવા ખાતાનો કેન્સલ ચેક અથવા પાસબુક અપલોડ કરો.", ao_fam:"મારા પરિવાર માટે એક જ ટ્રાન્સફર (પરિવારનો દરેક સભ્ય પોતાનું અલગ ફોર્મ ભરે)", ao_fam_h:"“ચૂકવેલી રકમ”માં આખા ટ્રાન્સફરની રકમ લખો (₹1,00,000 × સભ્યોની સંખ્યા) અને દરેક સભ્યના ફોર્મમાં એ જ પેમેન્ટ પ્રૂફ અપલોડ કરો.", ao_doc_note:"હાલના રોકાણકાર: અમે આપના સાચવેલા KYC ડોક્યુમેન્ટ્સ વાપરીશું. નીચે ફક્ત જે માંગ્યું છે તે જ અપલોડ કરો.", ao_kyc_missing:"આ WhatsApp નંબર અને PAN નામ માટે આપનું સાચવેલું KYC મળ્યું નહીં. કૃપા કરીને આપના ડોક્યુમેન્ટ્સ અહીં અપલોડ કરો, અથવા મદદ માટે લખો:", ao_help_msg:"કૃપા કરીને KYC દસ્તાવેજો અપલોડ કરવાની સુરક્ષિત લિંક મોકલો.", ao_nommob:"નોમિનીનો મોબાઇલ", ao_next:"પરિવારના બીજા સભ્ય માટે અરજી કરો", ms24:"Privé સભ્યપદ 5 વર્ષ (60 મહિના)નો કાર્યક્રમ છે, એટલે 24 મહિનાના પ્લાન સાથે મળતું નથી. Privé ઉમેરવા માટે 60 મહિનાનો પ્લાન પસંદ કરો.", pg_dwk:"દ્વારકા ઓપોર્ચ્યુનિટી લેન્ડ",
   n8:"શરતો",
   cu_eye:"રોકાણ પહેલાં",
   cu_h:"મહત્વની શરતો અને સાવચેતીઓ",
@@ -2268,6 +2283,7 @@ function syncForm(){
   $("ms24note").classList.toggle("hide", !m24);
   $("aonote").classList.toggle("hide", !ao);
   $("aoref").classList.toggle("hide", !ao);
+  aoSync();
   if (m24 || ao) $("msNoChip").querySelector("input").checked = true;
   $("f-amt").readOnly = ao; if (ao) $("f-amt").value = num(AO.amt);
   $("msNoChip").classList.toggle("hide", pv);                     // Privé plans must choose a membership
@@ -2439,6 +2455,25 @@ $("chgMob").addEventListener("click", function(){
 });
 $("f-lname").addEventListener("blur", function(){ if (!val("f-bholder")) $("f-bholder").value = fullName(); });
 
+/* ===================== APP OFFER extras (18-Dec-2026, app18 only) ===================== */
+var aoNeedDocs = false;
+function aoSync(){
+  var ao = isAO($("f-plan").value), ex = ao && $("f-aoexist").checked, sb = ex && $("f-aosamebank").checked;
+  $("aoExistBox").classList.toggle("hide", !ao);
+  $("aoBankBox").classList.toggle("hide", !ex);
+  $("aoFamBox").classList.toggle("hide", !ao);
+  $("nomReq").classList.toggle("hide", !ao);
+  $("nomLbl").textContent = t(ao ? "ao_nommob" : "nommob");
+  ["pan", "aadhaar_front", "aadhaar_back", "photo"].forEach(function(k){ var f = $("form").querySelector('[data-k="doc_' + k + '"]'); if (f) f.classList.toggle("hide", ex && !aoNeedDocs); });
+  var ch = $("form").querySelector('[data-k="doc_cheque"]'); if (ch) ch.classList.toggle("hide", sb);
+  var n = $("aoDocNote"); n.classList.toggle("hide", !ex);
+  if (ex){
+    n.className = "tmsg " + (aoNeedDocs ? "no" : "info");
+    n.innerHTML = aoNeedDocs ? t("ao_kyc_missing") + ' <a href="https://wa.me/919913121121?text=' + encodeURIComponent(t("ao_help_msg")) + '" target="_blank" rel="noopener">WhatsApp 99131 21121</a>' : t("ao_doc_note");
+  }
+}
+["f-aoexist", "f-aosamebank", "f-aofam"].forEach(function(id){ $(id).addEventListener("change", function(){ if (id === "f-aoexist") aoNeedDocs = false; aoSync(); }); });
+
 /* ===================== SUBMIT ===================== */
 var form = $("form"), btn = $("submit"), msg = $("formmsg");
 function mark(k, isBad){ var f = form.querySelector('[data-k="'+k+'"]'); if (!f || f.offsetParent === null) return true; f.classList.toggle("bad", !!isBad); return !isBad; }
@@ -2475,7 +2510,8 @@ function checkForm(){
     mark("paid", !radio("paid")),
     mark("mode", paid && !$("f-mode").value),
     mark("pdate", paid && !val("f-pdate")),
-    mark("pamt", paid && !digits(val("f-pamt"))),
+    mark("pamt", paid && (!digits(val("f-pamt")) || (isAO(p) && ($("f-aofam").checked ? !(rupees("f-pamt") >= 200000 && rupees("f-pamt") % 100000 === 0) : rupees("f-pamt") > AO.amt)))),
+    mark("nommob", isAO(p) && !/^\d{10,13}$/.test(digits(val("f-nommob")))),
     mark("doc_payment", paid && !files.payment),
     mark("bholder", val("f-bholder").length < 3),
     mark("bacc", !/^\d{6,20}$/.test(acc)),
@@ -2501,7 +2537,9 @@ form.addEventListener("submit", function(ev){
 
   btn.disabled = true; btn.innerHTML = t("saving");
   var isVd = !!VDP[p], est = feeOnly || isDwk || isVd ? null : calc(p, L);
-  var docs = DOCS.concat(paid ? [PAYDOC] : []).map(function(d){ var f = files[d.k]; return { kind:d.k, mime:f.mime, data:f.data }; });
+  var aoEx = isAO(p) && $("f-aoexist").checked, aoSb = aoEx && $("f-aosamebank").checked;
+  var docs = DOCS.concat(paid ? [PAYDOC] : []).filter(function(d){ return files[d.k] && !(aoEx && !aoNeedDocs && ["pan", "aadhaar_front", "aadhaar_back", "photo"].indexOf(d.k) >= 0) && !(aoSb && d.k === "cheque"); })
+    .map(function(d){ var f = files[d.k]; return { kind:d.k, mime:f.mime, data:f.data }; });
   var payload = {
     action:"submit", token:otpToken, otp_off: otpOff ? "Yes" : "No",
     cc:cc.value, mob:mobDigits(),
@@ -2517,7 +2555,8 @@ form.addEventListener("submit", function(ev){
     paid: radio("paid"), mode: paid ? $("f-mode").value : "", pay_date: paid ? val("f-pdate") : "", utr: paid ? val("f-utr").toUpperCase() : "", pay_amount: paid ? digits(val("f-pamt")) : "",
     b_holder:val("f-bholder").toUpperCase(), b_name:val("f-bname").toUpperCase(), b_acc:acc, ifsc:val("f-ifsc"),
     ref_type:rtype, ref_name: needRef ? val("f-rname").toUpperCase() : "", ref_mob: needRef ? digits(val("f-rmob")) : "", ref_id: needRef ? val("f-rid").toUpperCase() : "",
-    lang:LANG, device_time:stamp(), ua:navigator.userAgent.slice(0,160), docs:docs
+    lang:LANG, device_time:stamp(), ua:navigator.userAgent.slice(0,160), docs:docs,
+    ao_existing: aoEx ? "Yes" : "", ao_same_bank: aoSb ? "Yes" : "", ao_family: isAO(p) && paid && $("f-aofam").checked ? "Yes" : ""
   };
   post(payload).then(function(r){
     if (r && r.ok){
@@ -2525,11 +2564,28 @@ form.addEventListener("submit", function(ev){
       $("doneRef").textContent = r.ref; $("done").style.display = "block";
       var stg = paid ? 4 : 2; $("done").setAttribute("data-stage", stg); $("doneSteps").innerHTML = stepsHTML(stg);
       $("goProof").classList.toggle("hide", paid);
+      $("aoNext").classList.toggle("hide", !isAO(p));
       $("t-ref").value = r.ref; try { localStorage.setItem("rw_inv_ref", r.ref); } catch(e){}
       $("done").scrollIntoView({behavior:"smooth", block:"start"});
     } else if (r && r.error === "otp"){ fail(t("e_otpexp")); $("chgMob").click(); }
+    else if (r && r.error === "kyc_missing"){ aoNeedDocs = true; aoSync(); fail(t("ao_kyc_missing")); wzShow(3, true); }
     else fail(t("e_server"));
   }).catch(function(){ fail(t("e_net")); });
+});
+
+/* App Offer: next family member - keeps mobile, address, payment and introducer; clears identity, nominee, bank and KYC */
+$("aoNext").addEventListener("click", function(){
+  ["f-fname", "f-mname", "f-lname", "f-dob", "f-email", "f-pan", "f-aad", "f-nom", "f-nommob", "f-bholder", "f-bname", "f-bacc", "f-bacc2", "f-ifsc"].forEach(function(id){ if ($(id)) $(id).value = ""; });
+  $("f-nomrel").value = "";
+  ["pan", "aadhaar_front", "aadhaar_back", "photo", "cheque"].forEach(function(k){ delete files[k]; });
+  $("f-aoexist").checked = false; $("f-aosamebank").checked = false; aoNeedDocs = false;
+  form.querySelectorAll('input[name="decl"]').forEach(function(c){ c.checked = false; });
+  form.querySelectorAll(".field.bad").forEach(function(f){ f.classList.remove("bad"); });
+  buildDocs(); $("f-plan").value = "app18"; syncForm();
+  $("done").style.display = "none"; form.closest(".card").style.display = "";
+  btn.disabled = false; btn.innerHTML = t("submit"); msg.classList.remove("show");
+  if ($("fullname")) $("fullname").classList.add("hide");
+  wzShow(0, true);
 });
 
 /* ===================== TRACK / PROOF ===================== */
@@ -2621,7 +2677,7 @@ window.rwApplyAO = function(btn){
   if (!aoOpen()){ var n = btn.parentNode.querySelector(".ao-closed");
     if (!n){ n = document.createElement("p"); n.className = "ao-closed"; n.setAttribute("role", "status"); btn.insertAdjacentElement("afterend", n); }
     n.textContent = t("ao_closed"); return; }
-  buildSelects(); $("f-plan").value = "app18"; syncForm();
+  aoNeedDocs = false; buildSelects(); $("f-plan").value = "app18"; syncForm();
   var el = $("apply"), pn = el && el.closest(".panel"); if (pn) goTab(pn.id.slice(4), el);
   wzShow(0, true);
 };
