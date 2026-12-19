@@ -1156,6 +1156,15 @@ new MutationObserver(language).observe(document.documentElement,{attributes:true
             <span class="hint" data-t="jt_h"></span>
           </div>
           <div class="field hide" data-k="doc_joint" id="jointDoc"></div>
+          <div class="field">
+            <label class="agree"><input type="checkbox" id="f-parts"><span data-t="pt"></span></label>
+            <span class="hint" data-t="pt_h"></span>
+          </div>
+          <div class="hide" id="partsDocs">
+            <div class="field" data-k="doc_payment2" id="payDoc2"></div>
+            <div class="field" data-k="doc_payment3" id="payDoc3"></div>
+            <div class="field" data-k="doc_payment4" id="payDoc4"></div>
+          </div>
         </div>
       </div>
 
@@ -1332,6 +1341,15 @@ new MutationObserver(language).observe(document.documentElement,{attributes:true
             <span class="hint" data-t="jt_h"></span>
           </div>
           <div class="field hide" data-k="doc_tjoint" id="t-jdoc"></div>
+          <div class="field">
+            <label class="agree"><input type="checkbox" id="t-parts"><span data-t="pt"></span></label>
+            <span class="hint" data-t="pt_h"></span>
+          </div>
+          <div class="hide" id="t-pdocs">
+            <div class="field" data-k="doc_tproof2" id="t-doc2"></div>
+            <div class="field" data-k="doc_tproof3" id="t-doc3"></div>
+            <div class="field" data-k="doc_tproof4" id="t-doc4"></div>
+          </div>
           <button type="button" class="btn" id="t-send" data-t="tr_send"></button>
         </div>
       </div>
@@ -1592,7 +1610,7 @@ en:{
   fee_only:"Privé fee only — ₹2,500 / ₹10,000",
   mship:"Privé membership", mship_h:"Required for Privé plans. With any other plan you can add it here; the fee is added to your total.", msn:"No membership", tot_inv:"Investment", tot_fee:"Privé membership fee", tot_all:"Total to pay", tot_acc:"You can pay the total into either of our two official accounts (see Bank details).", ms5:"5-Year membership — ₹10,000 one time (best value)", ms1:"Annual membership — ₹2,500 per year", ms0:"I am already a Privé member",
   paid:"Have you already paid?", paid_y:"Yes, paid", paid_n:"Not yet — I will transfer and upload the proof later",
-  mode:"Payment mode", pdate:"Payment date", utr:"UTR / reference / cheque no.", pamt:"Amount paid (₹)", jt:"I paid from a joint bank account (the account holder's name may be different)", jt_h:"That is fine. Attach proof of the joint account: a cancelled cheque, bank statement or passbook page showing both names. If you don't have it now, send it on WhatsApp to 99131 21121 before your first payout.", d_joint:"Joint account proof (cancelled cheque / bank statement / passbook), optional now", d_payment:"Payment proof (screenshot / slip)",
+  mode:"Payment mode", pdate:"Payment date", utr:"UTR / reference / cheque no.", pamt:"Amount paid (₹)", jt:"I paid from a joint bank account (the account holder's name may be different)", jt_h:"That is fine. Attach proof of the joint account: a cancelled cheque, bank statement or passbook page showing both names. If you don't have it now, send it on WhatsApp to 99131 21121 before your first payout.", d_joint:"Joint account proof (cancelled cheque / bank statement / passbook), optional now", d_payment:"Payment proof (screenshot / slip)", pt:"I paid in parts or on different days", pt_h:"Add the other payment proofs here, up to 3 more. Payment proof 1 above is required; these are optional. All parts together must make the full amount.", d_pay2:"Payment proof 2 (optional)", d_pay3:"Payment proof 3 (optional)", d_pay4:"Payment proof 4 (optional)",
   s5:"Bank account for your payouts", s5_h:"Your monthly / yearly payouts (and any refund) will be credited here. Account should be in your own name.",
   bholder:"Account holder name", bname:"Bank name", bacc:"Account number", bacc2:"Re-enter account number", ifsc:"IFSC code",
   s6:"Upload documents", s6_h:"Clear photos are fine — take them with your phone camera.",
@@ -1787,7 +1805,7 @@ hi:{
   fee_only:"केवल Privé शुल्क — ₹2,500 / ₹10,000",
   mship:"Privé सदस्यता", mship_h:"Privé प्लान के लिए ज़रूरी। किसी भी दूसरे प्लान के साथ भी यहाँ जोड़ सकते हैं; शुल्क आपकी कुल राशि में जुड़ जाएगा।", msn:"सदस्यता नहीं", tot_inv:"निवेश", tot_fee:"Privé सदस्यता शुल्क", tot_all:"कुल भुगतान", tot_acc:"कुल राशि हमारे दोनों आधिकारिक खातों में से किसी में भी भेज सकते हैं (बैंक विवरण देखें)।", ms5:"5-वर्षीय सदस्यता — ₹10,000 एक बार (सबसे फ़ायदेमंद)", ms1:"वार्षिक सदस्यता — ₹2,500 प्रति वर्ष", ms0:"मैं पहले से Privé सदस्य हूँ",
   paid:"क्या आपने भुगतान कर दिया है?", paid_y:"हाँ, कर दिया", paid_n:"अभी नहीं — ट्रांसफ़र करके बाद में प्रमाण अपलोड करूँगा",
-  mode:"भुगतान का तरीका", pdate:"भुगतान की तारीख", utr:"UTR / रेफ़रेंस / चेक नंबर", pamt:"भुगतान राशि (₹)", jt:"मैंने जॉइंट बैंक खाते से भुगतान किया है (खाताधारक का नाम अलग हो सकता है)", jt_h:"चलेगा। जॉइंट खाते का प्रमाण जोड़ें: कैंसल चेक, बैंक स्टेटमेंट या पासबुक का पन्ना जिसमें दोनों नाम हों। अभी न हो तो पहले पेआउट से पहले व्हाट्सऐप 99131 21121 पर भेजें।", d_joint:"जॉइंट खाते का प्रमाण (कैंसल चेक / बैंक स्टेटमेंट / पासबुक), अभी वैकल्पिक", d_payment:"भुगतान का प्रमाण (स्क्रीनशॉट / स्लिप)",
+  mode:"भुगतान का तरीका", pdate:"भुगतान की तारीख", utr:"UTR / रेफ़रेंस / चेक नंबर", pamt:"भुगतान राशि (₹)", jt:"मैंने जॉइंट बैंक खाते से भुगतान किया है (खाताधारक का नाम अलग हो सकता है)", jt_h:"चलेगा। जॉइंट खाते का प्रमाण जोड़ें: कैंसल चेक, बैंक स्टेटमेंट या पासबुक का पन्ना जिसमें दोनों नाम हों। अभी न हो तो पहले पेआउट से पहले व्हाट्सऐप 99131 21121 पर भेजें।", d_joint:"जॉइंट खाते का प्रमाण (कैंसल चेक / बैंक स्टेटमेंट / पासबुक), अभी वैकल्पिक", d_payment:"भुगतान का प्रमाण (स्क्रीनशॉट / स्लिप)", pt:"मैंने किस्तों में या अलग-अलग दिन भुगतान किया है", pt_h:"बाकी भुगतान के प्रमाण यहाँ जोड़ें, 3 तक। ऊपर वाला भुगतान प्रमाण 1 ज़रूरी है; ये वैकल्पिक हैं। सभी किस्तें मिलाकर पूरी राशि होनी चाहिए।", d_pay2:"भुगतान का प्रमाण 2 (वैकल्पिक)", d_pay3:"भुगतान का प्रमाण 3 (वैकल्पिक)", d_pay4:"भुगतान का प्रमाण 4 (वैकल्पिक)",
   s5:"भुगतान पाने के लिए बैंक खाता", s5_h:"आपका मासिक / वार्षिक भुगतान (और कोई भी रिफ़ंड) इसी खाते में आएगा। खाता आपके अपने नाम पर हो।",
   bholder:"खाताधारक का नाम", bname:"बैंक का नाम", bacc:"खाता नंबर", bacc2:"खाता नंबर दोबारा डालें", ifsc:"IFSC कोड",
   s6:"दस्तावेज़ अपलोड करें", s6_h:"साफ़ फ़ोटो चलेगी — मोबाइल कैमरे से खींच लें।",
@@ -1982,7 +2000,7 @@ gu:{
   fee_only:"માત્ર Privé ફી — ₹2,500 / ₹10,000",
   mship:"Privé સભ્યપદ", mship_h:"Privé પ્લાન માટે જરૂરી. બીજા કોઈ પણ પ્લાન સાથે પણ અહીં ઉમેરી શકો; ફી આપની કુલ રકમમાં ઉમેરાશે.", msn:"સભ્યપદ નહીં", tot_inv:"રોકાણ", tot_fee:"Privé સભ્યપદ ફી", tot_all:"કુલ ચુકવણી", tot_acc:"કુલ રકમ અમારા બંને સત્તાવાર ખાતામાંથી કોઈ પણ એકમાં મોકલી શકો (બેંક વિગતો જુઓ).", ms5:"5-વર્ષનું સભ્યપદ — ₹10,000 એક વાર (સૌથી ફાયદાકારક)", ms1:"વાર્ષિક સભ્યપદ — ₹2,500 દર વર્ષે", ms0:"હું પહેલેથી Privé સભ્ય છું",
   paid:"શું તમે ચુકવણી કરી દીધી છે?", paid_y:"હા, કરી દીધી", paid_n:"હજી નહીં — ટ્રાન્સફર કરીને પછી પુરાવો અપલોડ કરીશ",
-  mode:"ચુકવણીની રીત", pdate:"ચુકવણીની તારીખ", utr:"UTR / રેફરન્સ / ચેક નંબર", pamt:"ચૂકવેલી રકમ (₹)", jt:"મેં જોઇન્ટ બેંક ખાતામાંથી ચુકવણી કરી છે (ખાતાધારકનું નામ અલગ હોઈ શકે)", jt_h:"ચાલશે. જોઇન્ટ ખાતાનો પુરાવો જોડો: કેન્સલ ચેક, બેંક સ્ટેટમેન્ટ અથવા પાસબુકનું પાનું જેમાં બંને નામ હોય. અત્યારે ન હોય તો પહેલા પેઆઉટ પહેલાં વોટ્સએપ 99131 21121 પર મોકલો.", d_joint:"જોઇન્ટ ખાતાનો પુરાવો (કેન્સલ ચેક / બેંક સ્ટેટમેન્ટ / પાસબુક), અત્યારે મરજિયાત", d_payment:"ચુકવણીનો પુરાવો (સ્ક્રીનશૉટ / સ્લિપ)",
+  mode:"ચુકવણીની રીત", pdate:"ચુકવણીની તારીખ", utr:"UTR / રેફરન્સ / ચેક નંબર", pamt:"ચૂકવેલી રકમ (₹)", jt:"મેં જોઇન્ટ બેંક ખાતામાંથી ચુકવણી કરી છે (ખાતાધારકનું નામ અલગ હોઈ શકે)", jt_h:"ચાલશે. જોઇન્ટ ખાતાનો પુરાવો જોડો: કેન્સલ ચેક, બેંક સ્ટેટમેન્ટ અથવા પાસબુકનું પાનું જેમાં બંને નામ હોય. અત્યારે ન હોય તો પહેલા પેઆઉટ પહેલાં વોટ્સએપ 99131 21121 પર મોકલો.", d_joint:"જોઇન્ટ ખાતાનો પુરાવો (કેન્સલ ચેક / બેંક સ્ટેટમેન્ટ / પાસબુક), અત્યારે મરજિયાત", d_payment:"ચુકવણીનો પુરાવો (સ્ક્રીનશૉટ / સ્લિપ)", pt:"મેં હપ્તામાં અથવા અલગ અલગ દિવસે ચુકવણી કરી છે", pt_h:"બાકીની ચુકવણીના પુરાવા અહીં જોડો, 3 સુધી. ઉપરનો ચુકવણી પુરાવો 1 ફરજિયાત છે; આ મરજિયાત છે. બધા હપ્તા મળીને પૂરી રકમ થવી જોઈએ.", d_pay2:"ચુકવણીનો પુરાવો 2 (મરજિયાત)", d_pay3:"ચુકવણીનો પુરાવો 3 (મરજિયાત)", d_pay4:"ચુકવણીનો પુરાવો 4 (મરજિયાત)",
   s5:"ચુકવણી મેળવવા માટે બેંક ખાતું", s5_h:"તમારી માસિક / વાર્ષિક ચુકવણી (અને કોઈપણ રિફંડ) આ ખાતામાં જમા થશે. ખાતું તમારા પોતાના નામે હોવું જોઈએ.",
   bholder:"ખાતાધારકનું નામ", bname:"બેંકનું નામ", bacc:"ખાતા નંબર", bacc2:"ખાતા નંબર ફરી લખો", ifsc:"IFSC કોડ",
   s6:"દસ્તાવેજ અપલોડ કરો", s6_h:"ચોખ્ખો ફોટો ચાલશે — મોબાઇલ કેમેરાથી પાડી લો.",
@@ -2214,7 +2232,8 @@ var DOCS = [
   { k:"photo", t:"d_photo" }, { k:"cheque", t:"d_cheque" }
 ];
 var PAYDOC = { k:"payment", t:"d_payment" };
-var JDOC = { k:"joint", t:"d_joint", opt:1 }, TJDOC = { k:"tjoint", t:"d_joint", opt:1 };   // 18-Dec-2026: joint-account proof, optional
+var JDOC = { k:"joint", t:"d_joint", opt:1 }, TJDOC = { k:"tjoint", t:"d_joint", opt:1 };
+var PDOCS = [2, 3, 4].map(function(n){ return { k:"payment" + n, t:"d_pay" + n, opt:1 }; }), TPDOCS = [2, 3, 4].map(function(n){ return { k:"tproof" + n, t:"d_pay" + n, opt:1 }; });   // 19-Dec-2026: paid in parts   // 18-Dec-2026: joint-account proof, optional
 function dropHTML(d){
   return '<span class="lbl">'+t(d.t)+(d.opt ? '' : ' <span class="req">*</span>')+'</span>' +
     '<label class="drop"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8h3l2-3h8l2 3h3v11H3z"/><circle cx="12" cy="13" r="3.5"/></svg></span>' +
@@ -2231,6 +2250,7 @@ function buildDocs(){
   var box = $("docs"); box.innerHTML = "";
   DOCS.forEach(function(d){ var f = document.createElement("div"); f.className = "field"; f.setAttribute("data-k", "doc_"+d.k); box.appendChild(f); wireDrop(d, f); });
   wireDrop(PAYDOC, $("payDoc")); wireDrop(JDOC, $("jointDoc"));
+  PDOCS.forEach(function(d, i){ wireDrop(d, $("payDoc" + (i + 2))); });
 }
 function addFile(d, file, field){
   var errEl = field.querySelector(".err");
@@ -2370,7 +2390,7 @@ function setLang(l){
   document.querySelectorAll("[data-t]").forEach(function(el){ var h = t(el.getAttribute("data-t")); el.innerHTML = el.hasAttribute("data-brk") ? brk(h) : h; });
   document.querySelectorAll(".langbar button").forEach(function(b){ b.setAttribute("aria-pressed", b.getAttribute("data-lang") === LANG); });
   $("logo").src = $("elogo").src = LANG === "gu" ? "logo-gu.png" : LANG === "hi" ? "logo-hi.png" : "logo-en.png";
-  buildPlans(); buildQuick(); buildStatic(); buildDocs(); if ($("t-jdoc").innerHTML) wireDrop(TJDOC, $("t-jdoc")); buildSelects(); render(); syncForm();
+  buildPlans(); buildQuick(); buildStatic(); buildDocs(); if ($("t-jdoc").innerHTML) wireDrop(TJDOC, $("t-jdoc")); if ($("t-doc2").innerHTML) wireTParts(); buildSelects(); render(); syncForm();
   if (otpToken || otpOff) showVerified();
 }
 document.querySelectorAll("[data-lang]").forEach(function(b){
@@ -2582,8 +2602,8 @@ form.addEventListener("submit", function(ev){
   btn.disabled = true; btn.innerHTML = t("saving");
   var isVd = !!VDP[p], est = feeOnly || isDwk || isVd ? null : calc(p, L);
   var aoEx = isAO(p) && $("f-aoexist").checked, aoAd = aoEx && $("f-aonewaddr").checked, aoBk = aoEx && $("f-aonewbank").checked;
-  var joint = paid && $("f-joint").checked;
-  var docs = DOCS.concat(paid ? [PAYDOC] : [], joint ? [JDOC] : []).filter(function(d){ return files[d.k] && !(aoEx && !aoBk && d.k === "cheque") && (!feeOnly || d.k === "pan" || d.k === "payment" || d.k === "joint"); })
+  var joint = paid && $("f-joint").checked, parts = paid && $("f-parts").checked;
+  var docs = DOCS.concat(paid ? [PAYDOC] : [], joint ? [JDOC] : [], parts ? PDOCS : []).filter(function(d){ return files[d.k] && !(aoEx && !aoBk && d.k === "cheque") && (!feeOnly || d.k === "pan" || /^payment/.test(d.k) || d.k === "joint"); })
     .map(function(d){ var f = files[d.k]; return { kind:d.k, mime:f.mime, data:f.data }; });
   var payload = {
     action:"submit", token:otpToken, otp_off: otpOff ? "Yes" : "No",
@@ -2665,6 +2685,9 @@ $("t-ref").addEventListener("input", function(){ this.value = this.value.toUpper
 $("t-amt").addEventListener("blur", function(){ var v = rupees("t-amt"); this.value = v ? num(v) : ""; });
 $("f-joint").addEventListener("change", function(){ $("jointDoc").classList.toggle("hide", !this.checked); });
 $("t-joint").addEventListener("change", function(){ $("t-jdoc").classList.toggle("hide", !this.checked); if (this.checked && !$("t-jdoc").innerHTML) wireDrop(TJDOC, $("t-jdoc")); });
+function wireTParts(){ TPDOCS.forEach(function(d, i){ wireDrop(d, $("t-doc" + (i + 2))); }); }
+$("f-parts").addEventListener("change", function(){ $("partsDocs").classList.toggle("hide", !this.checked); });
+$("t-parts").addEventListener("change", function(){ $("t-pdocs").classList.toggle("hide", !this.checked); if (this.checked && !$("t-doc2").innerHTML) wireTParts(); });
 $("goProof").addEventListener("click", function(){ setTimeout(trackCheck, 300); });
 $("t-send").addEventListener("click", function(){
   var tf = function(k, bad){ var f = $("track").querySelector('[data-k="' + k + '"]'); f.classList.toggle("bad", !!bad); return !bad; };
@@ -2673,9 +2696,10 @@ $("t-send").addEventListener("click", function(){
   var b = this; b.disabled = true; b.innerHTML = t("saving");
   post({ action:"proof", cc:cc.value, mob:mobDigits(), ref:val("t-ref").toUpperCase(), token:otpToken, mode:$("t-mode").value, date:val("t-date"),
          utr:val("t-utr").toUpperCase(), amount:rupees("t-amt"), doc:{ mime:files.tproof.mime, data:files.tproof.data },
-         joint: $("t-joint").checked ? "Yes" : "", jdoc: $("t-joint").checked && files.tjoint ? { mime:files.tjoint.mime, data:files.tjoint.data } : null }).then(function(r){
+         joint: $("t-joint").checked ? "Yes" : "", jdoc: $("t-joint").checked && files.tjoint ? { mime:files.tjoint.mime, data:files.tjoint.data } : null,
+         docs2: $("t-parts").checked ? TPDOCS.filter(function(d){ return files[d.k]; }).map(function(d){ return { mime:files[d.k].mime, data:files[d.k].data }; }) : [] }).then(function(r){
     b.disabled = false; b.innerHTML = t("tr_send");
-    if (r && r.ok){ $("t-proof").classList.add("hide"); tmsg("t-msg", "✓ " + t("tr_sent"), "ok"); $("t-steps").innerHTML = stepsHTML(4); delete files.tproof; delete files.tjoint; }
+    if (r && r.ok){ $("t-proof").classList.add("hide"); tmsg("t-msg", "✓ " + t("tr_sent"), "ok"); $("t-steps").innerHTML = stepsHTML(4); delete files.tproof; delete files.tjoint; TPDOCS.forEach(function(d){ delete files[d.k]; }); }
     else tmsg("t-msg", t(r && r.error === "notfound" ? "tr_bad" : "e_server"), "no");
   }).catch(function(){ b.disabled = false; b.innerHTML = t("tr_send"); tmsg("t-msg", t("e_net"), "no"); });
 });
