@@ -457,6 +457,18 @@
   .err{display:none; color:var(--err); font-size:13.5px; margin-top:4px}
   .field.bad .err{display:block}
   .field.bad input,.field.bad textarea,.field.bad select,.field.bad .chip,.field.bad .drop,.field.bad .agree{border-color:var(--err)}
+  /* tap targets 48px (RDS-Web) - added 21-Dec-2026 */
+  input[type=text],input[type=tel],input[type=email],input[type=date],select.in{min-height:48px}
+  .amtrow button{width:48px; height:48px}
+  .amtbox{min-height:48px}
+  .quick button{min-height:48px; padding:4px 16px}
+  .quick{align-items:center}
+  input[type=range]{height:48px; margin:0}
+  .vdtabs button{min-height:48px}
+  .vdtbl > summary,details.more > summary{min-height:48px; display:flex; align-items:center}
+  .vdfaq summary{padding:13px 0}
+  details.terms summary{padding:15px 14px}
+  .vdtbl > summary::before{margin-right:4px}
   .hide{display:none !important}
 
   .otpbox{background:var(--cream); border:1px solid var(--line); border-radius:12px; padding:14px}
