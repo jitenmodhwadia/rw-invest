@@ -442,6 +442,28 @@
   .up{text-transform:uppercase}
   .row2{display:grid; gap:0 12px; grid-template-columns:1fr}
   @media(min-width:520px){ .row2{grid-template-columns:1fr 1fr} }
+
+  /* country code picker */
+  .ccwrap{position:relative; flex:none}
+  .cc-real{position:absolute; width:1px; height:1px; opacity:0; pointer-events:none; left:0; top:0}
+  .ccbtn{display:flex; align-items:center; gap:7px; min-height:48px; padding:0 12px; background:#fbf3dc; border:1.5px solid #cdb46a; border-radius:9px; color:var(--navy); font:600 17px/1 "Noto Sans",Montserrat,Inter,sans-serif; cursor:pointer}
+  .ccbtn:focus-visible,.ccsearch:focus-visible,.ccopt:focus-visible{outline:3px solid var(--gold); outline-offset:2px}
+  .ccflag{font-size:22px; line-height:1}
+  .ccback{position:fixed; inset:0; z-index:60; background:rgba(20,33,61,.45); display:none}
+  .ccsheet{position:fixed; z-index:61; left:50%; bottom:0; transform:translateX(-50%); width:min(440px,100vw); max-height:78vh; max-height:78dvh; display:none; flex-direction:column; background:var(--paper); border:1.5px solid var(--gold); border-radius:16px 16px 0 0; box-shadow:0 -8px 40px rgba(20,33,61,.25)}
+  .ccback.open,.ccsheet.open{display:flex}
+  @media(min-width:560px){ .ccsheet{bottom:auto; top:50%; transform:translate(-50%,-50%); border-radius:16px; max-height:70vh} }
+  .cchead{display:flex; align-items:center; gap:8px; padding:12px 12px 8px}
+  .ccsearch{flex:1 1 auto; min-width:0; min-height:48px; padding:0 12px; font:17px "Noto Sans",Montserrat,Inter,sans-serif; background:#fff; border:1.5px solid #cdb46a; border-radius:9px; color:var(--ink)}
+  .ccclose{flex:none; min-width:48px; min-height:48px; background:transparent; border:0; font:26px/1 sans-serif; color:var(--navy); cursor:pointer}
+  .cclist{overflow-y:auto; padding:0 6px 12px; margin:0; list-style:none; flex:1 1 auto; overscroll-behavior:contain}
+  .cchd{padding:10px 10px 4px; font:600 15px "Noto Sans",Montserrat,Inter,sans-serif; color:var(--gold-dk)}
+  .ccopt{display:flex; align-items:center; gap:12px; min-height:48px; padding:6px 10px; border-radius:9px; cursor:pointer; font:17px/1.3 "Noto Sans",Montserrat,Inter,sans-serif; color:var(--ink)}
+  .ccopt .n{flex:1 1 auto; min-width:0; overflow-wrap:anywhere}
+  .ccopt .d{flex:none; font-variant-numeric:tabular-nums; color:var(--muted); font-weight:600}
+  .ccopt[aria-selected=true]{background:var(--cream2); font-weight:700}
+  .ccopt.act,.ccopt:hover{background:var(--gold-lt)}
+  .ccnone{padding:18px 12px; color:var(--muted); font:17px "Noto Sans",Montserrat,Inter,sans-serif}
   .phone{display:flex; gap:8px}
   .phone select{flex:none; width:92px; font:16px var(--body); background:var(--paper); border:1.5px solid #d9c98f; border-radius:9px; padding:11px 6px}
   .phone input{flex:1 1 auto; min-width:0; width:auto !important}
@@ -566,14 +588,10 @@
             <label for="f-mob"><span data-t="mob"></span> <span class="req">*</span></label>
             <span class="hint" data-t="mob_h"></span>
             <div class="phone">
-              <select id="f-cc" aria-label="Country code">
-                <option value="+91">🇮🇳 +91</option><option value="+971">🇦🇪 +971</option><option value="+1">🇺🇸 +1</option>
-                <option value="+44">🇬🇧 +44</option><option value="+61">🇦🇺 +61</option><option value="+65">🇸🇬 +65</option>
-                <option value="+966">🇸🇦 +966</option><option value="+968">🇴🇲 +968</option><option value="+974">🇶🇦 +974</option>
-                <option value="+965">🇰🇼 +965</option><option value="+973">🇧🇭 +973</option><option value="+254">🇰🇪 +254</option>
-                <option value="+255">🇹🇿 +255</option><option value="+256">🇺🇬 +256</option><option value="+27">🇿🇦 +27</option>
-                <option value="+64">🇳🇿 +64</option><option value="+66">🇹🇭 +66</option><option value="+60">🇲🇾 +60</option>
-              </select>
+              <div class="ccwrap">
+                <select id="f-cc" class="cc-real" tabindex="-1" aria-hidden="true"><option value="+91">+91</option></select>
+                <button type="button" class="ccbtn" id="ccBtn" aria-haspopup="dialog" aria-expanded="false" aria-controls="ccSheet"><span class="ccflag" id="ccFlag">🇮🇳</span><span class="cccode" id="ccCode">+91</span><svg width="12" height="8" viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+              </div>
               <input type="tel" id="f-mob" inputmode="numeric" autocomplete="tel-national" maxlength="15">
               <button type="button" class="sbtn" id="sendOtp" data-t="send"></button>
             </div>
@@ -1412,6 +1430,11 @@ new MutationObserver(language).observe(document.documentElement,{attributes:true
   <a href="#tab-more" data-tab="more"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></span><span data-t="tb5"></span></a>
 </div></nav>
 
+<div class="ccback" id="ccBack"></div>
+<div class="ccsheet" id="ccSheet" role="dialog" aria-modal="true" aria-labelledby="ccTitle">
+  <div class="cchead"><input type="search" class="ccsearch" id="ccSearch" role="combobox" aria-expanded="true" aria-controls="ccList" aria-autocomplete="list" autocomplete="off" autocapitalize="off" spellcheck="false"><button type="button" class="ccclose" id="ccClose" aria-label="Close">×</button></div>
+  <ul class="cclist" id="ccList" role="listbox" aria-label="Country code"></ul>
+</div>
 <script>
 /* ===================== CONFIG ===================== */
 var ENDPOINT = "https://script.google.com/macros/s/AKfycbzSZUWjn-1WeG0ilSSMO5TmkfVSutau20UhknqMCtHrA5S9tdPhAFO3Y3RU4YHx8LU2Fw/exec";   // "Richwealth Invest Backend" on richwealth214 (deployed 17-Nov-2026, v1)
@@ -1641,7 +1664,7 @@ en:{
   e_acc:"Please enter a valid account number.", e_acc2:"Account numbers do not match.", e_ifsc:"IFSC should look like SBIN0001234.",
   e_doc:"Please upload this.", e_type:"Please upload a photo or PDF.", e_big:"File too large (max 6 MB). Please upload a photo instead.", e_decl:"Please tick all three.",
   e_server:"Sorry, we could not submit right now. Please try again.", e_net:"Network problem. Please check your internet and try again.", e_otpexp:"Your WhatsApp verification expired. Please verify again.",
-  not_open:"This form is not open yet.", help:"Need help? WhatsApp +91 99131 21121.",
+  not_open:"This form is not open yet.", cc_search:"Search country or code", cc_none:"No country found", cc_common:"Common countries", cc_all:"All countries", cc_title:"Country code", help:"Need help? WhatsApp +91 99131 21121.",
   ok_h:"Application received!", ok_p:"Please save this reference number.",
   ok1:"Our team verifies your payment and documents (usually within 2 working days).",
   ok2:"Your RM calls you on WhatsApp to confirm the details.",
@@ -1836,7 +1859,7 @@ hi:{
   e_acc:"कृपया सही खाता नंबर डालें।", e_acc2:"खाता नंबर मेल नहीं खाते।", e_ifsc:"IFSC ऐसा होना चाहिए: SBIN0001234",
   e_doc:"कृपया अपलोड करें।", e_type:"कृपया फ़ोटो या PDF अपलोड करें।", e_big:"फ़ाइल बहुत बड़ी है (अधिकतम 6 MB)। फ़ोटो अपलोड करें।", e_decl:"कृपया तीनों पर टिक करें।",
   e_server:"माफ़ करें, अभी जमा नहीं हो सका। फिर कोशिश करें।", e_net:"इंटरनेट की समस्या। जाँच कर फिर कोशिश करें।", e_otpexp:"WhatsApp सत्यापन का समय खत्म। कृपया फिर सत्यापित करें।",
-  not_open:"यह फ़ॉर्म अभी खुला नहीं है।", help:"मदद चाहिए? WhatsApp +91 99131 21121",
+  not_open:"यह फ़ॉर्म अभी खुला नहीं है।", cc_search:"देश या कोड खोजें", cc_none:"कोई देश नहीं मिला", cc_common:"प्रचलित देश", cc_all:"सभी देश", cc_title:"देश कोड", help:"मदद चाहिए? WhatsApp +91 99131 21121",
   ok_h:"आवेदन मिल गया!", ok_p:"कृपया यह रेफ़रेंस नंबर संभाल कर रखें।",
   ok1:"हमारी टीम आपका भुगतान और दस्तावेज़ जाँचेगी (आमतौर पर 2 कार्य-दिवस में)।",
   ok2:"आपके RM विवरण की पुष्टि के लिए WhatsApp पर कॉल करेंगे।",
@@ -2031,7 +2054,7 @@ gu:{
   e_acc:"કૃપા કરી સાચો ખાતા નંબર લખો.", e_acc2:"ખાતા નંબર મેળ ખાતા નથી.", e_ifsc:"IFSC આવો હોવો જોઈએ: SBIN0001234",
   e_doc:"કૃપા કરી અપલોડ કરો.", e_type:"કૃપા કરી ફોટો અથવા PDF અપલોડ કરો.", e_big:"ફાઇલ બહુ મોટી છે (વધુમાં વધુ 6 MB). ફોટો અપલોડ કરો.", e_decl:"કૃપા કરી ત્રણેય પર ટિક કરો.",
   e_server:"માફ કરશો, અત્યારે સબમિટ ન થયું. ફરી પ્રયાસ કરો.", e_net:"ઇન્ટરનેટની સમસ્યા. તપાસીને ફરી પ્રયાસ કરો.", e_otpexp:"WhatsApp ચકાસણીનો સમય પૂરો. કૃપા કરી ફરી ચકાસો.",
-  not_open:"આ ફોર્મ હજી ખુલ્યું નથી.", help:"મદદ જોઈએ? WhatsApp +91 99131 21121",
+  not_open:"આ ફોર્મ હજી ખુલ્યું નથી.", cc_search:"દેશ અથવા કોડ શોધો", cc_none:"કોઈ દેશ મળ્યો નથી", cc_common:"સામાન્ય દેશો", cc_all:"બધા દેશો", cc_title:"દેશ કોડ", help:"મદદ જોઈએ? WhatsApp +91 99131 21121",
   ok_h:"અરજી મળી ગઈ!", ok_p:"કૃપા કરી આ રેફરન્સ નંબર સાચવી રાખો.",
   ok1:"અમારી ટીમ તમારી ચુકવણી અને દસ્તાવેજ ચકાસશે (સામાન્ય રીતે 2 કામકાજના દિવસમાં).",
   ok2:"તમારા RM વિગતોની ખાતરી માટે WhatsApp પર કૉલ કરશે.",
@@ -2402,7 +2425,7 @@ function setLang(l){
   document.querySelectorAll("[data-t]").forEach(function(el){ var h = t(el.getAttribute("data-t")); el.innerHTML = el.hasAttribute("data-brk") ? brk(h) : h; });
   document.querySelectorAll(".langbar button").forEach(function(b){ b.setAttribute("aria-pressed", b.getAttribute("data-lang") === LANG); });
   $("logo").src = $("elogo").src = LANG === "gu" ? "logo-gu.png" : LANG === "hi" ? "logo-hi.png" : "logo-en.png";
-  buildPlans(); buildQuick(); buildStatic(); buildDocs(); if ($("t-jdoc").innerHTML) wireDrop(TJDOC, $("t-jdoc")); if ($("t-doc2").innerHTML) wireTParts(); buildSelects(); render(); syncForm();
+  buildPlans(); buildQuick(); buildStatic(); buildDocs(); if ($("t-jdoc").innerHTML) wireDrop(TJDOC, $("t-jdoc")); if ($("t-doc2").innerHTML) wireTParts(); buildSelects(); render(); syncForm(); if (window.__ccRefresh) window.__ccRefresh();
   if (otpToken || otpOff) showVerified();
 }
 document.querySelectorAll("[data-lang]").forEach(function(b){
@@ -2429,6 +2452,84 @@ function mock(p){
 }
 
 /* ===================== OTP ===================== */
+/* ===================== COUNTRY CODE PICKER ===================== */
+(function(){
+  var RAW = "IN|India|91;AE|United Arab Emirates|971;US|United States|1;GB|United Kingdom|44;CA|Canada|1;AU|Australia|61;SG|Singapore|65;SA|Saudi Arabia|966;OM|Oman|968;QA|Qatar|974;KW|Kuwait|965;BH|Bahrain|973;KE|Kenya|254;TZ|Tanzania|255;UG|Uganda|256;ZA|South Africa|27;NZ|New Zealand|64;TH|Thailand|66;MY|Malaysia|60;AF|Afghanistan|93;AL|Albania|355;DZ|Algeria|213;AS|American Samoa|1684;AD|Andorra|376;AO|Angola|244;AI|Anguilla|1264;AG|Antigua and Barbuda|1268;AR|Argentina|54;AM|Armenia|374;AW|Aruba|297;AT|Austria|43;AZ|Azerbaijan|994;BS|Bahamas|1242;BD|Bangladesh|880;BB|Barbados|1246;BY|Belarus|375;BE|Belgium|32;BZ|Belize|501;BJ|Benin|229;BM|Bermuda|1441;BT|Bhutan|975;BO|Bolivia|591;BA|Bosnia and Herzegovina|387;BW|Botswana|267;BR|Brazil|55;IO|British Indian Ocean Territory|246;VG|British Virgin Islands|1284;BN|Brunei|673;BG|Bulgaria|359;BF|Burkina Faso|226;BI|Burundi|257;KH|Cambodia|855;CM|Cameroon|237;CV|Cape Verde|238;KY|Cayman Islands|1345;CF|Central African Republic|236;TD|Chad|235;CL|Chile|56;CN|China|86;CX|Christmas Island|61;CC|Cocos Islands|61;CO|Colombia|57;KM|Comoros|269;CG|Congo|242;CD|Congo (DR)|243;CK|Cook Islands|682;CR|Costa Rica|506;CI|Cote d'Ivoire|225;HR|Croatia|385;CU|Cuba|53;CW|Curacao|599;CY|Cyprus|357;CZ|Czechia|420;DK|Denmark|45;DJ|Djibouti|253;DM|Dominica|1767;DO|Dominican Republic|1809;EC|Ecuador|593;EG|Egypt|20;SV|El Salvador|503;GQ|Equatorial Guinea|240;ER|Eritrea|291;EE|Estonia|372;SZ|Eswatini|268;ET|Ethiopia|251;FK|Falkland Islands|500;FO|Faroe Islands|298;FJ|Fiji|679;FI|Finland|358;FR|France|33;GF|French Guiana|594;PF|French Polynesia|689;GA|Gabon|241;GM|Gambia|220;GE|Georgia|995;DE|Germany|49;GH|Ghana|233;GI|Gibraltar|350;GR|Greece|30;GL|Greenland|299;GD|Grenada|1473;GP|Guadeloupe|590;GU|Guam|1671;GT|Guatemala|502;GG|Guernsey|44;GN|Guinea|224;GW|Guinea-Bissau|245;GY|Guyana|592;HT|Haiti|509;HN|Honduras|504;HK|Hong Kong|852;HU|Hungary|36;IS|Iceland|354;ID|Indonesia|62;IR|Iran|98;IQ|Iraq|964;IE|Ireland|353;IM|Isle of Man|44;IL|Israel|972;IT|Italy|39;JM|Jamaica|1876;JP|Japan|81;JE|Jersey|44;JO|Jordan|962;KZ|Kazakhstan|7;KI|Kiribati|686;XK|Kosovo|383;KG|Kyrgyzstan|996;LA|Laos|856;LV|Latvia|371;LB|Lebanon|961;LS|Lesotho|266;LR|Liberia|231;LY|Libya|218;LI|Liechtenstein|423;LT|Lithuania|370;LU|Luxembourg|352;MO|Macao|853;MG|Madagascar|261;MW|Malawi|265;MV|Maldives|960;ML|Mali|223;MT|Malta|356;MH|Marshall Islands|692;MQ|Martinique|596;MR|Mauritania|222;MU|Mauritius|230;YT|Mayotte|262;MX|Mexico|52;FM|Micronesia|691;MD|Moldova|373;MC|Monaco|377;MN|Mongolia|976;ME|Montenegro|382;MS|Montserrat|1664;MA|Morocco|212;MZ|Mozambique|258;MM|Myanmar|95;NA|Namibia|264;NR|Nauru|674;NP|Nepal|977;NL|Netherlands|31;NC|New Caledonia|687;NI|Nicaragua|505;NE|Niger|227;NG|Nigeria|234;NU|Niue|683;NF|Norfolk Island|672;KP|North Korea|850;MK|North Macedonia|389;MP|Northern Mariana Islands|1670;NO|Norway|47;PK|Pakistan|92;PW|Palau|680;PS|Palestine|970;PA|Panama|507;PG|Papua New Guinea|675;PY|Paraguay|595;PE|Peru|51;PH|Philippines|63;PL|Poland|48;PT|Portugal|351;PR|Puerto Rico|1787;RE|Reunion|262;RO|Romania|40;RU|Russia|7;RW|Rwanda|250;WS|Samoa|685;SM|San Marino|378;ST|Sao Tome and Principe|239;SN|Senegal|221;RS|Serbia|381;SC|Seychelles|248;SL|Sierra Leone|232;SX|Sint Maarten|1721;SK|Slovakia|421;SI|Slovenia|386;SB|Solomon Islands|677;SO|Somalia|252;KR|South Korea|82;SS|South Sudan|211;ES|Spain|34;LK|Sri Lanka|94;BL|Saint Barthelemy|590;SH|Saint Helena|290;KN|Saint Kitts and Nevis|1869;LC|Saint Lucia|1758;MF|Saint Martin|590;PM|Saint Pierre and Miquelon|508;VC|Saint Vincent and the Grenadines|1784;SD|Sudan|249;SR|Suriname|597;SE|Sweden|46;CH|Switzerland|41;SY|Syria|963;TW|Taiwan|886;TJ|Tajikistan|992;TL|Timor-Leste|670;TG|Togo|228;TK|Tokelau|690;TO|Tonga|676;TT|Trinidad and Tobago|1868;TN|Tunisia|216;TR|Turkey|90;TM|Turkmenistan|993;TC|Turks and Caicos Islands|1649;TV|Tuvalu|688;VI|US Virgin Islands|1340;UA|Ukraine|380;UY|Uruguay|598;UZ|Uzbekistan|998;VU|Vanuatu|678;VA|Vatican City|379;VE|Venezuela|58;VN|Vietnam|84;WF|Wallis and Futuna|681;EH|Western Sahara|212;YE|Yemen|967;ZM|Zambia|260;ZW|Zimbabwe|263";
+  var COMMON = ["IN","AE","US","GB","CA","AU","SG","SA","OM","QA","KW","BH","KE","TZ","UG","ZA","NZ","TH","MY"];
+  var C = RAW.split(";").map(function(r){ var p = r.split("|"); return { i:p[0], en:p[1], d:"+"+p[2] }; });
+  var BYISO = {}; C.forEach(function(c){ BYISO[c.i] = c; });
+  var sel = document.getElementById("f-cc"), btn = document.getElementById("ccBtn"), back = document.getElementById("ccBack"),
+      sheet = document.getElementById("ccSheet"), srch = document.getElementById("ccSearch"), list = document.getElementById("ccList"), closeB = document.getElementById("ccClose");
+  var cur = "IN", shown = [], act = -1;
+  function flag(i){ return String.fromCodePoint.apply(null, i.split("").map(function(ch){ return 127397 + ch.charCodeAt(0); })); }
+  var dn = {};
+  function local(c){
+    var l = (typeof LANG === "string" ? LANG : "en");
+    if (l === "en" || typeof Intl === "undefined" || !Intl.DisplayNames) return c.en;
+    try { dn[l] = dn[l] || new Intl.DisplayNames([l], { type:"region" }); return dn[l].of(c.i) || c.en; } catch(e){ return c.en; }
+  }
+  C.forEach(function(c){ var o = document.createElement("option"); o.value = c.d; o.textContent = c.d; o.setAttribute("data-i", c.i); sel.appendChild(o); });
+  sel.removeChild(sel.options[0]);
+  function paint(){ document.getElementById("ccFlag").textContent = flag(cur); document.getElementById("ccCode").textContent = BYISO[cur].d; btn.setAttribute("aria-label", t("cc_title") + " " + local(BYISO[cur]) + " " + BYISO[cur].d); }
+  function setIso(i){ cur = i; var c = BYISO[i]; for (var k = 0; k < sel.options.length; k++) if (sel.options[k].getAttribute("data-i") === i){ sel.selectedIndex = k; break; } paint(); }
+  // keep "cc.value = '+971'" in the rest of the page working
+  var desc = Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, "value");
+  Object.defineProperty(sel, "value", { configurable:true, get:function(){ return desc.get.call(sel); }, set:function(v){
+    v = String(v || ""); if (v && v.charAt(0) !== "+") v = "+" + v;
+    if (BYISO[cur] && BYISO[cur].d === v){ paint(); return; }
+    for (var k = 0; k < C.length; k++) if (C[k].d === v){ setIso(C[k].i); return; }
+  }});
+  function esc(x){ return String(x).replace(/[&<>"]/g, function(m){ return { "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;" }[m]; }); }
+  function render(q){
+    q = (q || "").trim().toLowerCase(); var qd = q.replace(/[^0-9]/g, ""), html = "", n = 0; shown = [];
+    function row(c){ var idx = shown.push(c) - 1; return '<li class="ccopt" role="option" id="cco' + idx + '" data-k="' + idx + '" aria-selected="' + (c.i === cur) + '"><span class="ccflag">' + flag(c.i) + '</span><span class="n">' + esc(local(c)) + '</span><span class="d">' + c.d + '</span></li>'; }
+    if (!q){
+      html += '<li class="cchd" role="presentation">' + esc(t("cc_common")) + '</li>';
+      COMMON.forEach(function(i){ html += row(BYISO[i]); });
+      html += '<li class="cchd" role="presentation">' + esc(t("cc_all")) + '</li>';
+      C.slice().sort(function(a, b){ return local(a).localeCompare(local(b), LANG); }).forEach(function(c){ html += row(c); });
+    } else {
+      var hits = C.filter(function(c){
+        var nm = local(c).toLowerCase();
+        return nm.indexOf(q) > -1 || c.en.toLowerCase().indexOf(q) > -1 || c.i.toLowerCase() === q || (qd && c.d.replace("+", "").indexOf(qd) === 0);
+      });
+      hits.sort(function(a, b){
+        function r(c){ var nm = local(c).toLowerCase(); return (nm.indexOf(q) === 0 || c.en.toLowerCase().indexOf(q) === 0 || (qd && c.d.replace("+", "") === qd)) ? 0 : 1; }
+        return r(a) - r(b) || local(a).localeCompare(local(b), LANG);
+      });
+      hits.forEach(function(c){ html += row(c); });
+      if (!hits.length) html = '<li class="ccnone" role="presentation">' + esc(t("cc_none")) + '</li>';
+    }
+    list.innerHTML = html; act = -1; srch.removeAttribute("aria-activedescendant");
+  }
+  function mark(k){
+    var o = list.querySelector(".ccopt.act"); if (o) o.classList.remove("act");
+    act = k; if (k < 0 || k >= shown.length){ srch.removeAttribute("aria-activedescendant"); return; }
+    var n = document.getElementById("cco" + k); n.classList.add("act"); n.scrollIntoView({ block:"nearest" }); srch.setAttribute("aria-activedescendant", "cco" + k);
+  }
+  function open(){
+    srch.placeholder = t("cc_search"); srch.setAttribute("aria-label", t("cc_search")); srch.value = ""; render("");
+    back.classList.add("open"); sheet.classList.add("open"); btn.setAttribute("aria-expanded", "true");
+    var cu = document.getElementById("cco" + shown.indexOf(BYISO[cur])); if (cu) cu.scrollIntoView({ block:"center" });
+    srch.focus({ preventScroll:true });
+  }
+  function close(refocus){ back.classList.remove("open"); sheet.classList.remove("open"); btn.setAttribute("aria-expanded", "false"); if (refocus) btn.focus(); }
+  function pick(k){ var c = shown[k]; if (!c) return; setIso(c.i); sel.dispatchEvent(new Event("change", { bubbles:true })); close(false); var m = document.getElementById("f-mob"); if (m) m.focus(); }
+  btn.addEventListener("click", open);
+  back.addEventListener("click", function(){ close(true); });
+  closeB.addEventListener("click", function(){ close(true); });
+  srch.addEventListener("input", function(){ render(srch.value); if (shown.length && srch.value.trim()) mark(0); });
+  srch.addEventListener("keydown", function(e){
+    if (e.key === "ArrowDown"){ e.preventDefault(); mark(Math.min(shown.length - 1, act + 1)); }
+    else if (e.key === "ArrowUp"){ e.preventDefault(); mark(Math.max(0, act - 1)); }
+    else if (e.key === "Enter"){ e.preventDefault(); if (act >= 0) pick(act); else if (shown.length === 1) pick(0); }
+    else if (e.key === "Escape"){ e.preventDefault(); close(true); }
+  });
+  list.addEventListener("click", function(e){ var o = e.target.closest(".ccopt"); if (o) pick(+o.getAttribute("data-k")); });
+  sheet.addEventListener("keydown", function(e){ if (e.key === "Escape"){ close(true); } });
+  setIso("IN");
+  window.__ccRefresh = paint;
+})();
 var cc = $("f-cc");
 function mobDigits(){ return digits(val("f-mob")); }
 function badMobile(){ var m = mobDigits(); return cc.value === "+91" ? !/^[6-9]\d{9}$/.test(m) : !/^\d{6,13}$/.test(m); }
