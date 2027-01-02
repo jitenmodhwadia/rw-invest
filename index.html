@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow, noarchive">
-<title>Richwealth – Invest</title>
-<meta name="description" content="Richwealth new investor application – plans, calculator, Privé membership, official bank accounts and KYC.">
+<title>Richwealth – App Offer &amp; Dwarka</title>
+<meta name="description" content="Richwealth App Offer and Dwarka – application, official bank accounts, payment proof and KYC.">
 <link rel="icon" href="favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&text=0123456789%E2%82%B9%2C.%25%2B%E2%86%92&display=swap" rel="stylesheet">
@@ -66,10 +66,6 @@
   .kicker{font:600 12px/1.4 Montserrat,Inter,sans-serif; letter-spacing:.22em; color:var(--gold-dk); text-transform:uppercase; margin-top:6px}
   header h1{font-size:clamp(26px,6.4vw,38px); color:var(--navy); margin:8px 0 6px}
   header .sub{color:var(--muted); margin:0 auto; max-width:560px}
-  .stats{display:grid; grid-template-columns:repeat(4,1fr); gap:8px; margin:16px 0 0}
-  .stat{background:#fff; border:1px solid var(--line); border-radius:12px; padding:10px 4px}
-  .stat b{display:block; font:800 clamp(19px,5.4vw,26px)/1.2 Montserrat,"Playfair Display",Georgia,serif; color:var(--gold-dk)}
-  .stat span{display:block; font-size:12px; color:var(--muted); line-height:1.3; margin-top:2px}
 
   /* ===== app shell ===== */
   body{padding-bottom:calc(78px + env(safe-area-inset-bottom))}
@@ -81,17 +77,8 @@
   .panel{display:none}
   .panel.on{display:block; animation:pin .22s ease-out}
   @keyframes pin{from{transform:translateY(8px)} to{transform:none}}
-  header.hero{padding:14px 0 0; text-align:center}
-  header.hero h1{font-size:clamp(23px,5.8vw,32px); margin:6px 0 4px}
-  header.hero .sub{font-size:14.5px; line-height:1.5}
-  header.hero .kicker{font-size:clamp(11.5px,3.4vw,13.5px); letter-spacing:.02em; line-height:1.6; text-transform:none; white-space:nowrap}
-  @media (max-width:350px){ header.hero .kicker{white-space:normal} }
-  header.hero .kicker .soonk{color:var(--muted); font-weight:600}
   #form .step:has(#verified:not(.hide)){border-top:0; padding-top:4px; margin-top:4px}
   #form .step:has(#verified:not(.hide)) > h3{display:none}
-  header.hero .stats{margin-top:12px; gap:6px}
-  header.hero .stat{padding:8px 2px}
-  header.hero .stat b{font-size:clamp(17px,4.8vw,22px)}
   .tabbar{position:fixed; left:0; right:0; bottom:0; z-index:30; background:#fff; border-top:1px solid var(--line); box-shadow:0 -4px 18px rgba(138,109,31,.12); padding:4px 4px calc(4px + env(safe-area-inset-bottom))}
   .tabbar .in{max-width:720px; margin:0 auto; display:grid; grid-template-columns:repeat(5,1fr); align-items:end}
   .tabbar a{display:flex; flex-direction:column; align-items:center; gap:1px; text-decoration:none; color:#8b836b; font-size:11.5px; font-weight:600; line-height:1.25; padding:4px 0 3px; text-align:center}
@@ -111,7 +98,6 @@
   details.more > summary .l, details.more[open] > summary .m{display:none}
   details.more[open] > summary .l{display:inline}
   details.more[open] > summary{margin-bottom:6px}
-  .prive details.more > summary{background:transparent; border-color:rgba(241,223,166,.55); color:var(--gold-lt)}
   /* accordions in the More tab */
   .acchead{cursor:pointer; position:relative; padding-right:34px; outline:none}
   .acchead h2{font-size:clamp(19px,4.6vw,22px); color:var(--navy)}
@@ -143,17 +129,6 @@
   html[lang=hi] .eyebrow, html[lang=gu] .eyebrow{letter-spacing:0; font:700 13px/1.4 var(--body)}
 
   /* calculator */
-  .plans{display:grid; grid-template-columns:1fr 1fr; gap:8px}
-  .pl{position:relative; text-align:left; border:1.5px solid var(--line); background:var(--paper); border-radius:12px; padding:10px 12px; cursor:pointer; font:inherit; color:var(--ink)}
-  .pl b{display:block; font-size:14.5px; line-height:1.3; color:var(--navy)}
-  .pl span{display:block; font:800 21px/1.3 Montserrat,Inter,sans-serif; color:var(--gold-dk); margin-top:2px}
-  .pl small{font-size:12px; color:var(--muted)}
-  .pl.pv{background:linear-gradient(135deg,var(--esp),var(--esp2)); border-color:#5a4228}
-  .pl.pv b{color:var(--gold-lt)} .pl.pv span{color:#fff} .pl.pv small{color:#d8c79a}
-  .pl[aria-pressed=true]{border-color:var(--gold); box-shadow:0 0 0 3px rgba(176,141,46,.28)}
-  .pl[aria-pressed=true]::after{content:"✓"; position:absolute; top:8px; right:10px; width:20px; height:20px; border-radius:50%; background:var(--gold); color:#fff; font:700 12px/20px Montserrat,Inter,sans-serif; text-align:center}
-  .amt{margin:16px 0 6px}
-  .amt label{display:block; font-weight:600; margin-bottom:6px}
   .amtrow{display:flex; align-items:center; gap:8px}
   .amtrow button{flex:none; width:46px; height:46px; border-radius:10px; border:1.5px solid var(--gold); background:#fff; color:var(--gold-dk); font:700 22px/1 Montserrat,Inter,sans-serif; cursor:pointer}
   .amtbox{flex:1; display:flex; align-items:center; border:1.5px solid #d9c98f; background:var(--paper); border-radius:10px; padding:0 12px; min-width:0}
@@ -163,24 +138,6 @@
   .amtbox input:focus{outline:none; box-shadow:none; background:transparent}
   .amtbox em{font-style:normal; font-size:14px; color:var(--muted)}
   input[type=range]{width:100%; accent-color:var(--gold-dk); margin:12px 0 4px}
-  .quick{display:flex; gap:6px; flex-wrap:nowrap; overflow-x:auto; scrollbar-width:none; margin:0 -18px; padding:2px 18px}
-  .quick::-webkit-scrollbar{display:none}
-  .quick button{flex:none}
-  .quick button{border:1px solid var(--line); background:#fff; border-radius:999px; padding:4px 11px; font:600 13px Montserrat,Inter,sans-serif; color:var(--gold-dk); cursor:pointer}
-  .words{font-size:13.5px; color:var(--muted); margin-top:6px}
-  .res{margin-top:14px; border-radius:14px; background:var(--navy); color:#fff; padding:16px}
-  .res.pv{background:linear-gradient(135deg,var(--esp),#4a3220)}
-  .res .big{display:flex; justify-content:space-between; align-items:flex-end; gap:10px; padding-bottom:12px; border-bottom:1px solid rgba(241,223,166,.25)}
-  .res .big small{display:block; color:#cfd6e4; font-size:13px}
-  .res .big b{font:800 clamp(32px,9.4vw,44px)/1.1 Montserrat,Inter,sans-serif; color:var(--gold-lt)}
-  .res .big .tag{font-size:12px; border:1px solid rgba(241,223,166,.5); color:var(--gold-lt); border-radius:999px; padding:3px 10px; white-space:nowrap}
-  .rgrid{display:grid; grid-template-columns:1fr 1fr; gap:10px 14px; margin-top:12px}
-  .rgrid div small{display:block; color:#b9c2d4; font-size:12.5px}
-  .res.pv .rgrid div small{color:#d8c79a}
-  .rgrid div b{font:700 18px Montserrat,Inter,sans-serif}
-  .upsell{margin-top:12px; background:#fbf1d3; border:1px solid #ecd9a6; border-radius:12px; padding:12px 14px; font-size:14.5px; color:#4d3d12}
-  .upsell b{color:var(--esp)}
-  .upsell a{color:var(--gold-dk); font-weight:700}
   .note{font-size:13.5px; color:var(--muted); margin:10px 0 0}
   details.terms{margin-top:12px; border:1px solid var(--line); border-radius:10px; background:var(--paper)}
   details.terms summary{cursor:pointer; padding:10px 14px; font-weight:600; color:var(--navy); font-size:15px}
@@ -190,35 +147,9 @@
   .btn:hover{background:var(--gold-dk)}
   .btn:disabled{opacity:.6; cursor:wait}
   .btn.ghost{background:#fff; color:var(--gold-dk); border:1.5px solid var(--gold)}
-  .prive .feehint{margin:16px 0 0; color:#eadfc4; font-size:15px}
-  .prive .btn.ghost{margin-top:8px}
   .hint.ms24{margin:4px 0 12px; padding:10px 12px; border-radius:10px; background:#faf5e8; border:1px solid #e6d7ad}
 
   /* privé */
-  .prive{background:linear-gradient(160deg,var(--esp) 0%,#3d2a1c 60%,#2b1d14 100%); border:1px solid #5a4228; color:#efe6d2}
-  .prive > h2{color:var(--gold-lt)}
-  .prive > .intro{color:#d8c79a}
-  .pvmark{font:italic 600 clamp(30px,8vw,42px)/1 Montserrat,"Playfair Display",Georgia,serif; color:var(--gold-lt); letter-spacing:.02em}
-  .pvmark small{display:block; font:600 11px/1.6 Montserrat,Inter,sans-serif; font-style:normal; letter-spacing:.3em; color:#c9b27a; margin-top:6px}
-  .pvstats{display:grid; grid-template-columns:repeat(4,1fr); gap:8px; margin:14px 0}
-  .pvstats div{border:1px solid rgba(241,223,166,.3); border-radius:10px; padding:9px 4px; text-align:center}
-  .pvstats b{display:block; font:800 21px/1.2 Montserrat,Inter,sans-serif; color:var(--gold-lt)}
-  .pvstats span{font-size:11.5px; color:#d8c79a; line-height:1.3; display:block}
-  .bens{display:grid; gap:8px; grid-template-columns:1fr}
-  @media(min-width:560px){ .bens{grid-template-columns:1fr 1fr} }
-  .ben{display:flex; gap:10px; align-items:flex-start; background:rgba(255,255,255,.05); border:1px solid rgba(241,223,166,.18); border-radius:10px; padding:10px 12px}
-  .ben i{flex:none; width:32px; height:32px; border-radius:8px; background:rgba(241,223,166,.15); color:var(--gold-lt); display:flex; align-items:center; justify-content:center; font-style:normal; font-size:17px}
-  .ben b{display:block; color:#fff; font-size:15px; line-height:1.35}
-  .ben span{font-size:13.5px; color:#d8c79a}
-  .fees{display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:12px}
-  .fee{border:1px solid rgba(241,223,166,.35); border-radius:12px; padding:12px; text-align:center; position:relative}
-  .fee.best{border-color:var(--gold-lt); background:rgba(241,223,166,.08)}
-  .fee .rib{position:absolute; top:-10px; left:50%; transform:translateX(-50%); background:var(--gold); color:#fff; font:700 10.5px/1 Montserrat,Inter,sans-serif; letter-spacing:.12em; padding:5px 9px; border-radius:999px; white-space:nowrap}
-  .fee b{display:block; font:800 27px/1.2 Montserrat,Inter,sans-serif; color:var(--gold-lt)}
-  .fee span{font-size:13px; color:#d8c79a}
-  .pvnote{margin-top:12px; font-size:13.5px; color:#d8c79a; border-top:1px solid rgba(241,223,166,.2); padding-top:10px}
-  .pvnote p{margin:4px 0}
-  .pvnote b{color:var(--gold-lt)}
 
   /* dwarka */
   .dwk{background:#fffbf6; border:1px solid #efd6bd; border-top:4px solid #e8711a; color:#3b2a1e}
@@ -359,9 +290,6 @@
   .totbox tr.tot td:last-child{font:800 21px Montserrat,Inter,sans-serif; color:var(--gold-dk)}
   .totbox p{margin:8px 0 0; font-size:15px; color:var(--muted)}
   #f-amt, #t-amt, #f-pamt{font:700 19px Montserrat,Inter,sans-serif !important; color:var(--navy); letter-spacing:.01em}
-  .res .big small, .pl small{text-wrap:balance}
-  .pl > small{display:block}
-  .rgrid div b{display:block; text-wrap:balance}
   .field > label.drop{padding:10px 12px}
   .refnote,.warn,.note,.upsell,.tmsg,.caution li,.dwkpts li,.why span,.ben span,.exits span,.hint,.esub,.epriv,.pvnote p,.avow{text-wrap:balance}
 
@@ -483,8 +411,6 @@
   input[type=text],input[type=tel],input[type=email],input[type=date],select.in{min-height:48px}
   .amtrow button{width:48px; height:48px}
   .amtbox{min-height:48px}
-  .quick button{min-height:48px; padding:4px 16px}
-  .quick{align-items:center}
   input[type=range]{height:48px; margin:0}
   .vdtabs button{min-height:48px}
   .vdtbl > summary,details.more > summary{min-height:48px; display:flex; align-items:center}
@@ -547,13 +473,9 @@
   footer img{width:120px; opacity:.9}
   footer a{color:var(--gold-dk)}
   footer p{margin:6px 0}
-  @media(max-width:400px){ .stat span,.pvstats span{font-size:11px} .rgrid div b{font-size:15px} }
 /* App Offer existing investor (18-Dec-2026): only name + PAN; address / bank only when changed; KYC uploads optional */
 #form.ao-ex [data-k="dob"],#form.ao-ex [data-k="email"],#form.ao-ex [data-k="aadhaar"],#form.ao-ex:not(.ao-addr) .aoA,#form.ao-ex .aoP,
 #form.ao-ex #stepNom,#form.ao-ex:not(.ao-bank) .aoB,#form.ao-ex:not(.ao-bank) [data-k="doc_cheque"]{display:none!important}
-#form.fee-only [data-k="dob"],#form.fee-only [data-k="email"],#form.fee-only [data-k="aadhaar"],#form.fee-only .aoA,#form.fee-only .aoP,
-#form.fee-only #stepNom,#form.fee-only #stepBank,#form.fee-only #stepRef,#form.fee-only [data-t="est_h"],#form.fee-only #paidNo,
-#form.fee-only #docs .field:not([data-k="doc_pan"]){display:none!important}
 #form.ao-ex [data-k="doc_pan"] .req,#form.ao-ex [data-k="doc_photo"] .req,#form.ao-ex:not(.ao-addr) [data-k="doc_aadhaar_front"] .req,#form.ao-ex:not(.ao-addr) [data-k="doc_aadhaar_back"] .req{display:none}
 .ao-tds{font-size:15px;margin-top:8px}
 </style>
@@ -629,7 +551,7 @@
 </div></div>
 
 <div class="wrap">
-  <div class="panel rw" id="tab-appoffer"><section id="app-offer">
+  <div class="panel rw on" id="tab-appoffer"><section id="app-offer">
 <style>
 #app-offer .app18start{margin:16px 0;color:var(--app-ink)}
 #app-offer .app18start button,#app-offer .app18start a{display:block;width:100%;padding:13px 10px;border:0;border-radius:12px;min-height:48px;font:700 17px/1.45 var(--rw-font-ui);text-align:center;color:var(--app-paper);background:var(--app-green);cursor:pointer;text-decoration:none}
@@ -790,72 +712,6 @@ if(!/^q?[0-9]+$/.test(normalize(find.value)))find.value='';find.oninput()}
 new MutationObserver(language).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});language();
 })();
 </script></section></div>
-  <div class="panel on" id="tab-home">
-  <header class="hero">
-    <h1 data-t="h1"></h1>
-    <p class="sub" data-t="sub"></p>
-    <div class="stats">
-      <div class="stat"><b>2011</b><span data-t="st1"></span></div>
-      <div class="stat"><b>15+</b><span data-t="st2"></span></div>
-      <div class="stat"><b>19</b><span data-t="st3"></span></div>
-      <div class="stat"><b>200+</b><span data-t="st4"></span></div>
-    </div>
-  </header>
-
-  <!-- ============ CALCULATOR ============ -->
-  <section class="card" id="calc">
-    <div class="eyebrow" data-t="c_eye"></div>
-    <h2 data-t="c_h"></h2>
-    <p class="intro" data-t="c_in" data-brk="1"></p>
-    <div class="plans" id="plans"></div>
-    <div class="amt">
-      <label for="amt" data-t="c_amt"></label>
-      <div class="amtrow">
-        <button type="button" id="minus" aria-label="minus">−</button>
-        <div class="amtbox"><span>₹</span><input id="amt" type="text" inputmode="numeric" value="10,00,000" maxlength="13" aria-describedby="words"></div>
-        <button type="button" id="plus" aria-label="plus">+</button>
-      </div>
-      <input type="range" id="rng" min="1" max="100" step="1" value="10" aria-label="amount">
-      <div class="quick" id="quick"></div>
-      <div class="words num-f" id="words"></div>
-    </div>
-    <div class="res" id="res"></div>
-    <div class="upsell hide" id="upsell"></div>
-    <p class="note" data-t="c_note"></p>
-    <details class="terms">
-      <summary data-t="t_h"></summary>
-      <ul id="terms"></ul>
-    </details>
-    <a class="btn" href="#apply" id="useplan" data-t="c_use"></a>
-  </section>
-
-  </div>
-
-  <div class="panel" id="tab-prive">
-  <!-- ============ PRIVÉ ============ -->
-  <section class="card prive" id="prive">
-    <div class="pvmark">Privé<small>RICHWEALTH EXCLUSIVE MEMBERSHIP</small></div>
-    <p class="intro" style="margin-top:12px" data-t="p_in"></p>
-    <div class="pvstats">
-      <div><b>2%</b><span data-t="p_s1"></span></div>
-      <div><b>26%</b><span data-t="p_s2"></span></div>
-      <div><b>1st</b><span data-t="p_s3"></span></div>
-      <div><b>10g</b><span data-t="p_s4"></span></div>
-    </div>
-    <div class="fees">
-      <div class="fee"><b class="num-f">₹2,500</b><span data-t="p_f1"></span></div>
-      <div class="fee best"><span class="rib" data-t="p_best"></span><b class="num-f">₹10,000</b><span data-t="p_f2"></span></div>
-    </div>
-    <p class="hint feehint" data-t="fee_btn_h"></p>
-    <a class="btn ghost" href="#apply" id="usefee" data-t="fee_btn"></a>
-    <details class="more"><summary><span class="m" data-t="more_d"></span><span class="l" data-t="less_d"></span></summary>
-    <div class="bens" id="bens"></div>
-    <div class="pvnote" id="pvnote"></div>
-    </details>
-  </section>
-
-  </div>
-
   <div class="panel" id="tab-dwarka">
   <nav class="dkjump"><a href="#dwarka" data-t="vd_j1"></a><a href="#vishram" data-t="vd_j2"></a></nav>
   <!-- ============ DWARKA OPPORTUNITY LAND ============ -->
@@ -1103,7 +959,7 @@ new MutationObserver(language).observe(document.documentElement,{attributes:true
         <div class="row2">
           <div class="field" data-k="famt">
             <label for="f-amt"><span data-t="famt"></span> <span class="req">*</span></label>
-            <span class="hint" data-t="famt_h"></span>
+            <span class="hint"></span>
             <input type="text" id="f-amt" inputmode="numeric" maxlength="13">
             <span class="err" data-t="e_amt"></span>
           </div>
@@ -1113,23 +969,10 @@ new MutationObserver(language).observe(document.documentElement,{attributes:true
             <div class="summary num-f" id="fsum" style="margin:0"></div>
           </div>
         </div>
-        <fieldset class="field hide" data-k="mship" id="mshipField">
-          <legend><span data-t="mship"></span> <span class="req">*</span></legend>
-          <span class="hint" data-t="mship_h"></span>
-          <div class="chips col">
-            <label class="chip"><input type="radio" name="mship" value="5-Year (Rs 10,000)"><span data-t="ms5"></span></label>
-            <label class="chip"><input type="radio" name="mship" value="Annual (Rs 2,500)"><span data-t="ms1"></span></label>
-            <label class="chip"><input type="radio" name="mship" value="Already a Privé member"><span data-t="ms0"></span></label>
-            <label class="chip" id="msNoChip"><input type="radio" name="mship" value="No membership"><span data-t="msn"></span></label>
-          </div>
-          <span class="err" data-t="e_pick"></span>
-        </fieldset>
-        <p class="hint ms24 hide" id="ms24note" data-t="ms24"></p>
         <p class="hint ms24 hide" id="aonote" data-t="ao_note"></p>
         <div class="totbox" id="totBox" hidden aria-live="polite">
           <table><tbody>
             <tr><td data-t="tot_inv"></td><td id="totInv"></td></tr>
-            <tr id="totFeeRow"><td data-t="tot_fee"></td><td id="totFee"></td></tr>
             <tr class="tot"><td data-t="tot_all"></td><td id="totAll"></td></tr>
           </tbody></table>
           <p data-t="tot_acc"></p>
@@ -1242,7 +1085,6 @@ new MutationObserver(language).observe(document.documentElement,{attributes:true
         <h3><span class="num">6</span><span data-t="s6"></span></h3>
         <p class="hint" data-t="s6_h" style="margin-top:-4px"></p>
         <p class="tmsg info hide" id="aoDocNote" role="status"></p>
-        <p class="tmsg info hide" id="feeDocNote" data-t="fee_doc_note"></p>
         <div class="docgrid" id="docs"></div>
       </div>
 
@@ -1421,12 +1263,10 @@ new MutationObserver(language).observe(document.documentElement,{attributes:true
   </div>
 </div>
 
-<nav class="tabbar" aria-label="Sections"><div class="in">
-  <a href="#calc" data-tab="home"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2.5"/><path d="M8.5 7h7M8.5 11h.01M12 11h.01M15.5 11h.01M8.5 14.5h.01M12 14.5h.01M15.5 14.5h.01M8.5 18h.01M12 18h3.5"/></svg></span><span data-t="tb1"></span></a>
-  <a href="#prive" data-tab="prive"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 10H5L3 8z"/><path d="M5 21h14"/></svg></span><span>Privé</span></a>
-  <a href="#apply" data-tab="apply" class="go"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span><span data-t="tb4"></span></a>
-  <a href="#dwarka" data-tab="dwarka"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6.5-6.2-6.5-11.2a6.5 6.5 0 0 1 13 0C18.5 14.8 12 21 12 21z"/><circle cx="12" cy="9.8" r="2.4"/></svg></span><span data-t="tb3"></span></a>
+<nav class="tabbar" aria-label="Sections"><div class="in" style="grid-template-columns:repeat(4,minmax(0,1fr))">
   <a href="#app-offer" data-tab="appoffer"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="3"/><path d="M10 19h4M9 7h6m-6 4h6"/></svg></span><span class="ao-en">App Offer</span><span class="ao-gu">ઍપ ઑફર</span><span class="ao-hi">ऐप ऑफ़र</span></a>
+  <a href="#dwarka" data-tab="dwarka"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6.5-6.2-6.5-11.2a6.5 6.5 0 0 1 13 0C18.5 14.8 12 21 12 21z"/><circle cx="12" cy="9.8" r="2.4"/></svg></span><span data-t="tb3"></span></a>
+  <a href="#apply" data-tab="apply" class="go"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span><span data-t="tb4"></span></a>
   <a href="#tab-more" data-tab="more"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></span><span data-t="tb5"></span></a>
 </div></nav>
 
@@ -1441,16 +1281,10 @@ var ENDPOINT = "https://script.google.com/macros/s/AKfycbzSZUWjn-1WeG0ilSSMO5Tmk
 /* Official receiving accounts. Leave a value "" to show "to be confirmed". */
 var BANKS = [
   /* from YES Bank statements: RW Investments 10 May-10 Aug 2026.pdf / RW Prive 09 May-06 Aug 2026.pdf */
-  { k:"inv",   forPlans:["std_m","pre_m","std_a","pre_a","dwk","vd1","vd2","vd3","vd4","vd25"], name:"RICHWEALTH INVESTMENTS", bank:"YES Bank", acc:"053363700000537", ifsc:"YESB0000533", branch:"Jamnagar (Park Colony)" },
-  { k:"prive", forPlans:["prv_m","prv_a","fee","app18"],          name:"RICHWEALTH PRIVE",       bank:"YES Bank", acc:"053327000000661", ifsc:"YESB0000533", branch:"Jamnagar (Park Colony)" }
+  { k:"prive", forPlans:["app18"],          name:"RICHWEALTH PRIVE",       bank:"YES Bank", acc:"053327000000661", ifsc:"YESB0000533", branch:"Jamnagar (Park Colony)" },
+  { k:"inv",   forPlans:["dwk","vd1","vd2","vd3","vd4","vd25"], name:"RICHWEALTH INVESTMENTS", bank:"YES Bank", acc:"053363700000537", ifsc:"YESB0000533", branch:"Jamnagar (Park Colony)" }
 ];
 var PLANS = {
-  std_m:{ m:true,  r:1.25,  ten:24, pay:"10th", roi:15 },
-  pre_m:{ m:true,  r:1.5,   ten:60, pay:"10th", roi:18 },
-  std_a:{ m:false, r:16.25, ten:24, pay:"yr",   roi:16.25 },
-  pre_a:{ m:false, r:19.5,  ten:60, pay:"yr",   roi:19.5 },
-  prv_m:{ m:true,  r:2,     ten:60, pay:"1st",  roi:24, pv:true },
-  prv_a:{ m:false, r:26,    ten:60, pay:"yr",   roi:26, pv:true },
   app18:{ m:true,  r:2,     ten:18, pay:"10th", roi:24, ao:true }   // App Offer: exactly Rs 1,00,000, RP account only
 };
 var AO = { amt:100000, from:"2026-12-18", to:"2027-01-26" };
@@ -1458,7 +1292,6 @@ function isAO(p){ return p === "app18"; }
 var AO_REF = /employee|Priv|Existing/;   // App Offer: introduced by a Richwealth employee / RM or an existing investor
 function aoOpen(){ if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) return true;
   var d = new Date(Date.now() + 330 * 60000).toISOString().slice(0, 10); return d >= AO.from && d <= AO.to; }
-var ORDER = ["std_m","pre_m","std_a","pre_a","prv_m","prv_a"];
 var DWK = { rate:400, min:400000, step:400000 };   // Dwarka Opportunity Land
 // Vishram Dwarka villa plans: min = EOI, def = amount pre-filled from the plan card; all paid ONLY into RI YES
 var VDP = { vd1:{ n:1, min:100000, def:5100000 }, vd2:{ n:2, min:100000, def:11325000 }, vd3:{ n:3, min:1000000, def:113250000 },
@@ -1540,7 +1373,6 @@ en:{
   vd_cta:"Ask about this plan on WhatsApp →",
   vd_wa:"Hello Richwealth, I am interested in Vishram Dwarka: {p}. Please share details and a site visit time.",
   vd_fine:"Concept draft for information only, not a legal offer. Lease rent and profit-share figures are illustrations (200 villas · ₹25,000 a night · 100 profit nights), not a guarantee; partnership income depends on occupancy, pricing, expenses, season and resort performance. Images, areas, amenities and terms may change with final approvals, legal documents and CA/tax review. Taxes as applicable. Rely only on the final signed agreements.",
-  tb1:"Plans",
   tb3:"Dwarka",
   tb4:"Apply",
   tb5:"More",
@@ -1553,7 +1385,7 @@ en:{
   rv_wait:"Waiting for your WhatsApp message…",
   rv_man:"If WhatsApp did not open, send {c} on WhatsApp to {n} from this number.",
   rv_timeout:"We did not receive your message yet. Tap Continue again.",
-  pg_std:"Regular plans (Standard & Premium)", pg_pv:"Privé plans (members only)", pg_fee:"Privé membership fee only", fee_btn:"Pay only the membership fee", fee_btn_h:"Already invested with us? Pay just the Privé fee here — no new investment needed.", pg_ao:"App Offer (18 Dec – 26 Jan)", app18:"App Offer 18 Months", ao_opt:"App Offer — ₹1,00,000 · 2%/month", ao_note:"App Offer: invest exactly ₹1,00,000 for 18 months at 2% a month, paid on the 10th. Pay only into the Richwealth Privé account (YES Bank 053327000000661). One App Offer investment per PAN. The Privé fee cannot be added here.", ao_famt:"Fixed at ₹1,00,000 for the App Offer.", ao_closed:"The App Offer is open from 18 December 2026 to 26 January 2027.", ao_ref:"App Offer: choose the Richwealth employee / RM or the existing investor who introduced you, and give their name and mobile. Existing investors: choose the person who told you about this offer.", ao_ref_note:"🎁 App Offer referral bonus: <b>every existing Richwealth investor</b> who introduces you gets ₹1,000 (₹980 after 2% TDS), not only Privé members. When 5 or more people they introduce are verified, they also receive one Philips Air Fryer. Enter their name and mobile so the bonus is credited to them.", fee_doc_note:"Privé fee only: upload just your <b>PAN card photo</b>. Your bank and KYC details are already with us from your investment.", ao_exist:"I am an existing Richwealth investor (my KYC is already with Richwealth)", ao_exist_h:"Use the WhatsApp number registered with us and give only your name and PAN, exactly as on your PAN card. We already have your address, nominee, bank account and KYC, so you don't fill or upload them again.", ao_bank:"My payout bank account has changed", ao_bank_h:"If you don't tick this, your monthly payout goes to the account where you get your Richwealth payouts now. If you tick it, give the new account and upload its cancelled cheque or passbook.", ao_addr:"My address has changed", ao_addr_h:"Type your new address and upload the front and back of the Aadhaar card that shows it.", ao_fam:"One transfer for my family (each family member fills their own form)", ao_fam_h:"In “Amount paid” write the total of the transfer (₹1,00,000 × number of family members) and upload the same payment proof in every member’s form.", ao_doc_note:"Your KYC is already with us, so uploading PAN, Aadhaar and photo is optional.", ao_kyc_missing:"We could not find your saved KYC for this WhatsApp number and PAN name. Please upload your documents here, or ask us on", ao_help_msg:"Please send me a secure link to upload my KYC documents.", ao_nommob:"Nominee mobile", ao_next:"Apply for another family member", ms24:"Privé membership is a 5-year (60-month) programme, so it is not available with 24-month plans. Choose a 60-month plan to add Privé.", pg_dwk:"Dwarka Opportunity Land",
+  pg_ao:"App Offer (18 Dec – 26 Jan)", app18:"App Offer 18 Months", ao_opt:"App Offer — ₹1,00,000 · 2%/month", ao_note:"App Offer: invest exactly ₹1,00,000 for 18 months at 2% a month, paid on the 10th. Pay only into the Richwealth Privé account (YES Bank 053327000000661). One App Offer investment per PAN.", ao_famt:"Fixed at ₹1,00,000 for the App Offer.", ao_closed:"The App Offer is open from 18 December 2026 to 26 January 2027.", ao_ref:"App Offer: choose the Richwealth employee / RM or the existing investor who introduced you, and give their name and mobile. Existing investors: choose the person who told you about this offer.", ao_ref_note:"🎁 App Offer referral bonus: <b>every existing Richwealth investor</b> who introduces you gets ₹1,000 (₹980 after 2% TDS), not only Privé members. When 5 or more people they introduce are verified, they also receive one Philips Air Fryer. Enter their name and mobile so the bonus is credited to them.", ao_exist:"I am an existing Richwealth investor (my KYC is already with Richwealth)", ao_exist_h:"Use the WhatsApp number registered with us and give only your name and PAN, exactly as on your PAN card. We already have your address, nominee, bank account and KYC, so you don't fill or upload them again.", ao_bank:"My payout bank account has changed", ao_bank_h:"If you don't tick this, your monthly payout goes to the account where you get your Richwealth payouts now. If you tick it, give the new account and upload its cancelled cheque or passbook.", ao_addr:"My address has changed", ao_addr_h:"Type your new address and upload the front and back of the Aadhaar card that shows it.", ao_fam:"One transfer for my family (each family member fills their own form)", ao_fam_h:"In “Amount paid” write the total of the transfer (₹1,00,000 × number of family members) and upload the same payment proof in every member’s form.", ao_doc_note:"Your KYC is already with us, so uploading PAN, Aadhaar and photo is optional.", ao_kyc_missing:"We could not find your saved KYC for this WhatsApp number and PAN name. Please upload your documents here, or ask us on", ao_help_msg:"Please send me a secure link to upload my KYC documents.", ao_nommob:"Nominee mobile", ao_next:"Apply for another family member", pg_dwk:"Dwarka Opportunity Land",
   n8:"Terms",
   cu_eye:"Before you invest",
   cu_h:"Important terms & cautions",
@@ -1561,7 +1393,7 @@ en:{
   cu_bh:"⚠ Please note",
   cu_b:["<b>Richwealth is not registered with SEBI and is not a bank.</b> This is not a bank deposit and there is no third-party guarantee.", "Investments in stocks, real estate and other business assets carry financial and market risks. <b>Values and returns can go up or down.</b>", "<b>Past payouts do not guarantee future results.</b> Example figures and models are based on stated assumptions; actual results may differ.", "Every investment needs KYC checks and acceptance by Richwealth. Your certificate is a mutual agreement between you and Richwealth — read it carefully.", "<b>Pay only into Richwealth's official bank accounts</b> shown on this page, and quote your certificate number in all communication.", "Richwealth is on track to launch as a SEBI-registered AIF by 2027."],
   cu_full:"Full terms of investment (from the certificate)",
-  cu_t:["<b>Certificate</b>Official proof of your investment. It is non-transferable and cannot be pledged without Richwealth's written consent. Report any loss in writing to the head office.", "<b>Payouts</b>Monthly plans are paid on the 10th; Privé monthly plans on the 1st; annual plans on your investment anniversary date. In exceptional cases a payout may be delayed by up to 7 working days.", "<b>TDS</b>Deducted as per the Income Tax Act, 1961: 10% if PAN is linked with Aadhaar, 20% if not (Section 206AA). Deposited by the 7th of the next month; Form 16A is issued.", "<b>Maturity</b>Your full principal is returned to your registered bank account within 15 working days of maturity. Our team contacts you before maturity about renewal.", "<b>KYC & bank account</b>Keep valid PAN and Aadhaar on record. Bank changes must reach us in writing 15 days before the next payout. Richwealth is not liable for failed transfers due to incorrect details.", "<b>Early withdrawal</b>Before 12 months: no interest is payable — all interest already paid, including TDS, is recovered from the principal. After 12 months: interest is recalculated at 11% p.a. (simple) for the period held and the difference is adjusted. Paid within 30 working days.", "<b>Nominee & succession</b>Your nominee can claim the proceeds with the death certificate, this certificate and their own KYC. Claims are processed within 45 working days of complete documents; legal heirs need succession documents if no nominee is registered.", "<b>Privé membership</b>5-year commitment of ₹60,00,000 (own investments and/or eligible referrals); fee ₹2,500 a year or ₹10,000 for 5 years; at least ₹1,00,000 invested first. One-time 90-day cooling period at 1.5%. If the rules are not met the membership may become inactive; <b>membership fees are not refundable</b>, and restarting needs a new fee and a new cooling period.", "<b>Law & disputes</b>Governed by the laws of India; courts at Jamnagar, Gujarat have exclusive jurisdiction. Disputes are first settled amicably within 30 days of written notice, then by a sole arbitrator under the Arbitration and Conciliation Act, 1996, seated at Jamnagar.", "<b>Grievances</b>Write to the Grievance Officer, Richwealth Head Office, Jamnagar · info@richwealth.in · +91 9913 121 121. Acknowledged within 2 working days, resolved within 7 working days."],
+  cu_t:["<b>Certificate</b>Official proof of your investment. It is non-transferable and cannot be pledged without Richwealth's written consent. Report any loss in writing to the head office.", "<b>Payouts</b>Monthly plans are paid on the 10th. In exceptional cases a payout may be delayed by up to 7 working days.", "<b>TDS</b>Deducted as per the Income Tax Act, 1961: 10% if PAN is linked with Aadhaar, 20% if not (Section 206AA). Deposited by the 7th of the next month; Form 16A is issued.", "<b>Maturity</b>Your full principal is returned to your registered bank account within 15 working days of maturity. Our team contacts you before maturity about renewal.", "<b>KYC & bank account</b>Keep valid PAN and Aadhaar on record. Bank changes must reach us in writing 15 days before the next payout. Richwealth is not liable for failed transfers due to incorrect details.", "<b>Early withdrawal</b>Before 12 months: no interest is payable — all interest already paid, including TDS, is recovered from the principal. After 12 months: interest is recalculated at 11% p.a. (simple) for the period held and the difference is adjusted. Paid within 30 working days.", "<b>Nominee & succession</b>Your nominee can claim the proceeds with the death certificate, this certificate and their own KYC. Claims are processed within 45 working days of complete documents; legal heirs need succession documents if no nominee is registered.", "<b>Law & disputes</b>Governed by the laws of India; courts at Jamnagar, Gujarat have exclusive jurisdiction. Disputes are first settled amicably within 30 days of written notice, then by a sole arbitrator under the Arbitration and Conciliation Act, 1996, seated at Jamnagar.", "<b>Grievances</b>Write to the Grievance Officer, Richwealth Head Office, Jamnagar · info@richwealth.in · +91 9913 121 121. Acknowledged within 2 working days, resolved within 7 working days."],
   cu_avow:"By applying you confirm that you invest of your own free will, after reading and understanding these terms, the plan details and the nature of this investment.",
   n7:"Status", dk_h1:"per sq. ft. · 4-year land price target", dk_h2:"in 4 years with the optional return insurance",
   dk_s4:"sq. ft. per ₹4,00,000",
@@ -1589,49 +1421,34 @@ en:{
   dk_use:"Apply for Dwarka land →", dk_bank:"For Dwarka Opportunity Land — pay ONLY into this account",
   dk_famt_h:"Minimum ₹4,00,000, in multiples of ₹4,00,000",
   o_eye:"Visit us", o_h:"Our offices", o_soon:"Opening soon",
-  en_h:"See our plans & returns", en_p:"Enter your WhatsApp number to open the Richwealth plans, calculator and application.",
+  en_h:"App Offer & Dwarka", en_p:"Enter your WhatsApp number to open the Richwealth App Offer, Dwarka plans and application.",
   en_k1:"Since 2011", en_k2:"4 offices in Gujarat", en_k3:"200+ cities · 19 states",
   en_priv:"🔒 Your number is safe with us. We use it only to contact you and to share plan details — never shared with anyone.",
-  h1:"Begin your investment journey", sub:"See your returns, choose your plan, pay into our official account and complete your application with KYC — all in one place, in 5 minutes.",
-  st1:"Established", st2:"Years of trust", st3:"States", st4:"Cities",
-  n1:"Calculator", n3:"Bank details", n4:"Apply now",
-  c_eye:"Plan calculator", c_h:"How much will you earn?", c_in:"Pick a plan and enter your amount. Figures are after 10% TDS.",
-  c_amt:"Investment amount (calculator works in steps of ₹1,00,000; you can apply with any amount)",
-  std_m:"Standard Monthly", pre_m:"Premium Monthly", std_a:"Standard Annual", pre_a:"Premium Annual", prv_m:"Privé Monthly", prv_a:"Privé Annual",
-  per_m:"/ month", per_y:"/ year", mo:"months",
-  r_month:"Net income every month", r_year:"Net income every year",
-  r_gross:"Before TDS", r_tds:"TDS (10%)", r_total:"Total net earnings", r_corpus:"Total value (principal + earnings)",
-  r_ten:"Tenure", r_pay:"Payout", r_mat:"Maturity (approx.)",
-  pay_10th:"10th of every month", pay_1st:"1st of every month (priority)", pay_yr:"Once a year",
-  up_txt:"With <b>Privé</b> the same amount earns <b>{x}</b> more over 5 years.", up_lnk:"See Privé benefits →",
-  pv_y1:"Privé Year 1 (new members): first 3 months earn 1.5%/month, then 2% — effective 24.5% in Year 1. Full rate from Year 2. Membership fee extra.",
-  c_note:"Indicative figures. Final terms are as printed on your Certificate of Investment. If PAN is not linked with Aadhaar, TDS is 20%.",
-  c_use:"Apply with this plan →",
-  t_h:"Key terms (please read)",
-  t1:"The calculator shows amounts in steps of ₹1,00,000. You can apply with any amount.",
-  t2:"10% TDS is deducted on every payout (20% if PAN is not linked with Aadhaar). Form 16A is issued.",
-  t3:"Early withdrawal before 12 months: all interest already paid (including TDS) is recovered from the principal.",
-  t4:"Early withdrawal after 12 months: interest is recalculated at 11% p.a. for the actual days; the difference is recovered from the principal.",
-  t5:"All withdrawals and processing take 30 working days.",
-  t6:"Your Certificate of Investment (or Privé Membership Receipt) is issued after your payment is verified.",
-  p_in:"Our premium membership for committed investors — the highest return rate, priority payouts and exclusive rewards.",
-  p_s1:"per month", p_s2:"annual ROI", p_s3:"priority payout", p_s4:"24K gold badge",
-  b1:"2% every month", b1s:"On all your investments after the 3-month cooling period — new and existing.",
-  b2:"Priority payout on the 1st", b2s:"Before all other plans (others are paid on the 10th).",
-  b3:"Bonus month every year", b3s:"Privé Annual earns 1 bonus month's interest each year — 26% ROI from Year 2.",
-  b4:"1% referral commission", b4s:"Earn when people you introduce invest. Referral bonus is for Privé members only. 2% TDS is deducted from commission.",
-  b5:"10 g 24K gold badge", b5s:"Legacy award for 5-year members who complete the ₹60,00,000 commitment.",
-  b6:"Birthday & Diwali gifts", b6s:"Personal gifts from Richwealth every year.",
-  p_f1:"per year · renew yearly", p_f2:"one time · 5 years covered · gold badge eligible", p_best:"BEST VALUE",
-  pn1:"<b>₹60,00,000 in 5 years:</b> Privé is a 5-year commitment — about ₹1,00,000 a month, through your own investments and/or investors you introduce on Standard/Premium plans.",
-  pn2:"<b>Cooling period (once):</b> first 3 months at 1.5%/month, then 2% on everything. Existing members adding funds get 2% straight away.",
-  pn3:"<b>Who can join:</b> an investor with at least ₹1,00,000 invested. First-time investors can invest and take membership in the same application.",
+  
+  
+  n3:"Bank details", n4:"Apply now",
+  
+  
+  per_m:"/ month", per_y:"/ year", 
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
   b_eye:"Official bank accounts", b_h:"Where to pay",
   b_in:"Transfer by NEFT / RTGS / IMPS / cheque only to the account below that matches your plan, then upload the payment proof in the form.",
-  bk_inv:"For any plan (Dwarka & Vishram: only this account)", bk_prive:"For any plan and the Privé membership fee",
+  bk_inv:"Dwarka land and Vishram villas: pay ONLY into this account (Richwealth Investments)", bk_prive:"App Offer: pay ONLY into this account (Richwealth Privé)",
   bk_name:"Account name", bk_bank:"Bank", bk_acc:"Account no.", bk_ifsc:"IFSC", bk_branch:"Branch", tbc:"will be shared by your RM", copy:"Copy", copied:"Copied",
   b_warn:"⚠ Pay ONLY into these Richwealth company accounts — never into any staff member's personal account or UPI. Richwealth never asks for your OTP or PIN.",
-  f_eye:"Application form", f_h:"Apply & complete your KYC", f_in:"We use these details exactly as they will appear on your Certificate of Investment / Privé receipt.",
+  f_eye:"Application form", f_h:"Apply & complete your KYC", f_in:"We use these details exactly as they will appear on your Certificate of Investment / receipt.",
   s1:"Your WhatsApp number", mob:"WhatsApp number", mob_h:"We will use this number to share plan details and contact you on WhatsApp.",
   send:"Continue →", resend:"Resend", otp_l:"Enter the 6-digit OTP", verify:"Verify",
   otp_sent:"OTP sent on WhatsApp to {m}. Valid for 10 minutes.", otp_wait:"You can resend in {s} s.", otp_ok:"WhatsApp verified", otp_off:"Number noted — our team will confirm it with you.",
@@ -1641,9 +1458,8 @@ en:{
   pan:"PAN number", aad:"Aadhaar number", addr:"Address", city:"City / Village", pin:"PIN code", state:"State",
   s3:"Nominee", nom:"Nominee full name", nomrel:"Relation with you", nommob:"Nominee mobile (optional)",
   rel:["","Spouse","Son","Daughter","Father","Mother","Brother","Sister","Other"],
-  s4:"Investment & payment", plan:"Plan", famt:"Amount (₹)", famt_h:"Any amount. Paying in parts? Write the full amount here and what you paid now under Amount paid.", est:"Your estimate", est_h:"After 10% TDS",
-  fee_only:"Privé fee only — ₹2,500 / ₹10,000",
-  mship:"Privé membership", mship_h:"Required for Privé plans. With any other plan you can add it here; the fee is added to your total.", msn:"No membership", tot_inv:"Investment", tot_fee:"Privé membership fee", tot_all:"Total to pay", tot_acc:"You can pay the total into either of our two official accounts (see Bank details).", ms5:"5-Year membership — ₹10,000 one time (best value)", ms1:"Annual membership — ₹2,500 per year", ms0:"I am already a Privé member",
+  s4:"Investment & payment", plan:"Plan", famt:"Amount (₹)", est:"Your estimate", est_h:"After 10% TDS",
+  tot_inv:"Investment", tot_all:"Total to pay", tot_acc:"Pay the total into the account for your plan: App Offer into Richwealth Privé; Dwarka land and Vishram villas into Richwealth Investments (see Where to pay in the More tab).", 
   paid:"Have you already paid?", paid_y:"Yes, paid", paid_n:"Not yet — I will transfer and upload the proof later",
   mode:"Payment mode", pdate:"Payment date", utr:"UTR / reference / cheque no.", pamt:"Amount paid (₹)", jt:"I paid from a joint bank account (the account holder's name may be different)", jt_h:"That is fine. Attach proof of the joint account: a cancelled cheque, bank statement or passbook page showing both names. If you don't have it now, send it on WhatsApp to 99131 21121 before your first payout.", d_joint:"Joint account proof (cancelled cheque / bank statement / passbook), optional now", d_payment:"Payment proof (screenshot / slip)", pt:"I paid in parts or on different days", pt_h:"Add the other payment proofs here, up to 3 more. Payment proof 1 above is required; these are optional. All parts together must make the full amount.", d_pay2:"Payment proof 2 (optional)", d_pay3:"Payment proof 3 (optional)", d_pay4:"Payment proof 4 (optional)",
   s5:"Bank account for your payouts", s5_h:"Your monthly / yearly payouts (and any refund) will be credited here. Account should be in your own name.",
@@ -1735,7 +1551,6 @@ hi:{
   vd_cta:"इस प्लान के बारे में WhatsApp पर पूछें →",
   vd_wa:"नमस्ते Richwealth, मुझे विश्राम द्वारका में रुचि है: {p}. कृपया जानकारी और साइट विज़िट का समय बताएँ।",
   vd_fine:"यह केवल जानकारी के लिए कॉन्सेप्ट ड्राफ़्ट है, क़ानूनी ऑफ़र नहीं। लीज़ किराया और मुनाफ़ा-हिस्सा आँकड़े अनुमान हैं (200 विला · ₹25,000 प्रति रात · 100 मुनाफ़े की रातें), गारंटी नहीं; पार्टनरशिप आय ऑक्यूपेंसी, कीमत, खर्च, सीज़न और रिसॉर्ट प्रदर्शन पर निर्भर। चित्र, क्षेत्रफल, सुविधाएँ और शर्तें अंतिम मंज़ूरी, क़ानूनी दस्तावेज़ और CA/टैक्स समीक्षा से बदल सकती हैं। टैक्स लागू। केवल अंतिम साइन किए गए एग्रीमेंट मान्य।",
-  tb1:"प्लान",
   tb3:"द्वारका",
   tb4:"आवेदन",
   tb5:"और",
@@ -1748,7 +1563,7 @@ hi:{
   rv_wait:"आपके WhatsApp संदेश का इंतज़ार…",
   rv_man:"अगर WhatsApp नहीं खुला, तो इसी नंबर से {n} पर WhatsApp में {c} भेजें।",
   rv_timeout:"आपका संदेश अभी नहीं मिला। फिर से ‘आगे बढ़ें’ दबाएँ।",
-  pg_std:"नियमित प्लान (स्टैंडर्ड और प्रीमियम)", pg_pv:"Privé प्लान (केवल सदस्य)", pg_fee:"केवल Privé सदस्यता शुल्क", fee_btn:"केवल सदस्यता शुल्क भरें", fee_btn_h:"पहले से हमारे साथ निवेश है? यहाँ सिर्फ़ Privé शुल्क भरें — नया निवेश ज़रूरी नहीं।", pg_ao:"ऐप ऑफ़र (18 दिसं – 26 जन)", app18:"ऐप ऑफ़र 18 महीने", ao_opt:"ऐप ऑफ़र — ₹1,00,000 · 2% मासिक", ao_note:"ऐप ऑफ़र: ठीक ₹1,00,000, 18 महीने के लिए, हर महीने 2%, भुगतान हर महीने की 10 तारीख को। राशि केवल Richwealth Privé खाते (YES Bank 053327000000661) में जमा करें। एक PAN पर एक ही ऐप ऑफ़र निवेश। यहाँ Privé शुल्क नहीं जोड़ा जा सकता।", ao_famt:"ऐप ऑफ़र के लिए राशि ₹1,00,000 तय है।", ao_closed:"ऐप ऑफ़र 18 दिसंबर 2026 से 26 जनवरी 2027 तक खुला है।", ao_ref:"ऐप ऑफ़र: आपको जिसने परिचय कराया, वह Richwealth कर्मचारी / RM या मौजूदा निवेशक चुनें और उनका नाम व मोबाइल लिखें। मौजूदा निवेशक: जिसने आपको यह ऑफ़र बताया, उन्हें चुनें।", ao_ref_note:"🎁 ऐप ऑफ़र रेफ़रल बोनस: आपको परिचय कराने वाले <b>हर मौजूदा Richwealth निवेशक</b> को ₹1,000 (2% TDS के बाद ₹980) मिलते हैं, केवल Privé सदस्यों को नहीं। उनके परिचय से 5 या अधिक लोग सत्यापित होने पर उन्हें एक Philips Air Fryer भी मिलता है। बोनस उन्हें मिले, इसके लिए उनका नाम और मोबाइल लिखें।", fee_doc_note:"केवल Privé फ़ीस: यहाँ सिर्फ़ अपने <b>PAN कार्ड की फ़ोटो</b> अपलोड करें। आपके बैंक और KYC विवरण आपके निवेश से हमारे पास पहले से हैं।", ao_exist:"मैं Richwealth का मौजूदा निवेशक हूँ (मेरा KYC पहले से Richwealth के पास है)", ao_exist_h:"हमारे पास दर्ज WhatsApp नंबर इस्तेमाल करें और केवल अपना नाम और PAN लिखें, बिल्कुल PAN कार्ड जैसा। आपका पता, नॉमिनी, बैंक खाता और KYC पहले से हमारे पास है, इसलिए दोबारा भरने या अपलोड करने की ज़रूरत नहीं।", ao_bank:"मेरा पेआउट बैंक खाता बदल गया है", ao_bank_h:"टिक न करें तो मासिक पेआउट उसी खाते में आएगा जिसमें अभी Richwealth पेआउट आता है। टिक करें तो नए खाते की जानकारी दें और उसका कैंसल चेक या पासबुक अपलोड करें।", ao_addr:"मेरा पता बदल गया है", ao_addr_h:"नया पता लिखें और नया पता दिखाने वाले आधार कार्ड का आगे और पीछे का हिस्सा अपलोड करें।", ao_fam:"मेरे परिवार के लिए एक ही ट्रांसफ़र (परिवार का हर सदस्य अपना अलग फ़ॉर्म भरे)", ao_fam_h:"“भुगतान राशि” में पूरे ट्रांसफ़र की राशि लिखें (₹1,00,000 × सदस्यों की संख्या) और हर सदस्य के फ़ॉर्म में वही भुगतान प्रूफ़ अपलोड करें।", ao_doc_note:"आपका KYC पहले से हमारे पास है, इसलिए PAN, आधार और फ़ोटो अपलोड करना वैकल्पिक है।", ao_kyc_missing:"इस WhatsApp नंबर और PAN नाम के लिए आपका सेव KYC नहीं मिला। कृपया अपने दस्तावेज़ यहाँ अपलोड करें, या मदद के लिए लिखें:", ao_help_msg:"कृपया KYC दस्तावेज़ अपलोड करने का सुरक्षित लिंक भेजें।", ao_nommob:"नॉमिनी का मोबाइल", ao_next:"परिवार के दूसरे सदस्य के लिए आवेदन करें", ms24:"Privé सदस्यता 5 साल (60 महीने) का कार्यक्रम है, इसलिए 24 महीने के प्लान के साथ उपलब्ध नहीं है। Privé जोड़ने के लिए 60 महीने का प्लान चुनें।", pg_dwk:"द्वारका ऑपर्च्युनिटी लैंड",
+  pg_ao:"ऐप ऑफ़र (18 दिसं – 26 जन)", app18:"ऐप ऑफ़र 18 महीने", ao_opt:"ऐप ऑफ़र — ₹1,00,000 · 2% मासिक", ao_note:"ऐप ऑफ़र: ठीक ₹1,00,000, 18 महीने के लिए, हर महीने 2%, भुगतान हर महीने की 10 तारीख को। राशि केवल Richwealth Privé खाते (YES Bank 053327000000661) में जमा करें। एक PAN पर एक ही ऐप ऑफ़र निवेश।", ao_famt:"ऐप ऑफ़र के लिए राशि ₹1,00,000 तय है।", ao_closed:"ऐप ऑफ़र 18 दिसंबर 2026 से 26 जनवरी 2027 तक खुला है।", ao_ref:"ऐप ऑफ़र: आपको जिसने परिचय कराया, वह Richwealth कर्मचारी / RM या मौजूदा निवेशक चुनें और उनका नाम व मोबाइल लिखें। मौजूदा निवेशक: जिसने आपको यह ऑफ़र बताया, उन्हें चुनें।", ao_ref_note:"🎁 ऐप ऑफ़र रेफ़रल बोनस: आपको परिचय कराने वाले <b>हर मौजूदा Richwealth निवेशक</b> को ₹1,000 (2% TDS के बाद ₹980) मिलते हैं, केवल Privé सदस्यों को नहीं। उनके परिचय से 5 या अधिक लोग सत्यापित होने पर उन्हें एक Philips Air Fryer भी मिलता है। बोनस उन्हें मिले, इसके लिए उनका नाम और मोबाइल लिखें।", ao_exist:"मैं Richwealth का मौजूदा निवेशक हूँ (मेरा KYC पहले से Richwealth के पास है)", ao_exist_h:"हमारे पास दर्ज WhatsApp नंबर इस्तेमाल करें और केवल अपना नाम और PAN लिखें, बिल्कुल PAN कार्ड जैसा। आपका पता, नॉमिनी, बैंक खाता और KYC पहले से हमारे पास है, इसलिए दोबारा भरने या अपलोड करने की ज़रूरत नहीं।", ao_bank:"मेरा पेआउट बैंक खाता बदल गया है", ao_bank_h:"टिक न करें तो मासिक पेआउट उसी खाते में आएगा जिसमें अभी Richwealth पेआउट आता है। टिक करें तो नए खाते की जानकारी दें और उसका कैंसल चेक या पासबुक अपलोड करें।", ao_addr:"मेरा पता बदल गया है", ao_addr_h:"नया पता लिखें और नया पता दिखाने वाले आधार कार्ड का आगे और पीछे का हिस्सा अपलोड करें।", ao_fam:"मेरे परिवार के लिए एक ही ट्रांसफ़र (परिवार का हर सदस्य अपना अलग फ़ॉर्म भरे)", ao_fam_h:"“भुगतान राशि” में पूरे ट्रांसफ़र की राशि लिखें (₹1,00,000 × सदस्यों की संख्या) और हर सदस्य के फ़ॉर्म में वही भुगतान प्रूफ़ अपलोड करें।", ao_doc_note:"आपका KYC पहले से हमारे पास है, इसलिए PAN, आधार और फ़ोटो अपलोड करना वैकल्पिक है।", ao_kyc_missing:"इस WhatsApp नंबर और PAN नाम के लिए आपका सेव KYC नहीं मिला। कृपया अपने दस्तावेज़ यहाँ अपलोड करें, या मदद के लिए लिखें:", ao_help_msg:"कृपया KYC दस्तावेज़ अपलोड करने का सुरक्षित लिंक भेजें।", ao_nommob:"नॉमिनी का मोबाइल", ao_next:"परिवार के दूसरे सदस्य के लिए आवेदन करें", pg_dwk:"द्वारका ऑपर्च्युनिटी लैंड",
   n8:"शर्तें",
   cu_eye:"निवेश से पहले",
   cu_h:"महत्वपूर्ण शर्तें और सावधानियाँ",
@@ -1756,7 +1571,7 @@ hi:{
   cu_bh:"⚠ कृपया ध्यान दें",
   cu_b:["<b>Richwealth, SEBI में रजिस्टर्ड नहीं है और यह बैंक नहीं है।</b> यह बैंक डिपॉज़िट नहीं है और कोई थर्ड-पार्टी गारंटी नहीं है।", "शेयर, रियल एस्टेट और अन्य व्यावसायिक संपत्तियों में निवेश में वित्तीय और बाज़ार जोखिम होता है। <b>मूल्य और रिटर्न ऊपर-नीचे हो सकते हैं।</b>", "<b>पिछले भुगतान भविष्य के परिणामों की गारंटी नहीं हैं।</b> उदाहरण के आँकड़े और मॉडल बताई गई मान्यताओं पर आधारित हैं; वास्तविक परिणाम अलग हो सकते हैं।", "हर निवेश के लिए KYC जाँच और Richwealth की स्वीकृति ज़रूरी है। आपका सर्टिफ़िकेट आपके और Richwealth के बीच आपसी समझौता है — इसे ध्यान से पढ़ें।", "<b>भुगतान केवल इस पेज पर दिए Richwealth के आधिकारिक बैंक खातों में करें</b>, और हर बातचीत में अपना सर्टिफ़िकेट नंबर बताएँ।", "Richwealth 2027 तक SEBI-रजिस्टर्ड AIF के रूप में शुरू होने की राह पर है।"],
   cu_full:"निवेश की पूरी शर्तें (सर्टिफ़िकेट से)",
-  cu_t:["<b>सर्टिफ़िकेट</b>आपके निवेश का आधिकारिक प्रमाण। यह ट्रांसफ़र नहीं हो सकता और Richwealth की लिखित अनुमति के बिना गिरवी नहीं रखा जा सकता। खो जाने पर हेड ऑफ़िस को लिखित में बताएँ।", "<b>भुगतान</b>मासिक प्लान का भुगतान 10 तारीख को; Privé मासिक का 1 तारीख को; वार्षिक प्लान का निवेश की वर्षगांठ पर। विशेष परिस्थिति में भुगतान 7 कार्य-दिवस तक देर हो सकता है।", "<b>TDS</b>आयकर अधिनियम, 1961 के अनुसार: PAN आधार से लिंक हो तो 10%, न हो तो 20% (धारा 206AA)। अगले महीने की 7 तारीख तक जमा; Form 16A दिया जाता है।", "<b>परिपक्वता</b>परिपक्वता के 15 कार्य-दिवस में पूरा मूलधन आपके रजिस्टर्ड बैंक खाते में। परिपक्वता से पहले हमारी टीम नवीनीकरण के लिए संपर्क करेगी।", "<b>KYC और बैंक खाता</b>वैध PAN और आधार रिकॉर्ड में रखें। बैंक बदलाव अगले भुगतान से 15 दिन पहले लिखित में दें। गलत विवरण से ट्रांसफ़र विफल होने पर Richwealth ज़िम्मेदार नहीं।", "<b>जल्दी निकासी</b>12 महीने से पहले: कोई ब्याज देय नहीं — दिया गया पूरा ब्याज (TDS सहित) मूलधन से वापस। 12 महीने के बाद: रखी गई अवधि के लिए 11% वार्षिक (साधारण) से ब्याज दोबारा गिना जाएगा और अंतर समायोजित होगा। 30 कार्य-दिवस में भुगतान।", "<b>नॉमिनी और उत्तराधिकार</b>नॉमिनी मृत्यु प्रमाणपत्र, यह सर्टिफ़िकेट और अपने KYC के साथ दावा कर सकता है। पूरे दस्तावेज़ मिलने के 45 कार्य-दिवस में दावा निपटेगा; नॉमिनी न हो तो कानूनी वारिसों को उत्तराधिकार दस्तावेज़ देने होंगे।", "<b>Privé सदस्यता</b>5 साल में ₹60,00,000 की प्रतिबद्धता (अपने निवेश और/या योग्य रेफ़रल); शुल्क ₹2,500 प्रति वर्ष या 5 साल के लिए ₹10,000; पहले कम से कम ₹1,00,000 निवेश। एक बार 90 दिन की कूलिंग अवधि 1.5% पर। नियम पूरे न होने पर सदस्यता निष्क्रिय हो सकती है; <b>सदस्यता शुल्क वापस नहीं होता</b>, और दोबारा शुरू करने पर नया शुल्क और नई कूलिंग अवधि।", "<b>कानून और विवाद</b>भारत के कानून लागू; जामनगर, गुजरात की अदालतों का विशेष अधिकार क्षेत्र। विवाद पहले लिखित नोटिस के 30 दिन में आपसी बातचीत से, फिर मध्यस्थता और सुलह अधिनियम, 1996 के तहत एकल मध्यस्थ द्वारा, जामनगर में।", "<b>शिकायत</b>शिकायत अधिकारी, Richwealth हेड ऑफ़िस, जामनगर को लिखें · info@richwealth.in · +91 9913 121 121। 2 कार्य-दिवस में पावती, 7 कार्य-दिवस में समाधान।"],
+  cu_t:["<b>सर्टिफ़िकेट</b>आपके निवेश का आधिकारिक प्रमाण। यह ट्रांसफ़र नहीं हो सकता और Richwealth की लिखित अनुमति के बिना गिरवी नहीं रखा जा सकता। खो जाने पर हेड ऑफ़िस को लिखित में बताएँ।", "<b>भुगतान</b>मासिक प्लान का भुगतान 10 तारीख को। विशेष परिस्थिति में भुगतान 7 कार्य-दिवस तक देर हो सकता है।", "<b>TDS</b>आयकर अधिनियम, 1961 के अनुसार: PAN आधार से लिंक हो तो 10%, न हो तो 20% (धारा 206AA)। अगले महीने की 7 तारीख तक जमा; Form 16A दिया जाता है।", "<b>परिपक्वता</b>परिपक्वता के 15 कार्य-दिवस में पूरा मूलधन आपके रजिस्टर्ड बैंक खाते में। परिपक्वता से पहले हमारी टीम नवीनीकरण के लिए संपर्क करेगी।", "<b>KYC और बैंक खाता</b>वैध PAN और आधार रिकॉर्ड में रखें। बैंक बदलाव अगले भुगतान से 15 दिन पहले लिखित में दें। गलत विवरण से ट्रांसफ़र विफल होने पर Richwealth ज़िम्मेदार नहीं।", "<b>जल्दी निकासी</b>12 महीने से पहले: कोई ब्याज देय नहीं — दिया गया पूरा ब्याज (TDS सहित) मूलधन से वापस। 12 महीने के बाद: रखी गई अवधि के लिए 11% वार्षिक (साधारण) से ब्याज दोबारा गिना जाएगा और अंतर समायोजित होगा। 30 कार्य-दिवस में भुगतान।", "<b>नॉमिनी और उत्तराधिकार</b>नॉमिनी मृत्यु प्रमाणपत्र, यह सर्टिफ़िकेट और अपने KYC के साथ दावा कर सकता है। पूरे दस्तावेज़ मिलने के 45 कार्य-दिवस में दावा निपटेगा; नॉमिनी न हो तो कानूनी वारिसों को उत्तराधिकार दस्तावेज़ देने होंगे।", "<b>कानून और विवाद</b>भारत के कानून लागू; जामनगर, गुजरात की अदालतों का विशेष अधिकार क्षेत्र। विवाद पहले लिखित नोटिस के 30 दिन में आपसी बातचीत से, फिर मध्यस्थता और सुलह अधिनियम, 1996 के तहत एकल मध्यस्थ द्वारा, जामनगर में।", "<b>शिकायत</b>शिकायत अधिकारी, Richwealth हेड ऑफ़िस, जामनगर को लिखें · info@richwealth.in · +91 9913 121 121। 2 कार्य-दिवस में पावती, 7 कार्य-दिवस में समाधान।"],
   cu_avow:"आवेदन करके आप पुष्टि करते हैं कि आप इन शर्तों, प्लान विवरण और इस निवेश की प्रकृति को पढ़-समझकर अपनी इच्छा से निवेश कर रहे हैं।",
   n7:"स्टेटस", dk_h1:"प्रति वर्ग फ़ुट · 4 साल का ज़मीन मूल्य लक्ष्य", dk_h2:"4 साल में, वैकल्पिक रिटर्न इंश्योरेंस के साथ",
   dk_s4:"वर्ग फ़ुट प्रति ₹4,00,000",
@@ -1784,49 +1599,34 @@ hi:{
   dk_use:"द्वारका ज़मीन के लिए आवेदन करें →", dk_bank:"द्वारका ऑपर्च्युनिटी लैंड — केवल इसी खाते में भुगतान करें",
   dk_famt_h:"न्यूनतम ₹4,00,000, ₹4,00,000 के गुणक में",
   o_eye:"हमसे मिलें", o_h:"हमारे ऑफ़िस", o_soon:"जल्द शुरू",
-  en_h:"हमारे प्लान और रिटर्न देखें", en_p:"Richwealth के प्लान, कैलकुलेटर और आवेदन खोलने के लिए अपना WhatsApp नंबर डालें।",
+  en_h:"ऐप ऑफ़र और द्वारका", en_p:"Richwealth का ऐप ऑफ़र, द्वारका प्लान और आवेदन खोलने के लिए अपना WhatsApp नंबर डालें।",
   en_k1:"2011 से", en_k2:"गुजरात में 4 ऑफ़िस", en_k3:"200+ शहर · 19 राज्य",
   en_priv:"🔒 आपका नंबर सुरक्षित है। हम इसका उपयोग केवल आपसे संपर्क करने और प्लान की जानकारी भेजने के लिए करते हैं — किसी से साझा नहीं करते।",
-  h1:"अपनी निवेश यात्रा शुरू करें", sub:"अपना रिटर्न देखें, प्लान चुनें, हमारे आधिकारिक खाते में भुगतान करें और KYC के साथ आवेदन पूरा करें — सब एक ही जगह, 5 मिनट में।",
-  st1:"स्थापना", st2:"साल का भरोसा", st3:"राज्य", st4:"शहर",
-  n1:"कैलकुलेटर", n3:"बैंक विवरण", n4:"अभी आवेदन करें",
-  c_eye:"प्लान कैलकुलेटर", c_h:"आप कितना कमाएँगे?", c_in:"प्लान चुनें और राशि डालें। आँकड़े 10% TDS कटने के बाद के हैं।",
-  c_amt:"निवेश राशि (कैलकुलेटर ₹1,00,000 के चरणों में चलता है; आवेदन किसी भी राशि से कर सकते हैं)",
-  std_m:"स्टैंडर्ड मासिक", pre_m:"प्रीमियम मासिक", std_a:"स्टैंडर्ड वार्षिक", pre_a:"प्रीमियम वार्षिक", prv_m:"Privé मासिक", prv_a:"Privé वार्षिक",
-  per_m:"/ महीना", per_y:"/ साल", mo:"महीने",
-  r_month:"हर महीने शुद्ध आय", r_year:"हर साल शुद्ध आय",
-  r_gross:"TDS से पहले", r_tds:"TDS (10%)", r_total:"कुल शुद्ध कमाई", r_corpus:"कुल राशि (मूलधन + कमाई)",
-  r_ten:"अवधि", r_pay:"भुगतान", r_mat:"परिपक्वता (लगभग)",
-  pay_10th:"हर महीने की 10 तारीख", pay_1st:"हर महीने की 1 तारीख (प्राथमिकता)", pay_yr:"साल में एक बार",
-  up_txt:"<b>Privé</b> में इसी राशि पर 5 साल में <b>{x}</b> ज़्यादा कमाई।", up_lnk:"Privé के लाभ देखें →",
-  pv_y1:"Privé पहला साल (नए सदस्य): पहले 3 महीने 1.5%/माह, फिर 2% — पहले साल प्रभावी 24.5%। दूसरे साल से पूरा रेट। सदस्यता शुल्क अलग।",
-  c_note:"अनुमानित आँकड़े। अंतिम शर्तें आपके Certificate of Investment पर लिखी होंगी। PAN आधार से लिंक न हो तो TDS 20% कटेगा।",
-  c_use:"इस प्लान से आवेदन करें →",
-  t_h:"मुख्य शर्तें (कृपया पढ़ें)",
-  t1:"कैलकुलेटर राशि ₹1,00,000 के चरणों में दिखाता है। आप किसी भी राशि से आवेदन कर सकते हैं।",
-  t2:"हर भुगतान पर 10% TDS कटता है (PAN आधार से लिंक न हो तो 20%)। Form 16A दिया जाता है।",
-  t3:"12 महीने से पहले निकासी: अब तक दिया गया पूरा ब्याज (TDS सहित) मूलधन से वापस काटा जाएगा।",
-  t4:"12 महीने के बाद निकासी: वास्तविक दिनों के लिए 11% वार्षिक से ब्याज दोबारा गिना जाएगा; अंतर मूलधन से काटा जाएगा।",
-  t5:"हर निकासी और प्रक्रिया में 30 कार्य-दिवस लगते हैं।",
-  t6:"भुगतान की जाँच के बाद आपका Certificate of Investment (या Privé सदस्यता रसीद) जारी होता है।",
-  p_in:"प्रतिबद्ध निवेशकों के लिए हमारी प्रीमियम सदस्यता — सबसे ऊँचा रिटर्न, प्राथमिकता भुगतान और विशेष पुरस्कार।",
-  p_s1:"प्रति माह", p_s2:"वार्षिक ROI", p_s3:"प्राथमिक भुगतान", p_s4:"24K सोने का बैज",
-  b1:"हर महीने 2%", b1s:"3 महीने की कूलिंग अवधि के बाद आपके सभी निवेश पर — नए और पुराने।",
-  b2:"1 तारीख को प्राथमिक भुगतान", b2s:"बाकी सभी प्लान से पहले (बाकी को 10 तारीख को)।",
-  b3:"हर साल बोनस महीना", b3s:"Privé वार्षिक में हर साल 1 महीने का बोनस ब्याज — दूसरे साल से 26% ROI।",
-  b4:"1% रेफ़रल कमीशन", b4s:"आपके लाए लोग निवेश करें तो कमाई। रेफ़रल बोनस केवल Privé सदस्यों के लिए। कमीशन से 2% TDS कटता है।",
-  b5:"10 ग्राम 24K सोने का बैज", b5s:"₹60,00,000 का लक्ष्य पूरा करने वाले 5-वर्षीय सदस्यों के लिए सम्मान।",
-  b6:"जन्मदिन और दिवाली उपहार", b6s:"हर साल Richwealth की ओर से व्यक्तिगत उपहार।",
-  p_f1:"प्रति वर्ष · हर साल नवीनीकरण", p_f2:"एक बार · 5 साल · गोल्ड बैज योग्य", p_best:"सबसे फ़ायदेमंद",
-  pn1:"<b>5 साल में ₹60,00,000:</b> Privé 5 साल की प्रतिबद्धता है — लगभग ₹1,00,000 प्रति माह, अपने निवेश से और/या स्टैंडर्ड/प्रीमियम प्लान पर लाए गए निवेशकों से।",
-  pn2:"<b>कूलिंग अवधि (एक बार):</b> पहले 3 महीने 1.5%/माह, फिर सब पर 2%। पुराने सदस्य नई राशि जोड़ें तो तुरंत 2%।",
-  pn3:"<b>कौन जुड़ सकता है:</b> कम से कम ₹1,00,000 निवेश वाला निवेशक। नए निवेशक इसी आवेदन में निवेश और सदस्यता दोनों ले सकते हैं।",
+  
+  
+  n3:"बैंक विवरण", n4:"अभी आवेदन करें",
+  
+  
+  per_m:"/ महीना", per_y:"/ साल", 
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
   b_eye:"आधिकारिक बैंक खाते", b_h:"भुगतान कहाँ करें",
   b_in:"NEFT / RTGS / IMPS / चेक से केवल अपने प्लान वाले नीचे दिए खाते में भुगतान करें, फिर फ़ॉर्म में भुगतान का प्रमाण अपलोड करें।",
-  bk_inv:"किसी भी प्लान के लिए (द्वारका और विश्राम: केवल यही खाता)", bk_prive:"किसी भी प्लान और Privé सदस्यता शुल्क के लिए",
+  bk_inv:"द्वारका लैंड और विश्राम विला: केवल इसी खाते में भुगतान करें (Richwealth Investments)", bk_prive:"ऐप ऑफ़र: केवल इसी खाते में भुगतान करें (Richwealth Privé)",
   bk_name:"खाते का नाम", bk_bank:"बैंक", bk_acc:"खाता नंबर", bk_ifsc:"IFSC", bk_branch:"शाखा", tbc:"आपके RM द्वारा दिया जाएगा", copy:"कॉपी", copied:"कॉपी हुआ",
   b_warn:"⚠ केवल इन Richwealth कंपनी खातों में ही भुगतान करें — किसी कर्मचारी के निजी खाते या UPI में नहीं। Richwealth कभी आपका OTP या PIN नहीं माँगता।",
-  f_eye:"आवेदन फ़ॉर्म", f_h:"आवेदन करें और KYC पूरा करें", f_in:"ये विवरण बिल्कुल वैसे ही आपके Certificate of Investment / Privé रसीद पर छपेंगे।",
+  f_eye:"आवेदन फ़ॉर्म", f_h:"आवेदन करें और KYC पूरा करें", f_in:"ये विवरण बिल्कुल वैसे ही आपके Certificate of Investment / रसीद पर छपेंगे।",
   s1:"आपका WhatsApp नंबर", mob:"WhatsApp नंबर", mob_h:"हम इस नंबर पर WhatsApp से प्लान की जानकारी भेजेंगे और आपसे संपर्क करेंगे।",
   send:"आगे बढ़ें →", resend:"फिर भेजें", otp_l:"6 अंकों का OTP डालें", verify:"सत्यापित करें",
   otp_sent:"{m} पर WhatsApp से OTP भेजा गया। 10 मिनट तक मान्य।", otp_wait:"{s} सेकंड बाद फिर भेज सकते हैं।", otp_ok:"WhatsApp सत्यापित", otp_off:"नंबर दर्ज हुआ — हमारी टीम आपसे पुष्टि करेगी।",
@@ -1836,9 +1636,8 @@ hi:{
   pan:"PAN नंबर", aad:"आधार नंबर", addr:"पता", city:"शहर / गाँव", pin:"पिन कोड", state:"राज्य",
   s3:"नॉमिनी", nom:"नॉमिनी का पूरा नाम", nomrel:"आपसे संबंध", nommob:"नॉमिनी का मोबाइल (वैकल्पिक)",
   rel:["","पति / पत्नी","बेटा","बेटी","पिता","माता","भाई","बहन","अन्य"],
-  s4:"निवेश और भुगतान", plan:"प्लान", famt:"राशि (₹)", famt_h:"कोई भी राशि। किस्तों में भुगतान? यहाँ पूरी राशि लिखें, और अभी जितना भुगतान किया वह “भुगतान राशि” में।", est:"आपका अनुमान", est_h:"10% TDS के बाद",
-  fee_only:"केवल Privé शुल्क — ₹2,500 / ₹10,000",
-  mship:"Privé सदस्यता", mship_h:"Privé प्लान के लिए ज़रूरी। किसी भी दूसरे प्लान के साथ भी यहाँ जोड़ सकते हैं; शुल्क आपकी कुल राशि में जुड़ जाएगा।", msn:"सदस्यता नहीं", tot_inv:"निवेश", tot_fee:"Privé सदस्यता शुल्क", tot_all:"कुल भुगतान", tot_acc:"कुल राशि हमारे दोनों आधिकारिक खातों में से किसी में भी भेज सकते हैं (बैंक विवरण देखें)।", ms5:"5-वर्षीय सदस्यता — ₹10,000 एक बार (सबसे फ़ायदेमंद)", ms1:"वार्षिक सदस्यता — ₹2,500 प्रति वर्ष", ms0:"मैं पहले से Privé सदस्य हूँ",
+  s4:"निवेश और भुगतान", plan:"प्लान", famt:"राशि (₹)", est:"आपका अनुमान", est_h:"10% TDS के बाद",
+  tot_inv:"निवेश", tot_all:"कुल भुगतान", tot_acc:"कुल राशि अपने प्लान के खाते में भेजें: ऐप ऑफ़र के लिए Richwealth Privé, द्वारका लैंड और विश्राम विला के लिए Richwealth Investments (More टैब में “भुगतान कहाँ करें” देखें)।", 
   paid:"क्या आपने भुगतान कर दिया है?", paid_y:"हाँ, कर दिया", paid_n:"अभी नहीं — ट्रांसफ़र करके बाद में प्रमाण अपलोड करूँगा",
   mode:"भुगतान का तरीका", pdate:"भुगतान की तारीख", utr:"UTR / रेफ़रेंस / चेक नंबर", pamt:"भुगतान राशि (₹)", jt:"मैंने जॉइंट बैंक खाते से भुगतान किया है (खाताधारक का नाम अलग हो सकता है)", jt_h:"चलेगा। जॉइंट खाते का प्रमाण जोड़ें: कैंसल चेक, बैंक स्टेटमेंट या पासबुक का पन्ना जिसमें दोनों नाम हों। अभी न हो तो पहले पेआउट से पहले व्हाट्सऐप 99131 21121 पर भेजें।", d_joint:"जॉइंट खाते का प्रमाण (कैंसल चेक / बैंक स्टेटमेंट / पासबुक), अभी वैकल्पिक", d_payment:"भुगतान का प्रमाण (स्क्रीनशॉट / स्लिप)", pt:"मैंने किस्तों में या अलग-अलग दिन भुगतान किया है", pt_h:"बाकी भुगतान के प्रमाण यहाँ जोड़ें, 3 तक। ऊपर वाला भुगतान प्रमाण 1 ज़रूरी है; ये वैकल्पिक हैं। सभी किस्तें मिलाकर पूरी राशि होनी चाहिए।", d_pay2:"भुगतान का प्रमाण 2 (वैकल्पिक)", d_pay3:"भुगतान का प्रमाण 3 (वैकल्पिक)", d_pay4:"भुगतान का प्रमाण 4 (वैकल्पिक)",
   s5:"भुगतान पाने के लिए बैंक खाता", s5_h:"आपका मासिक / वार्षिक भुगतान (और कोई भी रिफ़ंड) इसी खाते में आएगा। खाता आपके अपने नाम पर हो।",
@@ -1930,7 +1729,6 @@ gu:{
   vd_cta:"આ પ્લાન વિશે WhatsApp પર પૂછો →",
   vd_wa:"નમસ્તે Richwealth, મને વિશ્રામ દ્વારકામાં રસ છે: {p}. કૃપા કરી વિગત અને સાઇટ વિઝિટનો સમય જણાવો.",
   vd_fine:"આ માત્ર માહિતી માટે કોન્સેપ્ટ ડ્રાફ્ટ છે, કાનૂની ઓફર નથી. લીઝ ભાડું અને નફા-હિસ્સાના આંકડા અંદાજ છે (200 વિલા · ₹25,000 પ્રતિ રાત · 100 નફાની રાતો), ગેરંટી નથી; પાર્ટનરશિપ આવક ઓક્યુપન્સી, ભાવ, ખર્ચ, સીઝન અને રિસોર્ટના પ્રદર્શન પર આધારિત. ચિત્રો, ક્ષેત્રફળ, સુવિધાઓ અને શરતો અંતિમ મંજૂરી, કાનૂની દસ્તાવેજ અને CA/ટેક્સ સમીક્ષાથી બદલાઈ શકે. ટેક્સ લાગુ. માત્ર અંતિમ સહી થયેલ કરાર માન્ય.",
-  tb1:"પ્લાન",
   tb3:"દ્વારકા",
   tb4:"અરજી",
   tb5:"વધુ",
@@ -1943,7 +1741,7 @@ gu:{
   rv_wait:"તમારા WhatsApp મેસેજની રાહ…",
   rv_man:"જો WhatsApp ન ખૂલ્યું હોય, તો આ જ નંબર પરથી {n} પર WhatsApp માં {c} મોકલો.",
   rv_timeout:"તમારો મેસેજ હજી મળ્યો નથી. ફરી ‘આગળ વધો’ દબાવો.",
-  pg_std:"નિયમિત પ્લાન (સ્ટાન્ડર્ડ અને પ્રીમિયમ)", pg_pv:"Privé પ્લાન (માત્ર સભ્યો)", pg_fee:"માત્ર Privé સભ્યપદ ફી", fee_btn:"માત્ર સભ્યપદ ફી ભરો", fee_btn_h:"પહેલેથી અમારી સાથે રોકાણ છે? અહીં ફક્ત Privé ફી ભરો — નવું રોકાણ જરૂરી નથી.", pg_ao:"ઍપ ઑફર (18 ડિસે – 26 જાન્યુ)", app18:"ઍપ ઑફર 18 મહિના", ao_opt:"ઍપ ઑફર — ₹1,00,000 · 2% માસિક", ao_note:"ઍપ ઑફર: ચોક્કસ ₹1,00,000, 18 મહિના માટે, દર મહિને 2%, ચુકવણી દર મહિનાની 10 તારીખે. રકમ માત્ર Richwealth Privé ખાતામાં (YES Bank 053327000000661) જમા કરો. એક PAN પર એક જ ઍપ ઑફર રોકાણ. અહીં Privé ફી ઉમેરી શકાતી નથી.", ao_famt:"ઍપ ઑફર માટે રકમ ₹1,00,000 નક્કી છે.", ao_closed:"ઍપ ઑફર 18 ડિસેમ્બર 2026 થી 26 જાન્યુઆરી 2027 સુધી ખુલ્લી છે.", ao_ref:"ઍપ ઑફર: આપને જેમણે પરિચય કરાવ્યો તે Richwealth કર્મચારી / RM અથવા હાલના રોકાણકાર પસંદ કરો અને તેમનું નામ અને મોબાઇલ લખો. હાલના રોકાણકાર: જેમણે આપને આ ઑફર વિશે કહ્યું તેમને પસંદ કરો.", ao_ref_note:"🎁 ઍપ ઑફર રેફરલ બોનસ: આપને પરિચય કરાવનાર <b>દરેક હાલના Richwealth રોકાણકાર</b>ને ₹1,000 (2% TDS પછી ₹980) મળે છે, માત્ર Privé સભ્યોને નહીં. તેમના પરિચયથી 5 કે તેથી વધુ લોકો ચકાસાય તો તેમને એક Philips Air Fryer પણ મળે છે. બોનસ તેમને મળે તે માટે તેમનું નામ અને મોબાઇલ લખો.", fee_doc_note:"માત્ર Privé ફી: અહીં ફક્ત તમારા <b>PAN કાર્ડનો ફોટો</b> અપલોડ કરો. તમારી બેંક અને KYC વિગતો તમારા રોકાણમાંથી અમારી પાસે પહેલેથી છે.", ao_exist:"હું Richwealth નો હાલનો રોકાણકાર છું (મારું KYC પહેલેથી Richwealth પાસે છે)", ao_exist_h:"અમારી પાસે નોંધાયેલો WhatsApp નંબર વાપરો અને ફક્ત આપનું નામ અને PAN લખો, બરાબર PAN કાર્ડ મુજબ. આપનું સરનામું, નોમિની, બેંક ખાતું અને KYC અમારી પાસે પહેલેથી છે, એટલે ફરી ભરવાની કે અપલોડ કરવાની જરૂર નથી.", ao_bank:"મારું પેઆઉટ બેંક ખાતું બદલાયું છે", ao_bank_h:"ટિક ન કરો તો માસિક પેઆઉટ એ જ ખાતામાં આવશે જેમાં હાલ Richwealth પેઆઉટ આવે છે. ટિક કરો તો નવા ખાતાની વિગત આપો અને તેનો કેન્સલ ચેક અથવા પાસબુક અપલોડ કરો.", ao_addr:"મારું સરનામું બદલાયું છે", ao_addr_h:"નવું સરનામું લખો અને તે દર્શાવતા આધાર કાર્ડની આગળ અને પાછળની બાજુ અપલોડ કરો.", ao_fam:"મારા પરિવાર માટે એક જ ટ્રાન્સફર (પરિવારનો દરેક સભ્ય પોતાનું અલગ ફોર્મ ભરે)", ao_fam_h:"“ચૂકવેલી રકમ”માં આખા ટ્રાન્સફરની રકમ લખો (₹1,00,000 × સભ્યોની સંખ્યા) અને દરેક સભ્યના ફોર્મમાં એ જ પેમેન્ટ પ્રૂફ અપલોડ કરો.", ao_doc_note:"આપનું KYC અમારી પાસે પહેલેથી છે, એટલે PAN, આધાર અને ફોટો અપલોડ કરવા મરજિયાત છે.", ao_kyc_missing:"આ WhatsApp નંબર અને PAN નામ માટે આપનું સાચવેલું KYC મળ્યું નહીં. કૃપા કરીને આપના ડોક્યુમેન્ટ્સ અહીં અપલોડ કરો, અથવા મદદ માટે લખો:", ao_help_msg:"કૃપા કરીને KYC દસ્તાવેજો અપલોડ કરવાની સુરક્ષિત લિંક મોકલો.", ao_nommob:"નોમિનીનો મોબાઇલ", ao_next:"પરિવારના બીજા સભ્ય માટે અરજી કરો", ms24:"Privé સભ્યપદ 5 વર્ષ (60 મહિના)નો કાર્યક્રમ છે, એટલે 24 મહિનાના પ્લાન સાથે મળતું નથી. Privé ઉમેરવા માટે 60 મહિનાનો પ્લાન પસંદ કરો.", pg_dwk:"દ્વારકા ઓપોર્ચ્યુનિટી લેન્ડ",
+  pg_ao:"ઍપ ઑફર (18 ડિસે – 26 જાન્યુ)", app18:"ઍપ ઑફર 18 મહિના", ao_opt:"ઍપ ઑફર — ₹1,00,000 · 2% માસિક", ao_note:"ઍપ ઑફર: ચોક્કસ ₹1,00,000, 18 મહિના માટે, દર મહિને 2%, ચુકવણી દર મહિનાની 10 તારીખે. રકમ માત્ર Richwealth Privé ખાતામાં (YES Bank 053327000000661) જમા કરો. એક PAN પર એક જ ઍપ ઑફર રોકાણ.", ao_famt:"ઍપ ઑફર માટે રકમ ₹1,00,000 નક્કી છે.", ao_closed:"ઍપ ઑફર 18 ડિસેમ્બર 2026 થી 26 જાન્યુઆરી 2027 સુધી ખુલ્લી છે.", ao_ref:"ઍપ ઑફર: આપને જેમણે પરિચય કરાવ્યો તે Richwealth કર્મચારી / RM અથવા હાલના રોકાણકાર પસંદ કરો અને તેમનું નામ અને મોબાઇલ લખો. હાલના રોકાણકાર: જેમણે આપને આ ઑફર વિશે કહ્યું તેમને પસંદ કરો.", ao_ref_note:"🎁 ઍપ ઑફર રેફરલ બોનસ: આપને પરિચય કરાવનાર <b>દરેક હાલના Richwealth રોકાણકાર</b>ને ₹1,000 (2% TDS પછી ₹980) મળે છે, માત્ર Privé સભ્યોને નહીં. તેમના પરિચયથી 5 કે તેથી વધુ લોકો ચકાસાય તો તેમને એક Philips Air Fryer પણ મળે છે. બોનસ તેમને મળે તે માટે તેમનું નામ અને મોબાઇલ લખો.", ao_exist:"હું Richwealth નો હાલનો રોકાણકાર છું (મારું KYC પહેલેથી Richwealth પાસે છે)", ao_exist_h:"અમારી પાસે નોંધાયેલો WhatsApp નંબર વાપરો અને ફક્ત આપનું નામ અને PAN લખો, બરાબર PAN કાર્ડ મુજબ. આપનું સરનામું, નોમિની, બેંક ખાતું અને KYC અમારી પાસે પહેલેથી છે, એટલે ફરી ભરવાની કે અપલોડ કરવાની જરૂર નથી.", ao_bank:"મારું પેઆઉટ બેંક ખાતું બદલાયું છે", ao_bank_h:"ટિક ન કરો તો માસિક પેઆઉટ એ જ ખાતામાં આવશે જેમાં હાલ Richwealth પેઆઉટ આવે છે. ટિક કરો તો નવા ખાતાની વિગત આપો અને તેનો કેન્સલ ચેક અથવા પાસબુક અપલોડ કરો.", ao_addr:"મારું સરનામું બદલાયું છે", ao_addr_h:"નવું સરનામું લખો અને તે દર્શાવતા આધાર કાર્ડની આગળ અને પાછળની બાજુ અપલોડ કરો.", ao_fam:"મારા પરિવાર માટે એક જ ટ્રાન્સફર (પરિવારનો દરેક સભ્ય પોતાનું અલગ ફોર્મ ભરે)", ao_fam_h:"“ચૂકવેલી રકમ”માં આખા ટ્રાન્સફરની રકમ લખો (₹1,00,000 × સભ્યોની સંખ્યા) અને દરેક સભ્યના ફોર્મમાં એ જ પેમેન્ટ પ્રૂફ અપલોડ કરો.", ao_doc_note:"આપનું KYC અમારી પાસે પહેલેથી છે, એટલે PAN, આધાર અને ફોટો અપલોડ કરવા મરજિયાત છે.", ao_kyc_missing:"આ WhatsApp નંબર અને PAN નામ માટે આપનું સાચવેલું KYC મળ્યું નહીં. કૃપા કરીને આપના ડોક્યુમેન્ટ્સ અહીં અપલોડ કરો, અથવા મદદ માટે લખો:", ao_help_msg:"કૃપા કરીને KYC દસ્તાવેજો અપલોડ કરવાની સુરક્ષિત લિંક મોકલો.", ao_nommob:"નોમિનીનો મોબાઇલ", ao_next:"પરિવારના બીજા સભ્ય માટે અરજી કરો", pg_dwk:"દ્વારકા ઓપોર્ચ્યુનિટી લેન્ડ",
   n8:"શરતો",
   cu_eye:"રોકાણ પહેલાં",
   cu_h:"મહત્વની શરતો અને સાવચેતીઓ",
@@ -1951,7 +1749,7 @@ gu:{
   cu_bh:"⚠ કૃપા કરી ધ્યાન આપો",
   cu_b:["<b>Richwealth, SEBI માં રજિસ્ટર્ડ નથી અને બેંક નથી.</b> આ બેંક ડિપોઝિટ નથી અને કોઈ થર્ડ-પાર્ટી ગેરંટી નથી.", "શેર, રિયલ એસ્ટેટ અને અન્ય વ્યવસાયિક સંપત્તિઓમાં રોકાણમાં નાણાકીય અને બજાર જોખમ હોય છે. <b>કિંમત અને વળતર ઉપર-નીચે થઈ શકે.</b>", "<b>અગાઉની ચુકવણીઓ ભવિષ્યના પરિણામોની ગેરંટી નથી.</b> ઉદાહરણના આંકડા અને મોડેલ જણાવેલી ધારણાઓ પર આધારિત છે; ખરેખરાં પરિણામ જુદાં હોઈ શકે.", "દરેક રોકાણ માટે KYC ચકાસણી અને Richwealth ની મંજૂરી જરૂરી છે. તમારું સર્ટિફિકેટ તમારી અને Richwealth વચ્ચેનો પરસ્પર કરાર છે — તેને ધ્યાનથી વાંચો.", "<b>ચુકવણી માત્ર આ પેજ પર આપેલા Richwealth ના સત્તાવાર બેંક ખાતાઓમાં જ કરો</b>, અને દરેક વાતચીતમાં તમારો સર્ટિફિકેટ નંબર જણાવો.", "Richwealth 2027 સુધીમાં SEBI-રજિસ્ટર્ડ AIF તરીકે શરૂ થવાના માર્ગ પર છે."],
   cu_full:"રોકાણની પૂરી શરતો (સર્ટિફિકેટ પરથી)",
-  cu_t:["<b>સર્ટિફિકેટ</b>તમારા રોકાણનો સત્તાવાર પુરાવો. તે ટ્રાન્સફર થઈ શકતું નથી અને Richwealth ની લેખિત સંમતિ વગર ગીરવે મૂકી શકાતું નથી. ખોવાય તો હેડ ઓફિસને લેખિતમાં જાણ કરો.", "<b>ચુકવણી</b>માસિક પ્લાનની ચુકવણી 10 તારીખે; Privé માસિકની 1 તારીખે; વાર્ષિક પ્લાનની રોકાણની વર્ષગાંઠે. ખાસ સંજોગોમાં ચુકવણી 7 કામકાજના દિવસ સુધી મોડી થઈ શકે.", "<b>TDS</b>આવકવેરા અધિનિયમ, 1961 મુજબ: PAN આધાર સાથે લિંક હોય તો 10%, ન હોય તો 20% (કલમ 206AA). આવતા મહિનાની 7 તારીખ સુધી જમા; Form 16A આપવામાં આવે છે.", "<b>પાકતી મુદત</b>પાકતી મુદતના 15 કામકાજના દિવસમાં પૂરી મૂડી તમારા રજિસ્ટર્ડ બેંક ખાતામાં. પાકતી મુદત પહેલાં અમારી ટીમ રિન્યુઅલ માટે સંપર્ક કરશે.", "<b>KYC અને બેંક ખાતું</b>માન્ય PAN અને આધાર રેકોર્ડમાં રાખો. બેંક ફેરફાર આગામી ચુકવણીના 15 દિવસ પહેલાં લેખિતમાં આપો. ખોટી વિગતોથી ટ્રાન્સફર નિષ્ફળ જાય તો Richwealth જવાબદાર નથી.", "<b>વહેલો ઉપાડ</b>12 મહિના પહેલાં: કોઈ વ્યાજ મળવાપાત્ર નથી — ચૂકવેલું બધું વ્યાજ (TDS સહિત) મૂડીમાંથી પાછું. 12 મહિના પછી: રાખેલા સમયગાળા માટે 11% વાર્ષિક (સાદું) પ્રમાણે વ્યાજ ફરી ગણાશે અને તફાવત સરભર થશે. 30 કામકાજના દિવસમાં ચુકવણી.", "<b>નોમિની અને વારસો</b>નોમિની મરણ પ્રમાણપત્ર, આ સર્ટિફિકેટ અને પોતાના KYC સાથે દાવો કરી શકે. પૂરા દસ્તાવેજ મળ્યાના 45 કામકાજના દિવસમાં દાવો પતશે; નોમિની ન હોય તો કાયદેસર વારસદારોએ વારસાના દસ્તાવેજ આપવા પડશે.", "<b>Privé સભ્યપદ</b>5 વર્ષમાં ₹60,00,000 ની પ્રતિબદ્ધતા (પોતાનું રોકાણ અને/અથવા યોગ્ય રેફરલ); ફી ₹2,500 દર વર્ષે અથવા 5 વર્ષ માટે ₹10,000; પહેલાં ઓછામાં ઓછું ₹1,00,000 રોકાણ. એક વાર 90 દિવસનો કૂલિંગ પીરિયડ 1.5% પર. નિયમો પૂરા ન થાય તો સભ્યપદ નિષ્ક્રિય થઈ શકે; <b>સભ્યપદ ફી પરત મળતી નથી</b>, અને ફરી શરૂ કરવા નવી ફી અને નવો કૂલિંગ પીરિયડ.", "<b>કાયદો અને વિવાદ</b>ભારતના કાયદા લાગુ; જામનગર, ગુજરાતની અદાલતોનું વિશિષ્ટ અધિકારક્ષેત્ર. વિવાદ પહેલાં લેખિત નોટિસના 30 દિવસમાં સમજૂતીથી, પછી લવાદ અને સમાધાન અધિનિયમ, 1996 હેઠળ એકલ લવાદ દ્વારા, જામનગરમાં.", "<b>ફરિયાદ</b>ફરિયાદ અધિકારી, Richwealth હેડ ઓફિસ, જામનગરને લખો · info@richwealth.in · +91 9913 121 121. 2 કામકાજના દિવસમાં સ્વીકૃતિ, 7 કામકાજના દિવસમાં ઉકેલ."],
+  cu_t:["<b>સર્ટિફિકેટ</b>તમારા રોકાણનો સત્તાવાર પુરાવો. તે ટ્રાન્સફર થઈ શકતું નથી અને Richwealth ની લેખિત સંમતિ વગર ગીરવે મૂકી શકાતું નથી. ખોવાય તો હેડ ઓફિસને લેખિતમાં જાણ કરો.", "<b>ચુકવણી</b>માસિક પ્લાનની ચુકવણી 10 તારીખે. ખાસ સંજોગોમાં ચુકવણી 7 કામકાજના દિવસ સુધી મોડી થઈ શકે.", "<b>TDS</b>આવકવેરા અધિનિયમ, 1961 મુજબ: PAN આધાર સાથે લિંક હોય તો 10%, ન હોય તો 20% (કલમ 206AA). આવતા મહિનાની 7 તારીખ સુધી જમા; Form 16A આપવામાં આવે છે.", "<b>પાકતી મુદત</b>પાકતી મુદતના 15 કામકાજના દિવસમાં પૂરી મૂડી તમારા રજિસ્ટર્ડ બેંક ખાતામાં. પાકતી મુદત પહેલાં અમારી ટીમ રિન્યુઅલ માટે સંપર્ક કરશે.", "<b>KYC અને બેંક ખાતું</b>માન્ય PAN અને આધાર રેકોર્ડમાં રાખો. બેંક ફેરફાર આગામી ચુકવણીના 15 દિવસ પહેલાં લેખિતમાં આપો. ખોટી વિગતોથી ટ્રાન્સફર નિષ્ફળ જાય તો Richwealth જવાબદાર નથી.", "<b>વહેલો ઉપાડ</b>12 મહિના પહેલાં: કોઈ વ્યાજ મળવાપાત્ર નથી — ચૂકવેલું બધું વ્યાજ (TDS સહિત) મૂડીમાંથી પાછું. 12 મહિના પછી: રાખેલા સમયગાળા માટે 11% વાર્ષિક (સાદું) પ્રમાણે વ્યાજ ફરી ગણાશે અને તફાવત સરભર થશે. 30 કામકાજના દિવસમાં ચુકવણી.", "<b>નોમિની અને વારસો</b>નોમિની મરણ પ્રમાણપત્ર, આ સર્ટિફિકેટ અને પોતાના KYC સાથે દાવો કરી શકે. પૂરા દસ્તાવેજ મળ્યાના 45 કામકાજના દિવસમાં દાવો પતશે; નોમિની ન હોય તો કાયદેસર વારસદારોએ વારસાના દસ્તાવેજ આપવા પડશે.", "<b>કાયદો અને વિવાદ</b>ભારતના કાયદા લાગુ; જામનગર, ગુજરાતની અદાલતોનું વિશિષ્ટ અધિકારક્ષેત્ર. વિવાદ પહેલાં લેખિત નોટિસના 30 દિવસમાં સમજૂતીથી, પછી લવાદ અને સમાધાન અધિનિયમ, 1996 હેઠળ એકલ લવાદ દ્વારા, જામનગરમાં.", "<b>ફરિયાદ</b>ફરિયાદ અધિકારી, Richwealth હેડ ઓફિસ, જામનગરને લખો · info@richwealth.in · +91 9913 121 121. 2 કામકાજના દિવસમાં સ્વીકૃતિ, 7 કામકાજના દિવસમાં ઉકેલ."],
   cu_avow:"અરજી કરીને તમે ખાતરી આપો છો કે તમે આ શરતો, પ્લાનની વિગતો અને આ રોકાણના સ્વરૂપને વાંચી-સમજીને તમારી પોતાની ઇચ્છાથી રોકાણ કરો છો.",
   n7:"સ્ટેટસ", dk_h1:"પ્રતિ ચો. ફૂટ · 4 વર્ષનું જમીન ભાવ લક્ષ્ય", dk_h2:"4 વર્ષમાં, વૈકલ્પિક રિટર્ન ઇન્શ્યોરન્સ સાથે",
   dk_s4:"ચો. ફૂટ પ્રતિ ₹4,00,000",
@@ -1979,49 +1777,34 @@ gu:{
   dk_use:"દ્વારકા જમીન માટે અરજી કરો →", dk_bank:"દ્વારકા ઓપોર્ચ્યુનિટી લેન્ડ — માત્ર આ જ ખાતામાં ચુકવણી કરો",
   dk_famt_h:"ઓછામાં ઓછા ₹4,00,000, ₹4,00,000 ના ગુણાંકમાં",
   o_eye:"અમને મળો", o_h:"અમારી ઓફિસ", o_soon:"ટૂંક સમયમાં",
-  en_h:"અમારા પ્લાન અને વળતર જુઓ", en_p:"Richwealth ના પ્લાન, કેલ્ક્યુલેટર અને અરજી ખોલવા માટે તમારો WhatsApp નંબર લખો.",
+  en_h:"ઍપ ઑફર અને દ્વારકા", en_p:"Richwealth ની ઍપ ઑફર, દ્વારકા પ્લાન અને અરજી ખોલવા માટે તમારો WhatsApp નંબર લખો.",
   en_k1:"2011 થી", en_k2:"ગુજરાતમાં 4 ઓફિસ", en_k3:"200+ શહેરો · 19 રાજ્યો",
   en_priv:"🔒 તમારો નંબર સુરક્ષિત છે. અમે તેનો ઉપયોગ માત્ર સંપર્ક કરવા અને પ્લાનની માહિતી મોકલવા કરીએ છીએ — કોઈને આપતા નથી.",
-  h1:"તમારી રોકાણ યાત્રા શરૂ કરો", sub:"તમારું વળતર જુઓ, પ્લાન પસંદ કરો, અમારા સત્તાવાર ખાતામાં ચુકવણી કરો અને KYC સાથે અરજી પૂરી કરો — બધું એક જ જગ્યાએ, 5 મિનિટમાં.",
-  st1:"સ્થાપના", st2:"વર્ષનો વિશ્વાસ", st3:"રાજ્યો", st4:"શહેરો",
-  n1:"કેલ્ક્યુલેટર", n3:"બેંક વિગત", n4:"હમણાં અરજી કરો",
-  c_eye:"પ્લાન કેલ્ક્યુલેટર", c_h:"તમે કેટલું કમાશો?", c_in:"પ્લાન પસંદ કરો અને રકમ લખો. આંકડા 10% TDS કપાયા પછીના છે.",
-  c_amt:"રોકાણ રકમ (કેલ્ક્યુલેટર ₹1,00,000 ના પગલામાં ચાલે છે; અરજી કોઈ પણ રકમથી કરી શકો)",
-  std_m:"સ્ટાન્ડર્ડ માસિક", pre_m:"પ્રીમિયમ માસિક", std_a:"સ્ટાન્ડર્ડ વાર્ષિક", pre_a:"પ્રીમિયમ વાર્ષિક", prv_m:"Privé માસિક", prv_a:"Privé વાર્ષિક",
-  per_m:"/ મહિનો", per_y:"/ વર્ષ", mo:"મહિના",
-  r_month:"દર મહિને ચોખ્ખી આવક", r_year:"દર વર્ષે ચોખ્ખી આવક",
-  r_gross:"TDS પહેલાં", r_tds:"TDS (10%)", r_total:"કુલ ચોખ્ખી કમાણી", r_corpus:"કુલ રકમ (મૂડી + કમાણી)",
-  r_ten:"મુદત", r_pay:"ચુકવણી", r_mat:"પાકતી તારીખ (અંદાજે)",
-  pay_10th:"દર મહિનાની 10 તારીખ", pay_1st:"દર મહિનાની 1 તારીખ (પ્રાથમિકતા)", pay_yr:"વર્ષમાં એક વાર",
-  up_txt:"<b>Privé</b> માં આ જ રકમ પર 5 વર્ષમાં <b>{x}</b> વધુ કમાણી.", up_lnk:"Privé ના લાભ જુઓ →",
-  pv_y1:"Privé પહેલું વર્ષ (નવા સભ્યો): પહેલા 3 મહિના 1.5%/મહિનો, પછી 2% — પહેલા વર્ષે અસરકારક 24.5%. બીજા વર્ષથી પૂરો દર. સભ્યપદ ફી અલગ.",
-  c_note:"અંદાજિત આંકડા. અંતિમ શરતો તમારા Certificate of Investment પર છપાયેલી હશે. PAN આધાર સાથે લિંક ન હોય તો TDS 20% કપાશે.",
-  c_use:"આ પ્લાનથી અરજી કરો →",
-  t_h:"મુખ્ય શરતો (કૃપા કરી વાંચો)",
-  t1:"કેલ્ક્યુલેટર રકમ ₹1,00,000 ના પગલામાં બતાવે છે. તમે કોઈ પણ રકમથી અરજી કરી શકો છો.",
-  t2:"દરેક ચુકવણી પર 10% TDS કપાય છે (PAN આધાર સાથે લિંક ન હોય તો 20%). Form 16A આપવામાં આવે છે.",
-  t3:"12 મહિના પહેલાં ઉપાડ: અત્યાર સુધી ચૂકવેલું બધું વ્યાજ (TDS સહિત) મૂડીમાંથી પાછું કપાશે.",
-  t4:"12 મહિના પછી ઉપાડ: ખરેખરા દિવસો માટે 11% વાર્ષિક પ્રમાણે વ્યાજ ફરી ગણાશે; તફાવત મૂડીમાંથી કપાશે.",
-  t5:"દરેક ઉપાડ અને પ્રક્રિયામાં 30 કામકાજના દિવસ લાગે છે.",
-  t6:"ચુકવણીની ચકાસણી પછી તમારું Certificate of Investment (અથવા Privé સભ્યપદ રસીદ) આપવામાં આવે છે.",
-  p_in:"પ્રતિબદ્ધ રોકાણકારો માટે અમારું પ્રીમિયમ સભ્યપદ — સૌથી ઊંચું વળતર, પ્રાથમિક ચુકવણી અને ખાસ ઇનામો.",
-  p_s1:"દર મહિને", p_s2:"વાર્ષિક ROI", p_s3:"પ્રાથમિક ચુકવણી", p_s4:"24K સોનાનો બેજ",
-  b1:"દર મહિને 2%", b1s:"3 મહિનાના કૂલિંગ પીરિયડ પછી તમારા બધા રોકાણ પર — નવા અને જૂના.",
-  b2:"1 તારીખે પ્રાથમિક ચુકવણી", b2s:"બીજા બધા પ્લાન કરતાં પહેલાં (બાકીને 10 તારીખે).",
-  b3:"દર વર્ષે બોનસ મહિનો", b3s:"Privé વાર્ષિકમાં દર વર્ષે 1 મહિનાનું બોનસ વ્યાજ — બીજા વર્ષથી 26% ROI.",
-  b4:"1% રેફરલ કમિશન", b4s:"તમે લાવેલા લોકો રોકાણ કરે તો કમાણી. રેફરલ બોનસ માત્ર Privé સભ્યો માટે. કમિશનમાંથી 2% TDS કપાય છે.",
-  b5:"10 ગ્રામ 24K સોનાનો બેજ", b5s:"₹60,00,000 નું લક્ષ્ય પૂરું કરનાર 5-વર્ષના સભ્યો માટે સન્માન.",
-  b6:"જન્મદિવસ અને દિવાળી ભેટ", b6s:"દર વર્ષે Richwealth તરફથી વ્યક્તિગત ભેટ.",
-  p_f1:"દર વર્ષે · વાર્ષિક રિન્યુઅલ", p_f2:"એક વાર · 5 વર્ષ · ગોલ્ડ બેજ માટે પાત્ર", p_best:"સૌથી ફાયદાકારક",
-  pn1:"<b>5 વર્ષમાં ₹60,00,000:</b> Privé 5 વર્ષની પ્રતિબદ્ધતા છે — આશરે ₹1,00,000 દર મહિને, તમારા પોતાના રોકાણથી અને/અથવા સ્ટાન્ડર્ડ/પ્રીમિયમ પ્લાન પર લાવેલા રોકાણકારોથી.",
-  pn2:"<b>કૂલિંગ પીરિયડ (એક જ વાર):</b> પહેલા 3 મહિના 1.5%/મહિનો, પછી બધા પર 2%. જૂના સભ્યો નવી રકમ ઉમેરે તો તરત 2%.",
-  pn3:"<b>કોણ જોડાઈ શકે:</b> ઓછામાં ઓછું ₹1,00,000 રોકાણ ધરાવતા રોકાણકાર. નવા રોકાણકાર આ જ અરજીમાં રોકાણ અને સભ્યપદ બંને લઈ શકે.",
+  
+  
+  n3:"બેંક વિગત", n4:"હમણાં અરજી કરો",
+  
+  
+  per_m:"/ મહિનો", per_y:"/ વર્ષ", 
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
   b_eye:"સત્તાવાર બેંક ખાતા", b_h:"ચુકવણી ક્યાં કરવી",
   b_in:"NEFT / RTGS / IMPS / ચેકથી માત્ર તમારા પ્લાન મુજબના નીચેના ખાતામાં ચુકવણી કરો, પછી ફોર્મમાં ચુકવણીનો પુરાવો અપલોડ કરો.",
-  bk_inv:"કોઈ પણ પ્લાન માટે (દ્વારકા અને વિશ્રામ: ફક્ત આ જ ખાતું)", bk_prive:"કોઈ પણ પ્લાન અને Privé સભ્યપદ ફી માટે",
+  bk_inv:"દ્વારકા લેન્ડ અને વિશ્રામ વિલા: માત્ર આ જ ખાતામાં ચુકવણી કરો (Richwealth Investments)", bk_prive:"ઍપ ઑફર: માત્ર આ જ ખાતામાં ચુકવણી કરો (Richwealth Privé)",
   bk_name:"ખાતાનું નામ", bk_bank:"બેંક", bk_acc:"ખાતા નંબર", bk_ifsc:"IFSC", bk_branch:"શાખા", tbc:"તમારા RM આપશે", copy:"કૉપિ", copied:"કૉપિ થયું",
   b_warn:"⚠ માત્ર આ Richwealth કંપની ખાતાઓમાં જ ચુકવણી કરો — કોઈ કર્મચારીના અંગત ખાતા કે UPI માં નહીં. Richwealth ક્યારેય તમારો OTP કે PIN માંગતું નથી.",
-  f_eye:"અરજી ફોર્મ", f_h:"અરજી કરો અને KYC પૂરું કરો", f_in:"આ વિગતો બરાબર એ જ રીતે તમારા Certificate of Investment / Privé રસીદ પર છપાશે.",
+  f_eye:"અરજી ફોર્મ", f_h:"અરજી કરો અને KYC પૂરું કરો", f_in:"આ વિગતો બરાબર એ જ રીતે તમારા Certificate of Investment / રસીદ પર છપાશે.",
   s1:"તમારો WhatsApp નંબર", mob:"WhatsApp નંબર", mob_h:"અમે આ નંબર પર WhatsApp દ્વારા પ્લાનની માહિતી મોકલીશું અને તમારો સંપર્ક કરીશું.",
   send:"આગળ વધો →", resend:"ફરી મોકલો", otp_l:"6 અંકનો OTP લખો", verify:"ચકાસો",
   otp_sent:"{m} પર WhatsApp થી OTP મોકલ્યો. 10 મિનિટ માટે માન્ય.", otp_wait:"{s} સેકન્ડ પછી ફરી મોકલી શકશો.", otp_ok:"WhatsApp ચકાસાયું", otp_off:"નંબર નોંધાયો — અમારી ટીમ તમારી સાથે ખાતરી કરશે.",
@@ -2031,9 +1814,8 @@ gu:{
   pan:"PAN નંબર", aad:"આધાર નંબર", addr:"સરનામું", city:"શહેર / ગામ", pin:"પિન કોડ", state:"રાજ્ય",
   s3:"નોમિની", nom:"નોમિનીનું પૂરું નામ", nomrel:"તમારી સાથે સંબંધ", nommob:"નોમિનીનો મોબાઇલ (વૈકલ્પિક)",
   rel:["","પતિ / પત્ની","દીકરો","દીકરી","પિતા","માતા","ભાઈ","બહેન","અન્ય"],
-  s4:"રોકાણ અને ચુકવણી", plan:"પ્લાન", famt:"રકમ (₹)", famt_h:"કોઈ પણ રકમ. હપ્તામાં ચુકવણી? અહીં પૂરી રકમ લખો, અને હમણાં જેટલી ચૂકવી તે “ચૂકવેલી રકમ” માં.", est:"તમારો અંદાજ", est_h:"10% TDS પછી",
-  fee_only:"માત્ર Privé ફી — ₹2,500 / ₹10,000",
-  mship:"Privé સભ્યપદ", mship_h:"Privé પ્લાન માટે જરૂરી. બીજા કોઈ પણ પ્લાન સાથે પણ અહીં ઉમેરી શકો; ફી આપની કુલ રકમમાં ઉમેરાશે.", msn:"સભ્યપદ નહીં", tot_inv:"રોકાણ", tot_fee:"Privé સભ્યપદ ફી", tot_all:"કુલ ચુકવણી", tot_acc:"કુલ રકમ અમારા બંને સત્તાવાર ખાતામાંથી કોઈ પણ એકમાં મોકલી શકો (બેંક વિગતો જુઓ).", ms5:"5-વર્ષનું સભ્યપદ — ₹10,000 એક વાર (સૌથી ફાયદાકારક)", ms1:"વાર્ષિક સભ્યપદ — ₹2,500 દર વર્ષે", ms0:"હું પહેલેથી Privé સભ્ય છું",
+  s4:"રોકાણ અને ચુકવણી", plan:"પ્લાન", famt:"રકમ (₹)", est:"તમારો અંદાજ", est_h:"10% TDS પછી",
+  tot_inv:"રોકાણ", tot_all:"કુલ ચુકવણી", tot_acc:"કુલ રકમ તમારા પ્લાનના ખાતામાં મોકલો: ઍપ ઑફર માટે Richwealth Privé, દ્વારકા લેન્ડ અને વિશ્રામ વિલા માટે Richwealth Investments (More ટૅબમાં “ચુકવણી ક્યાં કરવી” જુઓ).", 
   paid:"શું તમે ચુકવણી કરી દીધી છે?", paid_y:"હા, કરી દીધી", paid_n:"હજી નહીં — ટ્રાન્સફર કરીને પછી પુરાવો અપલોડ કરીશ",
   mode:"ચુકવણીની રીત", pdate:"ચુકવણીની તારીખ", utr:"UTR / રેફરન્સ / ચેક નંબર", pamt:"ચૂકવેલી રકમ (₹)", jt:"મેં જોઇન્ટ બેંક ખાતામાંથી ચુકવણી કરી છે (ખાતાધારકનું નામ અલગ હોઈ શકે)", jt_h:"ચાલશે. જોઇન્ટ ખાતાનો પુરાવો જોડો: કેન્સલ ચેક, બેંક સ્ટેટમેન્ટ અથવા પાસબુકનું પાનું જેમાં બંને નામ હોય. અત્યારે ન હોય તો પહેલા પેઆઉટ પહેલાં વોટ્સએપ 99131 21121 પર મોકલો.", d_joint:"જોઇન્ટ ખાતાનો પુરાવો (કેન્સલ ચેક / બેંક સ્ટેટમેન્ટ / પાસબુક), અત્યારે મરજિયાત", d_payment:"ચુકવણીનો પુરાવો (સ્ક્રીનશૉટ / સ્લિપ)", pt:"મેં હપ્તામાં અથવા અલગ અલગ દિવસે ચુકવણી કરી છે", pt_h:"બાકીની ચુકવણીના પુરાવા અહીં જોડો, 3 સુધી. ઉપરનો ચુકવણી પુરાવો 1 ફરજિયાત છે; આ મરજિયાત છે. બધા હપ્તા મળીને પૂરી રકમ થવી જોઈએ.", d_pay2:"ચુકવણીનો પુરાવો 2 (મરજિયાત)", d_pay3:"ચુકવણીનો પુરાવો 3 (મરજિયાત)", d_pay4:"ચુકવણીનો પુરાવો 4 (મરજિયાત)",
   s5:"ચુકવણી મેળવવા માટે બેંક ખાતું", s5_h:"તમારી માસિક / વાર્ષિક ચુકવણી (અને કોઈપણ રિફંડ) આ ખાતામાં જમા થશે. ખાતું તમારા પોતાના નામે હોવું જોઈએ.",
@@ -2064,7 +1846,7 @@ gu:{
 }};
 
 /* ===================== HELPERS ===================== */
-var LANG = "en", plan = "pre_m", lakhs = 10, dRs = 400000, files = {}, otpToken = "", otpVerifiedMob = "", otpOff = false, cdTimer = null;
+var LANG = "en", plan = aoOpen() ? "app18" : "dwk", dRs = 400000, files = {}, otpToken = "", otpVerifiedMob = "", otpOff = false, cdTimer = null;
 var PREVIEW = !ENDPOINT && /^(localhost|127\.0\.0\.1|)$/.test(location.hostname);
 function $(id){ return document.getElementById(id); }
 /* keep the last 3 words of a longer text together, so no line ends with only 1-2 words */
@@ -2090,70 +1872,12 @@ function rupees(id){ return Number(String(document.getElementById(id).value).rep
 function val(id){ return $(id).value.trim(); }
 function digits(s){ return String(s).replace(/\D/g, ""); }
 function radio(n){ var r = document.querySelector('input[name="'+n+'"]:checked'); return r ? r.value : ""; }
-function addMonths(m){ var d = new Date(); d.setMonth(d.getMonth() + m); return d.toLocaleDateString("en-GB", {day:"2-digit", month:"short", year:"numeric"}); }
 
 function calc(p, L){
   var P = PLANS[p], amt = L * 100000, years = P.ten / 12;
   if (P.m){ var g = amt * P.r / 100, net = g * (1 - TDS); return { amt:amt, gross:g, tds:g*TDS, net:net, total:net*P.ten, per:"m" }; }
   var gy = amt * P.r / 100, ny = gy * (1 - TDS); return { amt:amt, gross:gy, tds:gy*TDS, net:ny, total:ny*years, per:"y" };
 }
-
-/* ===================== CALCULATOR ===================== */
-function buildPlans(){
-  var box = $("plans"); box.innerHTML = "";
-  ORDER.forEach(function(k){
-    var P = PLANS[k], b = document.createElement("button");
-    b.type = "button"; b.className = "pl" + (P.pv ? " pv" : ""); b.setAttribute("aria-pressed", k === plan);
-    b.innerHTML = "<b>"+t(k)+"</b><span>"+P.r+"%"+(P.m ? " <small>"+t("per_m")+"</small>" : " <small>"+t("per_y")+"</small>")+"</span><small>"+P.ten+"&nbsp;"+t("mo")+"&nbsp;· ROI&nbsp;"+P.roi+"%</small>";
-    b.onclick = function(){ plan = k; $("f-plan").value = k; buildPlans(); render(); syncForm(); };
-    box.appendChild(b);
-  });
-}
-function setLakhs(n, from){
-  n = Math.max(1, Math.min(9999, Math.round(Number(n) || 1)));
-  lakhs = n;
-  if (from !== "amt") $("amt").value = num(n * 100000);
-  $("rng").value = Math.min(100, n);
-  render();
-}
-function render(){
-  var P = PLANS[plan], r = calc(plan, lakhs);
-  $("words").textContent = inr(r.amt) + "  ·  " + t(plan);
-  var payTxt = P.pay === "10th" ? t("pay_10th") : P.pay === "1st" ? t("pay_1st") : t("pay_yr");
-  $("res").className = "res" + (P.pv ? " pv" : "");
-  $("res").innerHTML =
-    '<div class="big"><div><small>'+(r.per === "m" ? t("r_month") : t("r_year"))+'</small><b class="num-f">'+inr(r.net)+'</b></div><span class="tag">'+P.r+'% · '+P.ten+' '+t("mo")+'</span></div>' +
-    '<div class="rgrid num-f">' +
-      '<div><small>'+t("r_gross")+'</small><b>'+inr(r.gross)+'</b></div>' +
-      '<div><small>'+t("r_tds")+'</small><b>− '+inr(r.tds)+'</b></div>' +
-      '<div><small>'+t("r_total")+'</small><b>'+inr(r.total)+'</b></div>' +
-      '<div><small>'+t("r_corpus")+'</small><b>'+inr(r.amt + r.total)+'</b></div>' +
-      '<div><small>'+t("r_pay")+'</small><b style="font-size:14px">'+payTxt+'</b></div>' +
-      '<div><small>'+t("r_mat")+'</small><b>'+addMonths(P.ten)+'</b></div>' +
-    '</div>';
-  var up = $("upsell");
-  if (P.pv){ up.className = "upsell"; up.innerHTML = brk(t("pv_y1")); }
-  else {
-    var alt = calc(P.m ? "prv_m" : "prv_a", lakhs), mine5 = r.total * (60 / P.ten);   // compare over 5 years
-    var extra = alt.total - (P.ten === 60 ? r.total : mine5);
-    up.className = "upsell"; up.innerHTML = t("up_txt").replace("{x}", inr(extra)) + ' <a href="#prive">'+t("up_lnk")+'</a>';
-  }
-  highlightBank();
-}
-function buildQuick(){
-  var q = $("quick"); q.innerHTML = "";
-  [1,5,10,25,50,100].forEach(function(n){
-    var b = document.createElement("button"); b.type = "button";
-    b.textContent = inr(n * 100000);
-    b.onclick = function(){ setLakhs(n); }; q.appendChild(b);
-  });
-}
-$("amt").addEventListener("input", function(){ var v = rupees("amt"); if (v >= 100000) setLakhs(Math.floor(v / 100000), "amt"); });
-$("amt").addEventListener("blur", function(){ setLakhs(Math.floor(rupees("amt") / 100000)); });
-$("rng").addEventListener("input", function(){ setLakhs(this.value); });
-$("minus").onclick = function(){ setLakhs(lakhs - 1); };
-$("plus").onclick = function(){ setLakhs(lakhs + 1); };
-$("useplan").addEventListener("click", function(){ $("f-plan").value = plan; $("f-amt").value = num(lakhs * 100000); syncForm(); });
 
 /* ===================== DWARKA ===================== */
 function dShow(){
@@ -2171,10 +1895,9 @@ $("damt").addEventListener("blur", function(){ setDwk(Math.floor(rupees("damt") 
 $("dminus").onclick = function(){ setDwk(dRs - DWK.step); };
 $("dplus").onclick = function(){ setDwk(dRs + DWK.step); };
 $("vdApply").addEventListener("click", function(){ var k = VD_KEYS[vdSel]; $("f-plan").value = k; $("f-amt").value = num(VDP[k].def); syncForm(); });
-$("usefee").addEventListener("click", function(){ $("f-plan").value = "fee"; syncForm(); });
 $("usedwk").addEventListener("click", function(){ $("f-plan").value = "dwk"; $("f-amt").value = num(dRs); syncForm(); });
 
-/* ===================== PRIVÉ + BANKS + TERMS ===================== */
+/* ===================== BANKS + VILLA PLANS ===================== */
 
 /* ---------- Vishram Dwarka villa plans ---------- */
 var VD_BIG = ["₹90,600", "₹67,950", "₹2,50,00,000", "₹2,50,00,000", "₹3,00,000"];
@@ -2225,8 +1948,6 @@ function vdBuild(){
 }
 function buildStatic(){
   var ic = ["%","①","★","🤝","🏅","🎁"];
-  $("bens").innerHTML = [1,2,3,4,5,6].map(function(i){ return '<div class="ben"><i>'+ic[i-1]+'</i><div><b>'+t("b"+i)+'</b><span>'+t("b"+i+"s")+'</span></div></div>'; }).join("");
-  $("pvnote").innerHTML = "<p>"+t("pn1")+"</p><p>"+t("pn2")+"</p><p>"+t("pn3")+"</p>";
   $("cuList").innerHTML = t("cu_b").map(function(x){ return "<li>" + x + "</li>"; }).join("");
   $("cuTerms").innerHTML = t("cu_t").map(function(x){ return "<li>" + x + "</li>"; }).join("");
   $("dwhys").innerHTML = t("dk_w").map(function(x){ var a = x.split("|"); return '<div class="why"><i>' + a[0] + '</i><span>' + a[1] + '</span></div>'; }).join("");
@@ -2236,7 +1957,6 @@ function buildStatic(){
   $("soon").innerHTML = "<b>" + t("o_soon") + "</b>" + SOON.map(function(c){ return "<span>" + (c[LANG] || c.en) + "</span>"; }).join("");
   dShow();
   vdBuild();
-  $("terms").innerHTML = [1,2,3,4,5,6].map(function(i){ return "<li>"+t("t"+i)+"</li>"; }).join("");
   var bx = $("banks"); bx.innerHTML = "";
   BANKS.forEach(function(B){
     var d = document.createElement("div"); d.className = "bank"; d.id = "bank-" + B.k;
@@ -2256,8 +1976,8 @@ function highlightBank(){
   BANKS.forEach(function(B){
     var el = $("bank-" + B.k); if (!el) return;
     el.classList.toggle("on", B.forPlans.indexOf(p) >= 0);
-    el.classList.toggle("hide", (dw && B.forPlans.indexOf("dwk") < 0) || (isAO(p) && B.k !== "prive"));   // App Offer: only the RP account      // Dwarka: only the RI account is shown
-    var h = el.querySelector("h3"); if (h) h.textContent = dw && B.k === "inv" ? t(p === "dwk" ? "dk_bank" : "vd_bank") : t("bk_" + B.k);
+    el.classList.remove("hide");   // Where to pay: both accounts always visible, each labelled; the one for the chosen plan is highlighted
+    var h = el.querySelector("h3"); if (h) h.textContent = t("bk_" + B.k);
   });
 }
 
@@ -2342,15 +2062,13 @@ function buildSelects(){
   fillSelect("f-rtype", rtEn.map(function(v, i){ return [v, rt[i] || v]; }), true);
   var cur = $("f-plan").value || plan;
   var ps = $("f-plan"); ps.innerHTML = "";
-  [["g-std", "pg_std", ["std_m","pre_m","std_a","pre_a"]], ["g-pv", "pg_pv", ["prv_m","prv_a"]], ["g-fee", "pg_fee", ["fee"]], ["g-dwk", "pg_dwkg", ["dwk"].concat(VD_KEYS)]].concat(aoOpen() ? [["g-ao", "pg_ao", ["app18"]]] : []).forEach(function(g){
+  (aoOpen() ? [["g-ao", "pg_ao", ["app18"]]] : []).concat([["g-dwk", "pg_dwkg", ["dwk"].concat(VD_KEYS)]]).forEach(function(g){
     var og = document.createElement("optgroup"); og.label = t(g[1]); og.className = g[0];
     g[2].forEach(function(k){
       var op = document.createElement("option"); op.value = k; op.className = "o-" + g[0].slice(2);
-      if (k === "fee") op.textContent = t("fee_only");
-      else if (k === "dwk") op.textContent = t("dwk") + " · ₹400";
+      if (k === "dwk") op.textContent = t("dwk") + " · ₹400";
       else if (VDP[k]) op.textContent = t("vd_opt")[VDP[k].n - 1];
-      else if (isAO(k)) op.textContent = t("ao_opt");
-      else { var P = PLANS[k]; op.textContent = t(k) + " — " + P.r + "% " + (P.m ? t("per_m") : t("per_y")); }
+      else op.textContent = t("ao_opt");
       og.appendChild(op);
     });
     ps.appendChild(og);
@@ -2358,54 +2076,43 @@ function buildSelects(){
   $("f-plan").value = cur;
 }
 function syncForm(){
-  var p = $("f-plan").value, pv = p === "fee" || (PLANS[p] && PLANS[p].pv), dwv = p === "dwk" || !!VDP[p];
-  var m24 = is24(p), ao = isAO(p);                                              // 9-Dec-2026: Privé is a 60-month programme -> not with 24-month plans
-  $("mshipField").classList.toggle("hide", dwv || m24 || ao);           // Privé fee can be added to every plan except Dwarka / Vishram / 24-month
-  $("ms24note").classList.toggle("hide", !m24);
+  var p = $("f-plan").value, dwv = p === "dwk" || !!VDP[p], ao = isAO(p);
   $("aonote").classList.toggle("hide", !ao);
   $("aoref").classList.toggle("hide", !ao);
   aoSync();
-  if (m24 || ao) $("msNoChip").querySelector("input").checked = true;
   $("f-amt").readOnly = ao; if (ao) $("f-amt").value = num(AO.amt);
-  $("msNoChip").classList.toggle("hide", pv);                     // Privé plans must choose a membership
-  if (pv && radio("mship") === "No membership") $("msNoChip").querySelector("input").checked = false;
   $("insField").classList.toggle("hide", p !== "dwk");
-  var kind = ao ? "k-ao" : p === "dwk" ? "k-dwk" : VDP[p] ? "k-vd" : p === "fee" ? "k-fee" : (PLANS[p] && PLANS[p].pv) ? "k-pv" : "k-std";
+  var kind = ao ? "k-ao" : p === "dwk" ? "k-dwk" : VDP[p] ? "k-vd" : "";
   $("f-plan").className = "in " + kind;
   $("plantag").className = "plantag " + kind;
-  $("plantag").textContent = t(kind === "k-ao" ? "pg_ao" : kind === "k-dwk" ? "pg_dwk" : kind === "k-vd" ? "vd_h" : kind === "k-std" ? "pg_std" : kind === "k-fee" ? "pg_fee" : "pg_pv");
-  $("f-amt").closest(".field").classList.toggle("hide", p === "fee");
+  $("plantag").textContent = kind ? t(kind === "k-ao" ? "pg_ao" : kind === "k-dwk" ? "pg_dwk" : "vd_h") : "";
   var rs = rupees("f-amt"), L = rs / 100000;
-  $("f-amt").closest(".field").querySelector(".hint").textContent = ao ? t("ao_famt") : p === "dwk" ? t("dk_famt_h") : VDP[p] ? t("vd_famt")[VDP[p].n - 1] : t("famt_h");
+  $("f-amt").closest(".field").querySelector(".hint").textContent = ao ? t("ao_famt") : p === "dwk" ? t("dk_famt_h") : VDP[p] ? t("vd_famt")[VDP[p].n - 1] : "";
   $("fsum").previousElementSibling.textContent = p === "dwk" ? t("dk_area") : VDP[p] ? t("vd_sum_h") : t("est_h");
-  if (p === "fee"){ $("fsum").innerHTML = "<b>Privé</b> — ₹2,500 / ₹10,000"; }
-  else if (p === "dwk"){ $("fsum").innerHTML = rs >= DWK.min ? "<b>" + num(rs / DWK.rate) + "</b> " + t("sqft") + (/^Yes/.test(radio("ins")) ? " · " + t("dk_pay") + ": <b>" + inr(rs * 1.1) + "</b>" : "") : "—"; }
+  if (p === "dwk"){ $("fsum").innerHTML = rs >= DWK.min ? "<b>" + num(rs / DWK.rate) + "</b> " + t("sqft") + (/^Yes/.test(radio("ins")) ? " · " + t("dk_pay") + ": <b>" + inr(rs * 1.1) + "</b>" : "") : "—"; }
   else if (VDP[p]){ $("fsum").innerHTML = vdAmtBad(p, rs) ? "—" : (p === "vd25" ? "<b>" + num(rs / 300000) + "</b> " + t("vd_parts") + " · " : "") + t("vd_rcpt"); }
-  else if (rs > 0){ var r = calc(p, L); $("fsum").innerHTML = "<b>" + inr(r.net) + "</b> " + (r.per === "m" ? t("per_m") : t("per_y")); }
+  else if (rs > 0 && PLANS[p]){ var r = calc(p, L); $("fsum").innerHTML = "<b>" + inr(r.net) + "</b> " + (r.per === "m" ? t("per_m") : t("per_y")); }
   else $("fsum").textContent = "—";
   updTotal();
   highlightBank();
 }
-function is24(p){ return !!(PLANS[p] && PLANS[p].ten === 24); }
-function feeNow(){ var m = radio("mship"); return /10,000/.test(m) ? 10000 : /2,500/.test(m) ? 2500 : 0; }
 function totalDue(){
-  var p = $("f-plan").value, dwv = p === "dwk" || !!VDP[p], inv = p === "fee" ? 0 : rupees("f-amt");
+  var p = $("f-plan").value, inv = rupees("f-amt");
   if (p === "dwk" && /^Yes/.test(radio("ins"))) inv = Math.round(inv * 1.1);
-  return { inv: inv, fee: dwv || is24(p) || isAO(p) ? 0 : feeNow(), get all(){ return this.inv + this.fee; } };
+  return { inv: inv, fee: 0, get all(){ return this.inv + this.fee; } };
 }
 var pamtTouched = false;
 function updTotal(){
   var T2 = totalDue(), show = T2.all > 0;
   $("totBox").hidden = !show; if (!show) return;
   $("totInv").textContent = T2.inv ? inr(T2.inv) : "—";
-  $("totFeeRow").hidden = !T2.fee; $("totFee").textContent = inr(T2.fee);
   $("totAll").textContent = inr(T2.all);
   if (!pamtTouched) $("f-pamt").value = num(T2.all);     // pre-fill "Amount paid" with the total (client can change it for a part payment)
 }
 $("f-plan").addEventListener("change", syncForm);
 $("f-amt").addEventListener("input", function(){ syncForm(); });
 $("f-amt").addEventListener("blur", function(){ var v = rupees("f-amt"); this.value = v ? num(v) : ""; syncForm(); });
-document.querySelectorAll('input[name="ins"],input[name="mship"]').forEach(function(r){ r.addEventListener("change", syncForm); });
+document.querySelectorAll('input[name="ins"]').forEach(function(r){ r.addEventListener("change", syncForm); });
 $("f-pamt").addEventListener("input", function(){ pamtTouched = this.value !== ""; });
 $("f-pamt").addEventListener("blur", function(){ var v = rupees("f-pamt"); this.value = v ? num(v) : ""; });
 document.querySelectorAll('input[name="psame"]').forEach(function(r){ r.addEventListener("change", function(){ $("pBox").classList.toggle("hide", radio("psame") !== "Different"); }); });
@@ -2425,7 +2132,7 @@ function setLang(l){
   document.querySelectorAll("[data-t]").forEach(function(el){ var h = t(el.getAttribute("data-t")); el.innerHTML = el.hasAttribute("data-brk") ? brk(h) : h; });
   document.querySelectorAll(".langbar button").forEach(function(b){ b.setAttribute("aria-pressed", b.getAttribute("data-lang") === LANG); });
   $("logo").src = $("elogo").src = LANG === "gu" ? "logo-gu.png" : LANG === "hi" ? "logo-hi.png" : "logo-en.png";
-  buildPlans(); buildQuick(); buildStatic(); buildDocs(); if ($("t-jdoc").innerHTML) wireDrop(TJDOC, $("t-jdoc")); if ($("t-doc2").innerHTML) wireTParts(); buildSelects(); render(); syncForm(); if (window.__ccRefresh) window.__ccRefresh();
+  buildStatic(); buildDocs(); if ($("t-jdoc").innerHTML) wireDrop(TJDOC, $("t-jdoc")); if ($("t-doc2").innerHTML) wireTParts(); buildSelects(); syncForm(); if (window.__ccRefresh) window.__ccRefresh();
   if (otpToken || otpOff) showVerified();
 }
 document.querySelectorAll("[data-lang]").forEach(function(b){
@@ -2625,10 +2332,7 @@ function aoSync(){
   $("nomReq").classList.toggle("hide", !ao);
   $("nomLbl").textContent = t(ao ? "ao_nommob" : "nommob");
   f.classList.toggle("ao-ex", ex);
-  var fee = $("f-plan").value === "fee";                                   // 18-Dec-2026: Privé fee only = name + PAN + 2 documents
-  f.classList.toggle("fee-only", fee); $("feeDocNote").classList.toggle("hide", !fee);
-  if (fee && radio("paid") !== "Paid"){ var pr = document.querySelector('input[name="paid"][value="Paid"]'); pr.checked = true; $("payBox").classList.remove("hide"); }
-  var gone = fee ? ["stepNom", "stepBank", "stepRef"] : ex ? ["stepNom"] : [], no = 0;
+  var gone = ex ? ["stepNom"] : [], no = 0;
   [].forEach.call(document.querySelectorAll("#lock > .step"), function(st){ var nm = st.querySelector("h3 .num"); if (nm && gone.indexOf(st.id) < 0) nm.textContent = ++no; });
   if (typeof wzShow === "function" && window.WZ_READY) wzShow(wzI);
   $("refNote").classList.toggle("hide", ao); $("aoRefNote").classList.toggle("hide", !ao);
@@ -2659,10 +2363,10 @@ function stamp(){ var d = new Date(), o = -d.getTimezoneOffset(), s = o >= 0 ? "
   return d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2)+" "+d.toTimeString().slice(0,8)+" UTC"+s+("0"+Math.floor(o/60)).slice(-2)+":"+("0"+o%60).slice(-2); }
 
 function checkForm(){
-  var p = $("f-plan").value, feeOnly = p === "fee", isPv = feeOnly || (PLANS[p] && PLANS[p].pv);
+  var p = $("f-plan").value;
   var paid = radio("paid") === "Paid", rtype = $("f-rtype").value, needRef = rtype && !/Self|Social|Seminar/.test(rtype);
   var rs = rupees("f-amt"), L = rs / 100000, acc = digits(val("f-bacc")), isDwk = p === "dwk", pdiff = radio("psame") === "Different";
-  var amtBad = feeOnly ? false : isAO(p) ? rs !== AO.amt || !aoOpen() : isDwk ? (rs < DWK.min || rs % DWK.step !== 0) : VDP[p] ? vdAmtBad(p, rs) : rs < 1;   // 5-Dec-2026: any amount for regular + Privé plans
+  var amtBad = isAO(p) ? rs !== AO.amt || !aoOpen() : isDwk ? (rs < DWK.min || rs % DWK.step !== 0) : VDP[p] ? vdAmtBad(p, rs) : rs < 1;   // 5-Dec-2026: any amount for regular + Privé plans
   var ok = [
     mark("fname", val("f-fname").length < 1),
     mark("lname", val("f-lname").length < 1),
@@ -2683,8 +2387,7 @@ function checkForm(){
     mark("plan", !p),
     mark("famt", amtBad),
     mark("ins", isDwk && !radio("ins")),
-    mark("mship", (isPv && (!radio("mship") || radio("mship") === "No membership")) || (feeOnly && radio("mship") === "Already a Privé member")),
-    mark("paid", !radio("paid") || (feeOnly && !paid)),
+    mark("paid", !radio("paid")),
     mark("mode", paid && !$("f-mode").value),
     mark("pdate", paid && !val("f-pdate")),
     mark("pamt", paid && (!digits(val("f-pamt")) || (isAO(p) && ($("f-aofam").checked ? !(rupees("f-pamt") >= 200000 && rupees("f-pamt") % 100000 === 0) : rupees("f-pamt") > AO.amt)))),
@@ -2705,7 +2408,7 @@ function checkForm(){
 form.addEventListener("submit", function(ev){
   ev.preventDefault(); msg.classList.remove("show");
   if (val("f-hp")) return;
-  var p = $("f-plan").value, feeOnly = p === "fee", isPv = feeOnly || (PLANS[p] && PLANS[p].pv);
+  var p = $("f-plan").value;
   var paid = radio("paid") === "Paid", rtype = $("f-rtype").value, needRef = rtype && !/Self|Social|Seminar/.test(rtype);
   var rs = rupees("f-amt"), L = rs / 100000, acc = digits(val("f-bacc")), isDwk = p === "dwk", pdiff = radio("psame") === "Different";
   var ok = checkForm();
@@ -2713,10 +2416,10 @@ form.addEventListener("submit", function(ev){
   if (!ENDPOINT && !PREVIEW){ fail(t("not_open")); return; }
 
   btn.disabled = true; btn.innerHTML = t("saving");
-  var isVd = !!VDP[p], est = feeOnly || isDwk || isVd ? null : calc(p, L);
+  var isVd = !!VDP[p], est = isDwk || isVd ? null : calc(p, L);
   var aoEx = isAO(p) && $("f-aoexist").checked, aoAd = aoEx && $("f-aonewaddr").checked, aoBk = aoEx && $("f-aonewbank").checked;
   var joint = paid && $("f-joint").checked, parts = paid && $("f-parts").checked;
-  var docs = DOCS.concat(paid ? [PAYDOC] : [], joint ? [JDOC] : [], parts ? PDOCS : []).filter(function(d){ return files[d.k] && !(aoEx && !aoBk && d.k === "cheque") && (!feeOnly || d.k === "pan" || /^payment/.test(d.k) || d.k === "joint"); })
+  var docs = DOCS.concat(paid ? [PAYDOC] : [], joint ? [JDOC] : [], parts ? PDOCS : []).filter(function(d){ return files[d.k] && !(aoEx && !aoBk && d.k === "cheque"); })
     .map(function(d){ var f = files[d.k]; return { kind:d.k, mime:f.mime, data:f.data }; });
   var payload = {
     action:"submit", token:otpToken, otp_off: otpOff ? "Yes" : "No",
@@ -2725,21 +2428,17 @@ form.addEventListener("submit", function(ev){
     address: aoEx && !aoAd ? "" : val("f-addr"), city: aoEx && !aoAd ? "" : val("f-city"), pin: aoEx && !aoAd ? "" : digits(val("f-pin")), state: aoEx && !aoAd ? "" : val("f-state"),
     perm_same: pdiff && !aoEx ? "No" : "Yes", perm_address: pdiff && !aoEx ? [val("f-paddr"), val("f-pcity"), val("f-pstate"), digits(val("f-ppin"))].join(", ") : "",
     nominee: aoEx ? "" : val("f-nom").toUpperCase(), nominee_rel: aoEx ? "" : $("f-nomrel").value, nominee_mob: aoEx ? "" : digits(val("f-nommob")),
-    plan:p, plan_name: feeOnly ? "Privé membership only" : isDwk ? "Dwarka Opportunity Land" : isVd ? T.en.vd_opt[VDP[p].n - 1] : T.en[p], amount: feeOnly ? 0 : rs,
-    rate: feeOnly || isVd ? "" : isDwk ? "Rs 400 per sq ft" : PLANS[p].r + (PLANS[p].m ? "% per month" : "% per year"), tenure: feeOnly || isDwk || isVd ? "" : PLANS[p].ten,
+    plan:p, plan_name: isDwk ? "Dwarka Opportunity Land" : isVd ? T.en.vd_opt[VDP[p].n - 1] : T.en[p], amount: rs,
+    rate: isVd ? "" : isDwk ? "Rs 400 per sq ft" : PLANS[p].r + (PLANS[p].m ? "% per month" : "% per year"), tenure: isDwk || isVd ? "" : PLANS[p].ten,
     est_net: isDwk ? num(rs / DWK.rate) + " sq ft" : p === "vd25" ? num(rs / 300000) + " participation(s)" : isVd ? "Investment receipt" : est ? Math.round(est.net) + (est.per === "m" ? " / month" : " / year") : "",
-    membership: (isDwk || isVd || is24(p) || isAO(p) || radio("mship") === "No membership") ? "" : radio("mship"), dwk_ins: isDwk ? radio("ins") : "",
-    prive_fee: isDwk || isVd || is24(p) || isAO(p) ? 0 : feeNow(), total_due: totalDue().all,
+    membership: "", dwk_ins: isDwk ? radio("ins") : "",
+    prive_fee: 0, total_due: totalDue().all,
     paid: radio("paid"), mode: paid ? $("f-mode").value : "", pay_date: paid ? val("f-pdate") : "", utr: paid ? val("f-utr").toUpperCase() : "", pay_amount: paid ? digits(val("f-pamt")) : "",
     b_holder: aoEx && !aoBk ? "" : val("f-bholder").toUpperCase(), b_name: aoEx && !aoBk ? "" : val("f-bname").toUpperCase(), b_acc: aoEx && !aoBk ? "" : acc, ifsc: aoEx && !aoBk ? "" : val("f-ifsc"),
     ref_type:rtype, ref_name: needRef ? val("f-rname").toUpperCase() : "", ref_mob: needRef ? digits(val("f-rmob")) : "", ref_id: needRef ? val("f-rid").toUpperCase() : "",
     lang:LANG, device_time:stamp(), ua:navigator.userAgent.slice(0,160), docs:docs,
     ao_existing: aoEx ? "Yes" : "", ao_same_bank: aoEx && !aoBk ? "Yes" : "", ao_new_addr: aoAd ? "Yes" : "", ao_family: isAO(p) && paid && $("f-aofam").checked ? "Yes" : "", joint: joint ? "Yes" : ""
   };
-  if (feeOnly){                                                           // 18-Dec-2026: bank, KYC and nominee are already on record
-    ["dob", "email", "aadhaar", "address", "city", "pin", "state", "perm_address", "nominee", "nominee_rel", "nominee_mob", "b_holder", "b_name", "b_acc", "ifsc", "ref_name", "ref_mob", "ref_id"].forEach(function(k){ payload[k] = ""; });
-    payload.perm_same = "Yes"; payload.ref_type = "";
-  }
   post(payload).then(function(r){
     if (r && r.ok){
       form.closest(".card").style.display = "none";
@@ -2846,9 +2545,8 @@ var WZ = [].slice.call(document.querySelectorAll("#lock > .step")), wzI = 0;
 WZ.forEach(function(st){ st.classList.add("wz"); });
 /* 5 short screens: details+nominee · investment · payout bank · documents · referral+declaration */
 var WZG_ALL = WZ.length === 7 ? [[0,1],[2],[3],[4],[5,6]] : WZ.map(function(x, k){ return [k]; }), WZG = WZG_ALL;
-var WZG_FEE = WZ.length === 7 ? [[0,1],[2],[4,6]] : WZG_ALL;          // Privé fee only: details · fee + payment · PAN photo + declaration
 function wzShow(i, scroll){
-  WZG = $("form").classList.contains("fee-only") ? WZG_FEE : WZG_ALL;
+  WZG = WZG_ALL;
   wzI = Math.max(0, Math.min(i, WZG.length - 1));
   WZ.forEach(function(st, k){ st.classList.toggle("cur", WZG[wzI].indexOf(k) >= 0); });
   var n = wzI + 1, tot = WZG.length;
@@ -2880,10 +2578,9 @@ window.rwApplyAO = function(btn){
   var saved = ""; try { saved = localStorage.getItem("rw_inv_lang") || ""; } catch(e){}
   var q = new URLSearchParams(location.search);
   var ql = q.get("lang"), qp = q.get("plan"), qr = q.get("ref");
-  if (qp && PLANS[qp] && !isAO(qp)) plan = qp;
   $("f-plan").value = plan;
   setLang(ql || saved || "en");
-  $("f-plan").value = plan; $("f-amt").value = num(lakhs * 100000); syncForm();
+  $("f-plan").value = plan; $("f-amt").value = num(isAO(plan) ? AO.amt : DWK.min); syncForm();
   if (qp === "dwk"){ $("f-plan").value = "dwk"; $("f-amt").value = num(DWK.min); syncForm(); }
   if (qp && VDP[qp]){ $("f-plan").value = qp; $("f-amt").value = num(VDP[qp].def); syncForm(); }
   if (isAO(qp) && aoOpen()){ $("f-plan").value = "app18"; syncForm(); }
